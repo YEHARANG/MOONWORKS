@@ -542,7 +542,7 @@
         <p>Ninja · Z · KLX · W · ZX 시리즈.<br>엔진·가스켓·볼트·카울까지 일본 도면 번호로 정확하게.</p>
         <div class="b-actions">
           <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">카와사키 부품번호 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
       <div class="brand-card ym">
@@ -551,7 +551,7 @@
         <p>YZF-R · MT · XMAX · SR · TRACER 시리즈.<br>단종 직전 소모품·볼트류까지 협력업체 재고 확인 후 발주.</p>
         <div class="b-actions">
           <button class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" onclick="startBrand('yamaha')">야마하 부품번호 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
     </div>
@@ -618,8 +618,8 @@
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 카와사키 일본 도면·부품번호 조회 ↗</a>
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">🔍 카와사키 일본 도면·부품번호 조회 ↗</a>
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
       </div>
       <div class="help-txt" style="margin-top:6px;">※ 문웍스는 카와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
@@ -1468,6 +1468,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
     <div class="guide-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeGuideModal(true)">오늘 하루 그만 보기</button>
+      <a id="guide-open-link" class="btn btn-ghost btn-sm" style="border-color:rgba(163,230,53,0.45);color:var(--accent);display:none;" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="closeGuideModal(false)">일본 사이트 바로 열기 ↗</a>
       <button type="button" class="btn btn-primary btn-sm" onclick="closeGuideModal(false)">알겠어요 · 닫기</button>
     </div>
   </div>
@@ -1557,6 +1558,19 @@ function openCategory(key) {
   document.getElementById('cat-modal-desc').textContent = info.desc;
   document.getElementById('cat-modal-note').textContent = info.note;
   document.getElementById('cat-modal').classList.add('open');
+}
+function openCatalogLink(brand, url) {
+  let hidden = '';
+  try { hidden = localStorage.getItem('mw_guide_hide_date') || ''; } catch (e) {}
+  if (hidden === getKstTodayKey()) return true;
+  openGuideModal(brand);
+  const link = document.getElementById('guide-open-link');
+  if (link) {
+    link.href = url;
+    link.textContent = (brand === 'yamaha' ? '야마하' : '카와사키') + ' 공식 사이트 열기 ↗';
+    link.style.display = 'inline-flex';
+  }
+  return false;
 }
 function closeCatModal() {
   document.getElementById('cat-modal').classList.remove('open');
