@@ -105,9 +105,9 @@
       url("hero-bike.png") left 18% center / cover no-repeat;
     border: 1px solid var(--border-bright);
     border-radius: 22px;
-    padding: 46px 32px;
-    min-height: 360px;
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch;
+    padding: 30px 28px;
+    min-height: 290px;
+    display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 28px; align-items: center;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
   .hero::before {
@@ -160,19 +160,19 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 16px; padding: 22px;
+    border-radius: 16px; padding: 16px 18px;
     display: flex; flex-direction: column; justify-content: space-between;
   }
   .spec-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted);
-    padding-bottom: 12px; border-bottom: 1px dashed var(--border); margin-bottom: 14px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted);
+    padding-bottom: 10px; border-bottom: 1px dashed var(--border); margin-bottom: 10px;
   }
-  .spec-rows { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
+  .spec-rows { display: flex; flex-direction: column; gap: 8px; }
   .spec-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 11px 13px; border-radius: 10px; background: var(--surface);
-    border: 1px solid var(--border); font-size: 12.5px;
+    padding: 8px 11px; border-radius: 9px; background: var(--surface);
+    border: 1px solid var(--border); font-size: 12px;
   }
   .spec-row code { font-family: var(--mono); color: var(--accent); font-weight: 700; }
   .spec-row span.tag {
@@ -180,40 +180,40 @@
     background: rgba(56,189,248,0.14); color: var(--yamaha);
   }
   .spec-row span.tag.kw { background: rgba(132,204,22,0.14); color: var(--kawasaki); }
-  .spec-foot { margin-top: 10px; font-size: 11px; color: var(--dim); display: flex; justify-content: space-between; }
+  .spec-foot { margin-top: 10px; font-size: 11.5px; color: #cbd5e1; display: flex; justify-content: space-between; }
 
   /* Trust bar */
-  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+  .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
   .trust-item {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
+    padding: 11px 14px; display: flex; flex-direction: column; gap: 3px;
   }
-  .trust-item strong { font-size: 14px; color: var(--ink); }
-  .trust-item span { font-size: 12px; color: var(--muted); }
+  .trust-item strong { font-size: 13.5px; color: var(--ink); }
+  .trust-item span { font-size: 11.5px; color: var(--muted); }
 
   /* Section header */
-  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 34px 0 14px; }
-  .sec-head h2 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.01em; }
-  .sec-head p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
-  .sec-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
+  .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 20px 0 10px; }
+  .sec-head h2 { margin: 0; font-size: 19px; font-weight: 900; letter-spacing: -0.01em; }
+  .sec-head p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+  .sec-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent); text-transform: uppercase; }
 
   /* Brand cards */
-  .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .brand-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .brand-card {
     position: relative; overflow: hidden;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-    padding: 24px; transition: all .18s ease;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 20px; transition: all .18s ease;
   }
   .brand-card:hover { transform: translateY(-2px); border-color: var(--border-bright); }
   .brand-card.kw { background: linear-gradient(135deg, rgba(132,204,22,0.12) 0%, var(--surface) 55%); }
   .brand-card.ym { background: linear-gradient(135deg, rgba(56,189,248,0.12) 0%, var(--surface) 55%); }
   .brand-card .b-pill {
-    font-size: 10px; font-weight: 900; letter-spacing: 0.14em; padding: 3px 9px; border-radius: 999px;
-    display: inline-block; margin-bottom: 10px;
+    font-size: 10px; font-weight: 900; letter-spacing: 0.14em; padding: 2px 8px; border-radius: 999px;
+    display: inline-block; margin-bottom: 6px;
   }
   .brand-card.kw .b-pill { background: rgba(132,204,22,0.18); color: var(--kawasaki); }
   .brand-card.ym .b-pill { background: rgba(56,189,248,0.18); color: var(--yamaha); }
-  .brand-card h3 { margin: 0 0 6px; font-size: 24px; font-weight: 900; letter-spacing: 0.04em; }
+  .brand-card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 900; letter-spacing: 0.04em; }
   .brand-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
   .brand-card .b-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -510,20 +510,13 @@
             </div>
             <span class="tag kw">KAWASAKI</span>
           </div>
-          <div class="spec-row">
-            <div>
-              <code>11013-0745</code>
-              <div style="color:var(--muted);margin-top:2px;">Element-Air Filter · x1</div>
-            </div>
-            <span class="tag kw">KAWASAKI</span>
-          </div>
         </div>
-        <div style="padding-top:12px;border-top:1px dashed var(--border);margin-top:14px;">
+        <div style="padding-top:10px;border-top:1px dashed var(--border);margin-top:10px;">
           <div class="spec-foot" style="margin-top:0;">
             <span>재고 확인 → 확정 견적 승인</span>
-            <span style="color:var(--ink);font-weight:700;">평균 2영업일</span>
+            <span style="color:#ffffff;font-weight:800;">평균 2영업일</span>
           </div>
-          <div style="margin-top:8px;text-align:right;font-size:11.5px;font-weight:700;color:var(--kawasaki);">클릭해 주문번호 확인 후 상세 보기 →</div>
+          <div style="margin-top:8px;text-align:right;font-size:12px;font-weight:800;color:var(--accent);">클릭해 주문번호 확인 후 상세 보기 →</div>
         </div>
       </div>
     </div>
