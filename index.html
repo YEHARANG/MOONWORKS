@@ -502,7 +502,7 @@
         </div>
         <div class="hero-actions">
           <button class="btn btn-ghost btn-sm" onclick="openStepsModal()">이용 방법 3단계</button>
-          <button class="btn btn-ghost btn-sm" onclick="openVinMode()">차대번호로 부속 찾기</button>
+          <button class="btn btn-ghost btn-sm" onclick="openVinMode()">차대번호 · 조회 문의</button>
           <button class="btn btn-ghost btn-sm" onclick="switchTab('policy')">약관 · 관부가세 안내</button>
           <button class="btn btn-ghost btn-sm" onclick="switchTab('track')">내 주문 진행 조회</button>
         </div>
@@ -665,14 +665,14 @@
             3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
           <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
-            💡 <strong>참고</strong> 일본 내수 모델 기준이라 수출형·1990년 이전 구형은 안 나올 수 있어요. 조회가 안 되면 아래 <strong>[차대번호로 찾아 주세요]</strong>를 눌러 주세요! (표시되는 엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
+            💡 <strong>참고</strong> 일본 내수 모델 기준이라 수출형·1990년 이전 구형은 안 나올 수 있어요. 직접 조회가 어려우시면 아래 <strong>[차대번호 · 조회 문의]</strong>에 차대번호와 필요 부위를 남겨 주세요! (표시되는 엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
           </div>
         </div>
       </details>
 
       <div class="chip-row" style="margin-top:12px;">
         <button class="chip active" id="mode-pn" onclick="setMode('pn')">부품번호를 알고 있어요</button>
-        <button class="chip" id="mode-vin" onclick="setMode('vin')">차대번호로 찾아 주세요</button>
+        <button class="chip" id="mode-vin" onclick="setMode('vin')">차대번호 · 조회 문의</button>
       </div>
 
       <div id="box-pn">
@@ -747,7 +747,7 @@
         <h4>주문 · 약관 동의 (v0.4 기준)</h4>
         <label class="chk-row" id="row-pn-confirm">
           <input type="checkbox" id="chk-pn">
-          <span><span class="tag-req">[필수]</span> <strong>입력하신 품번·수량 최종 확인</strong> — 고객 직접 입력 품번 착오는 교환·환불이 제한되며, 차대번호 조회 대행 건은 문웍스가 책임집니다.</span>
+          <span><span class="tag-req">[필수]</span> <strong>입력하신 품번·수량 최종 확인</strong> — 제출하신 부품번호를 기준으로 일본 재고를 확인해 구매 가능 견적서를 보내드리며, 발주 후 단순 변심·부품번호 착오는 교환·환불이 제한됩니다.</span>
         </label>
         <label class="chk-row">
           <input type="checkbox" id="chk-terms">
@@ -819,7 +819,7 @@
         <div class="policy-article"><h4>제1조~제3조 (목적 · 정의 · 사업자 정보)</h4><p>본 약관은 문웍스(MOONWORKS / moonworks.kr)가 제공하는 가와사키·야마하 일본 순정부속 해외구매대행 서비스의 조건과 권리·의무를 정합니다. 상품의 수입화주는 고객이며, 사업자등록·통신판매업·대표자·연락처·이메일은 발급 확정 후 사이트 하단에 게시합니다.</p></div>
         <div class="policy-article"><h4>제4조~제5조 (거래 구조 · 현지 검수 한계 · 국내 A/S)</h4><p>주문 후 일본 발주 방식입니다. ① 주문·견적 요청 → ② 일본 재고·가격 확인 및 확정 견적 제시 → ③ <strong>고객의 확정 견적 승인 및 결제</strong> → ④ 일본 협력업체 발주 → ⑤ 검수·국제운송 → ⑥ 고객 명의 통관 → ⑦ 국내 배송 순으로 진행됩니다. 구매계약은 확정 견적 승인·결제 완료 시 성립합니다.<br>· <strong>현지 검수 범위</strong>: 밀봉 순정부속은 개봉 없이 <strong>품번 라벨·수량·외관 파손 여부만 확인</strong>하며 차대번호 실물 일치·장착 가능 여부는 제외됩니다.<br>· <strong>국내 공식 A/S</strong>: 해외 구매 상품은 국내 공식 수입원의 무상 보증·리콜·A/S가 제한될 수 있습니다.</p></div>
         <div class="policy-article"><h4>제6조 (가격 · 대행수수료 · 환율)</h4><p>지급 금액은 <strong>상품대금(엔화) + 일본 내 운송비 + 국제운송비 + 대행수수료 + 국내배송비(해당 시)</strong>이며 관·부가세는 별도 고객 부담입니다. 건별 대행수수료·환율 기준·유효기간은 확정 견적에 구분 명시합니다.</p></div>
-        <div class="policy-article"><h4>제7조 (품번 주문 및 차대번호 조회 대행 책임)</h4><p>고객이 직접 입력한 품번은 고객이 최종 확인한 것으로 보고 그대로 발주합니다. 차대번호·사진 조회 대행을 요청해 문웍스가 확인·안내한 품번은 문웍스가 책임을 집니다.</p></div>
+        <div class="policy-article"><h4>제7조 (부품번호 주문 기준 및 재고 확인)</h4><p>고객이 공식 사이트에서 직접 조회해 제출한 부품번호를 기준으로 일본 현지 재고·가격을 확인한 뒤 구매 가능 여부와 확정 견적서를 발송합니다. 고객이 입력한 부품번호는 최종 확인된 것으로 보고 그대로 발주하며, 고객 입력 착오로 인한 오발주는 교환·환불이 제한됩니다.</p></div>
         <div class="policy-article"><h4>제8조~제9조 (통관 · 관부가세)</h4><p>고객은 본인 개인통관고유부호·일회용 인증번호(해당 시)·성명·연락처·주소·이메일을 정확히 제공해야 합니다. 일본 발송 150달러 이하 자가사용 물품은 목록통관 면세, 초과 시 총과세가격 전체에 관·부가세가 부과됩니다. 개인통관고유부호는 일본 협력사에 제공하지 않습니다.</p></div>
         <div class="policy-article"><h4>제10조 (청약철회 3단 구조 · 지연배상금 · 미개시 비용)</h4><p>① <strong>발주 개시 전</strong>: 언제든 무료 취소 · 3영업일(토요일·공휴일 제외) 내 전액 환불 (발주 일시 증빙이 없는 경우도 동일).<br>② <strong>발주 개시 후</strong>: 사전 별도 고지·전자 동의를 받은 주문에 한해 단순변심 청약철회 제한 (미동의 주문은 증빙 실비 부담 시 철회 가능, 대행수수료·위약금 청구 없음, <strong>미개시 국제·국내 운송비와 미발생 관부가세 전액 환급</strong>).<br>③ <strong>하자 · 오배송 · 표시광고 불일치</strong>: 동의와 무관하게 수령 후 3개월 이내(안 날부터 30일 이내) 교환·환불, 비용은 문웍스 부담.<br>④ 재화 반환일(발주 전 취소·미공급·용역은 청약철회일)부터 3영업일 초과 시 그 다음 날부터 실제 환급일까지 법정 지연배상금(<strong>연 15%</strong>, 일할)을 지급하며, 카드 결제는 지체 없이 카드사에 취소 요청합니다.</p></div>
         <div class="policy-article"><h4>제11조~제17조 (생활화학 금지 · 위험물 · 부품 특화 · 장기 미수령)</h4><p>· <strong>생활화학제품법 금지 품목</strong>: 워셔액·부동액·세정제·제거제·광택코팅제·윤활제 등 미신고 생활화학제품은 법령상 구매대행 불가합니다.<br>· <strong>항공 위험물</strong>: 리튬배터리·오일·브레이크액·스프레이·도료·가스 쇼바(압력 용기) 등은 취소되거나 해상 전환(추가 운임·기간)될 수 있습니다.<br>· <strong>순정부품 특화</strong>: 제조사 대체 부품번호(supersession), 최소 주문수량(묶음 판매 단위), 신품 공정상 미세 외관 공차는 발주 전 안내·확인 후 진행합니다.<br>· <strong>장기 미수령</strong>: 1주일 이상 수령 요청 후 미수령 시 1개월 이상 처분 지시를 최고하며, 경매·매각·공탁 후 실제 비용을 공제한 잔액을 반환·공탁합니다(청약철회 건 제외). 분쟁은 1372·한국소비자원·전자거래분쟁조정위원회, 통관 문의는 관세청(125).</p></div>
@@ -847,7 +847,6 @@
             <thead><tr><th>사유</th><th>책임</th><th>처리 기준</th></tr></thead>
             <tbody>
               <tr><td>고객 직접 입력 품번 착오</td><td>고객</td><td>발주 전 수정·취소 가능 / 발주 후 반품·환불 불가 원칙</td></tr>
-              <tr><td>문웍스 차대번호·사진 조회 착오</td><td><strong>문웍스</strong></td><td>교환·재발주 또는 전액 환불 (비용 문웍스 부담)</td></tr>
               <tr><td>일본 협력사 오발주 · 운송 파손</td><td><strong>문웍스</strong></td><td>교환·재발주 또는 전액 환불 (비용 문웍스 부담)</td></tr>
               <tr><td>제조사 단종 · 재고 없음</td><td><strong>문웍스</strong></td><td>대체품 안내 또는 전액 환불</td></tr>
               <tr><td>고객 통관 정보 오류 (타인 부호 등)</td><td>고객</td><td>정보 보완·재통관, 불가 시 반송·폐기 비용 고객 부담</td></tr>
@@ -980,7 +979,7 @@
       <div class="panel-title">❓ 자주 묻는 질문 (FAQ)</div>
       <div class="cs-faq">
         <details><summary>1. 문웍스는 공식 브랜드 대리점인가요?</summary><div class="faq-a">아니요. 문웍스(MOONWORKS)는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 <strong>독립 해외구매대행업체</strong>로, 고객님의 요청에 따라 일본 현지에서 순정 부품을 대신 구매해 배송해 드립니다.</div></details>
-        <details><summary>2. 부품번호를 모르면 주문할 수 없나요?</summary><div class="faq-a">아니요! <strong>부품번호 주문</strong> 탭에서 일본 공식 도면 조회 방법(실제 화면 3단계 팝업)을 보시거나, <strong>차대번호(프레임 번호) 조회 요청</strong>으로 모델명·부위 설명을 남겨 주시면 확인 후 견적을 드립니다.</div></details>
+        <details><summary>2. 부품번호를 모르면 주문할 수 없나요?</summary><div class="faq-a">아니요! <strong>부품번호 주문</strong> 탭에서 일본 공식 도면 조회 방법(실제 화면 3단계 팝업)을 보시거나, 제출해 주신 <strong>부품번호를 기준으로 일본 재고를 확인한 뒤 구매 가능 여부와 확정 견적서</strong>를 보내드립니다. 직접 조회가 어려운 모델은 <strong>차대번호 · 조회 문의</strong>로 모델명·부위 설명을 남겨 주세요.</div></details>
         <details><summary>3. 주문 후 배송까지 얼마나 걸리나요?</summary><div class="faq-a">영업일 기준 보통 <strong>약 10~20영업일</strong>(일본 발주·입고·검수·국제배송·통관·국내 배송) 정도 걸립니다. 일본 현지 재고 부족·단종·연휴·세관 통관 사정에 따라 달라질 수 있습니다.</div></details>
         <details><summary>4. 관세와 부가세는 언제, 어떻게 내나요?</summary><div class="faq-a">자가사용 목적의 해외직구는 미화 <strong>150달러 이하</strong>까지 관·부가세가 면제될 수 있으며(관세청고시 제2025-66호 기준 합산과세 유의), 초과 시 수입 통관 단계에서 관세사 안내에 따라 납부합니다. 위 간이 계산기로 미리 참고해 보세요.</div></details>
         <details><summary>5. 주문 취소·환불은 어떻게 되나요?</summary><div class="faq-a"><strong>일본 발주 전</strong>에는 위약금 없이 취소가 가능합니다. <strong>발주 후</strong>에는 해외구매대행 특성상 단순변심 취소가 제한될 수 있으며(실제 발생 비용 공제), 오배송·하자 시에는 수령일로부터 3개월 이내(안 날로부터 30일 이내) 교환·환불이 가능합니다.</div></details>
@@ -1729,7 +1728,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
 
     <div class="guide-note">
-      💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 조회가 어렵다면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 가와사키 Ninja 400 · 야마하 MT-07)
+      💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 직접 조회가 어렵다면 <strong>[차대번호 · 조회 문의]</strong>에 차대번호와 필요 부위를 남겨 주세요! (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 가와사키 Ninja 400 · 야마하 MT-07)
     </div>
     <div class="guide-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeGuideModal(true)">오늘 하루 그만 보기</button>
@@ -1752,8 +1751,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <div style="display:flex;flex-direction:column;gap:10px;margin:12px 0 14px;">
       <div class="step-card" style="padding:14px 16px;">
         <div class="step-num">STEP 01</div>
-        <h4>부품번호 입력 (또는 차대번호)</h4>
-        <p>공식 카탈로그에서 찾은 번호를 붙여 넣으세요. 모르시면 차대번호와 부위 설명만 주시면 찾아 드려요.</p>
+        <h4>부품번호 조회 후 제출</h4>
+        <p>공식 카탈로그에서 찾은 부품번호를 입력해 주시면 일본 재고를 확인해 구매 가능 견적서를 보내드려요.</p>
       </div>
       <div class="step-card" style="padding:14px 16px;">
         <div class="step-num">STEP 02</div>
