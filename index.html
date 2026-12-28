@@ -962,14 +962,14 @@ function quoteTotal(q) {
   return (Number(q.item)||0) + (Number(q.ship)||0) + (Number(q.fee)||0) + (Number(q.tax)||0);
 }
 
-function switchTab(name) {
+function switchTab(name, guideBrand, singleBrand) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
   document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
   if (name === 'track') renderTrack();
   if (name === 'admin') renderAdmin();
-  if (name === 'order') maybeShowGuideModal();
+  if (name === 'order') maybeShowGuideModal(guideBrand, singleBrand);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showPolicy(id) {
@@ -988,7 +988,7 @@ function setMode(m) {
   document.getElementById('box-vin').style.display = m === 'vin' ? 'block' : 'none';
   document.getElementById('row-pn-confirm').style.display = m === 'pn' ? 'flex' : 'none';
 }
-function startBrand(b) { setBrand(b); setMode('pn'); switchTab('order'); }
+function startBrand(b) { setBrand(b); setMode('pn'); switchTab('order', b, true); }
 function openVinMode() { setMode('vin'); switchTab('order'); }
 function goHeroOrder() {
   const v = document.getElementById('hero-search').value.trim();
@@ -1380,10 +1380,10 @@ function switchGuideBrand(b) {
   document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === b));
   document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + b));
 }
-function openGuideModal(brand, singleBrand) {
+function openGuideModal(b, singleBrand) {
   const el = document.getElementById('guide-modal-backdrop');
   if (!el) return;
-  const pick = brand || (typeof curBrand === 'string' && curBrand === 'yamaha' ? 'yamaha' : 'kawasaki');
+  const pick = b || (typeof brand === 'string' && brand === 'yamaha' ? 'yamaha' : 'kawasaki');
   switchGuideBrand(pick);
   const tabBar = el.querySelector('.guide-brand-tabs');
   if (tabBar) tabBar.style.display = singleBrand ? 'none' : 'flex';
@@ -1406,10 +1406,10 @@ function closeGuideModal(hideToday) {
   const el = document.getElementById('guide-modal-backdrop');
   if (el) el.classList.remove('open');
 }
-function maybeShowGuideModal() {
+function maybeShowGuideModal(b, singleBrand) {
   let hidden = '';
   try { hidden = localStorage.getItem('mw_guide_hide_date') || ''; } catch (e) {}
-  if (hidden !== getKstTodayKey()) openGuideModal();
+  if (hidden !== getKstTodayKey()) openGuideModal(b, singleBrand);
 }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuideModal(false); });
 </script>
