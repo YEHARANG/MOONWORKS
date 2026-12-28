@@ -100,14 +100,14 @@
   .hero {
     position: relative; overflow: hidden;
     background:
-      linear-gradient(95deg, rgba(11,13,16,0.94) 0%, rgba(11,13,16,0.76) 46%, rgba(11,13,16,0.28) 100%),
-      linear-gradient(180deg, rgba(11,13,16,0.18) 0%, rgba(11,13,16,0.68) 100%),
-      url("hero-bike.png") right 18% center / cover no-repeat;
+      linear-gradient(95deg, rgba(11,13,16,0.52) 0%, rgba(11,13,16,0.68) 48%, rgba(11,13,16,0.92) 100%),
+      linear-gradient(180deg, rgba(11,13,16,0.16) 0%, rgba(11,13,16,0.68) 100%),
+      url("hero-bike.png") left 18% center / cover no-repeat;
     border: 1px solid var(--border-bright);
     border-radius: 22px;
     padding: 46px 32px;
     min-height: 360px;
-    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: end;
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
   .hero::before {
@@ -156,21 +156,23 @@
 
   .hero-visual {
     position: relative; z-index: 1;
-    background: rgba(13, 16, 21, 0.78);
+    background: rgba(13, 16, 21, 0.80);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 16px; padding: 16px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px; padding: 22px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
   .spec-head {
     display: flex; align-items: center; justify-content: space-between;
-    font-size: 11px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted);
-    padding-bottom: 10px; border-bottom: 1px dashed var(--border); margin-bottom: 12px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--muted);
+    padding-bottom: 12px; border-bottom: 1px dashed var(--border); margin-bottom: 14px;
   }
+  .spec-rows { display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: center; }
   .spec-row {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 10px; border-radius: 9px; background: var(--surface);
-    border: 1px solid var(--border); margin-bottom: 8px; font-size: 12px;
+    padding: 11px 13px; border-radius: 10px; background: var(--surface);
+    border: 1px solid var(--border); font-size: 12.5px;
   }
   .spec-row code { font-family: var(--mono); color: var(--accent); font-weight: 700; }
   .spec-row span.tag {
@@ -486,32 +488,43 @@
           <span>LIVE ORDER PREVIEW</span>
           <span style="color:var(--accent)">● BGMOTO (Osaka)</span>
         </div>
-        <div class="spec-row">
-          <div>
-            <code>16097-0008</code>
-            <div style="color:var(--muted);margin-top:2px;">Oil Filter Cartridge · x2</div>
+        <div class="spec-rows">
+          <div class="spec-row">
+            <div>
+              <code>16097-0008</code>
+              <div style="color:var(--muted);margin-top:2px;">Oil Filter Cartridge · x2</div>
+            </div>
+            <span class="tag kw">KAWASAKI</span>
           </div>
-          <span class="tag kw">KAWASAKI</span>
-        </div>
-        <div class="spec-row">
-          <div>
-            <code>1WS-13440-00</code>
-            <div style="color:var(--muted);margin-top:2px;">Element Assy, Oil Cleaner · x1</div>
+          <div class="spec-row">
+            <div>
+              <code>1WS-13440-00</code>
+              <div style="color:var(--muted);margin-top:2px;">Element Assy, Oil Cleaner · x1</div>
+            </div>
+            <span class="tag">YAMAHA</span>
           </div>
-          <span class="tag">YAMAHA</span>
-        </div>
-        <div class="spec-row">
-          <div>
-            <code>92055-1234</code>
-            <div style="color:var(--muted);margin-top:2px;">Ring-O Seal Pack · x4</div>
+          <div class="spec-row">
+            <div>
+              <code>92055-1234</code>
+              <div style="color:var(--muted);margin-top:2px;">Ring-O Seal Pack · x4</div>
+            </div>
+            <span class="tag kw">KAWASAKI</span>
           </div>
-          <span class="tag kw">KAWASAKI</span>
+          <div class="spec-row">
+            <div>
+              <code>11013-0745</code>
+              <div style="color:var(--muted);margin-top:2px;">Element-Air Filter · x1</div>
+            </div>
+            <span class="tag kw">KAWASAKI</span>
+          </div>
         </div>
-        <div class="spec-foot">
-          <span>재고 확인 → 확정 견적 승인</span>
-          <span style="color:var(--ink);font-weight:700;">평균 2영업일</span>
+        <div style="padding-top:12px;border-top:1px dashed var(--border);margin-top:14px;">
+          <div class="spec-foot" style="margin-top:0;">
+            <span>재고 확인 → 확정 견적 승인</span>
+            <span style="color:var(--ink);font-weight:700;">평균 2영업일</span>
+          </div>
+          <div style="margin-top:8px;text-align:right;font-size:11.5px;font-weight:700;color:var(--kawasaki);">클릭해 주문번호 확인 후 상세 보기 →</div>
         </div>
-        <div style="margin-top:8px;text-align:right;font-size:11.5px;font-weight:700;color:var(--kawasaki);">클릭해 주문번호 확인 후 상세 보기 →</div>
       </div>
     </div>
 
