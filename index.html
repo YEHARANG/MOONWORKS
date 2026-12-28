@@ -658,7 +658,7 @@
       </div>
 
       <div class="consent-box">
-        <h4>주문 · 약관 필수 동의 (v0.1 초안 기준)</h4>
+        <h4>주문 · 약관 동의 (v0.3 기준)</h4>
         <label class="chk-row" id="row-pn-confirm">
           <input type="checkbox" id="chk-pn">
           <span><span class="tag-req">[필수]</span> <strong>입력하신 품번·수량 최종 확인</strong> — 고객 직접 입력 품번 착오는 교환·환불이 제한되며, 차대번호 조회 대행 건은 문웍스가 책임집니다.</span>
@@ -719,7 +719,7 @@
   <section id="view-policy" class="view">
     <div class="panel">
       <h2>문웍스 약관 · 환불 · 관부가세 안내</h2>
-      <p class="sub">v0.3 실무 참고용 초안 (2026-12-28 기준, 타 구매대행 사이트 비교 + @moonhyeongjin1 법령 교차검토 반영). 실제 게시 전 법률·관세·세무 전문가 검토가 필요합니다.</p>
+      <p class="sub">v0.3 안내 기준 (2026-12-28). 실제 서비스 오픈 시 사업자 정보 확정 및 전문가 최종 검토 후 정식 게시됩니다.</p>
 
       <div class="sub-tabs">
         <button class="chip active" data-pol="terms" onclick="showPolicy('terms')">이용약관 (17조)</button>
@@ -832,9 +832,6 @@
         </div>
       </div>
     </div>
-    <div>
-      <a class="prompt-link" href="prompt:문웍스 다크레이싱 메인 화면에서 바꾸고 싶은 부분이 있어요">엄지에게 수정 요청하기</a>
-    </div>
   </footer>
 </main>
 
@@ -858,7 +855,7 @@ const SAMPLE = [
     name: '김라이더', phone: '010-1234-5678', email: 'rider@example.com', addr: '서울 영등포구 국회대로 ○○',
     pcc: 'P123456789012', otp: '', step: 3, ex: '',
     quote: { item: 38000, ship: 12000, fee: 8000, tax: 0, note: '현지 재고 확인 · 12/30 항공 발송 예정' },
-    consents: { withdrawLimit: true, version: 'v0.1', agreedAt: '2026-12-28 09:10' }
+    consents: { withdrawLimit: true, version: 'v0.3', agreedAt: '2026-12-28 09:10' }
   },
   {
     id: 'MW-261227-02', brand: 'YAMAHA', mode: 'vin',
@@ -867,7 +864,7 @@ const SAMPLE = [
     name: '박투어', phone: '010-9876-5432', email: 'tour@example.com', addr: '서울 구로구 오류로 ○○',
     pcc: '', otp: '', step: 1, ex: '',
     quote: { item: 46000, ship: 14000, fee: 8000, tax: 0, note: '도면 확인 완료 · 견적 승인 대기 (유효기간 3일)' },
-    consents: { withdrawLimit: true, version: 'v0.1', agreedAt: '2026-12-27 16:40' }
+    consents: { withdrawLimit: true, version: 'v0.3', agreedAt: '2026-12-27 16:40' }
   }
 ];
 
@@ -1018,19 +1015,22 @@ function submitOrder() {
   }
 
   const list = loadOrders();
-  const d = new Date();
+  const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
   const seq = String(list.length + 1).padStart(2, '0');
-  const id = 'MW-' + d.toISOString().slice(2,10).replace(/-/g,'') + '-' + seq;
-  const nowStr = d.toISOString().slice(0,16).replace('T',' ');
+  const id = 'MW-' + kst.toISOString().slice(2,10).replace(/-/g,'') + '-' + seq;
+  const nowStr = kst.toISOString().slice(0,16).replace('T',' ') + ' KST';
 
   const entry = {
     id, brand: brand.toUpperCase(), mode, items, model, vin, desc,
     name, phone, email, addr, pcc, otp, step: 0, ex: '',
     quote: { item: 0, ship: 0, fee: 0, tax: 0, note: '신규 접수 · 일본 협력사 재고 및 확정 견적 확인 대기' },
     consents: {
-      terms: true, privacyUse: true, privacy3rd: true,
-      withdrawLimit: document.getElementById('chk-withdraw').checked,
-      marketing: document.getElementById('chk-mkt').checked,
+      pnConfirm: mode === 'pn' ? !!document.getElementById('chk-pn')?.checked : null,
+      terms: !!document.getElementById('chk-terms')?.checked,
+      privacyUse: !!document.getElementById('chk-privacy-use')?.checked,
+      privacy3rd: !!document.getElementById('chk-privacy-3rd')?.checked,
+      withdrawLimit: !!document.getElementById('chk-withdraw')?.checked,
+      marketing: !!document.getElementById('chk-mkt')?.checked,
       version: 'v0.3', agreedAt: nowStr
     }
   };
@@ -1050,9 +1050,10 @@ function renderTrack() {
   const all = loadOrders();
   updateCount(all);
   const q = (document.getElementById('track-q')?.value || '').trim().toUpperCase();
+  const qDigits = q.replace(/\D/g,'');
   const list = q ? all.filter(o =>
     o.id.toUpperCase().includes(q) ||
-    (o.phone || '').replace(/\D/g,'').endsWith(q.replace(/\D/g,''))
+    (qDigits.length >= 4 && (o.phone || '').replace(/\D/g,'').endsWith(qDigits))
   ) : all;
 
   if (!list.length) {
