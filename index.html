@@ -604,7 +604,7 @@
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 품번 넣기</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';renderPreview();">지우기</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';parsedMeta.clear();renderPreview();">지우기</button>
         </div>
         <div class="help-txt" style="margin-top:6px;">두 공식 사이트 모두 <strong>차대번호(프레임 번호)</strong>로 조회 가능해요. 부품 목록을 긁어 복사해 붙여넣은 뒤 <strong>[일본 목록 자동 추출]</strong>을 누르면 품번·수량만 자동으로 정리돼요.</div>
         <div id="pn-preview"></div>
@@ -942,6 +942,9 @@ function goHeroOrder() {
   if (v) document.getElementById('pn-input').value = v;
   setMode('pn'); switchTab('order'); renderPreview();
 }
+const JPY_RATE = 8.28; // 2026-12-28 참고 환율 (100엔 ≈ 827.67원)
+const parsedMeta = new Map(); // pn -> { name, jpy }
+
 function extractFromPaste() {
   const ta = document.getElementById('pn-input');
   const raw = ta.value || '';
@@ -950,13 +953,12 @@ function extractFromPaste() {
   const isIgnore = (s) => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return true; // 날짜
     if (/^0\d{1,3}-\d{2,4}/.test(s)) return true;   // 전화번호
-    if (/^\d{2,3}-\d{4}$/.test(s) && !/^\d{3}-\d{4}$/.test(s)) return false;
     if (/^MW-\d+-\d+$/i.test(s)) return true;      // 주문번호
     if (/^(?:19|20)\d{2}-\d{2}$/.test(s)) return true;
     return false;
   };
   const map = new Map();
-  let found = 0;
+  let metaFound = 0;
   raw.split(/\r?\n/).forEach(line => {
     if (!line.trim()) return;
     let m;
@@ -966,11 +968,18 @@ function extractFromPaste() {
       const tok = m[1].toUpperCase();
       if (isIgnore(tok)) continue;
       if (!/[0-9]/.test(tok)) continue;
-      tokens.push({ tok, idx: m.index + m[0].length });
+      tokens.push({ tok, start: m.index, end: m.index + m[0].length });
     }
     if (!tokens.length) return;
-    // 품번 뒤 텍스트에서 수량 추정 (가격/엔화/원 제외)
-    const after = line.slice(tokens[0].idx).replace(/[¥￥]\s*[\d,]+/g, ' ').replace(/[\d,]+\s*(?:円|원|税込)/g, ' ');
+    // 엔화 가격 추출 (¥/￥ 접두 또는 円 접미)
+    let jpy = 0;
+    const pm = line.match(/[¥￥]\s*([\d,]+)/) || line.match(/([\d,]+)\s*円/);
+    if (pm) {
+      const val = parseInt(pm[1].replace(/,/g, ''), 10);
+      if (val > 0 && val < 5000000) jpy = val;
+    }
+    // 수량 추출 (가격/엔화/원 제거 후 탐색)
+    const after = line.slice(tokens[0].end).replace(/[¥￥]\s*[\d,]+/g, ' ').replace(/[\d,]+\s*(?:円|원|税込|税抜)/g, ' ');
     let qty = 1;
     const qm = after.match(/(?:[×xX]\s*(\d{1,2})\b|(\d{1,2})\s*(?:個|개|pcs?|ea)\b|qty[:\s]*(\d{1,2})\b)/i)
       || after.match(/^\s*[\t,;|\s]+(\d{1,2})(?=\s|$)/);
@@ -978,10 +987,28 @@ function extractFromPaste() {
       const n = parseInt(qm[1] || qm[2] || qm[3], 10);
       if (n >= 1 && n <= 99) qty = n;
     }
+    // 품명 추출 (품번·가격·수량·재고 문구 제거)
+    let partName = line
+      .replace(tokens[0].tok, ' ')
+      .replace(new RegExp(tokens[0].tok, 'gi'), ' ')
+      .replace(/[¥￥]\s*[\d,]+/g, ' ')
+      .replace(/[\d,]+\s*(?:円|원|\(税込\)|\(税抜\)|税込|税抜)/g, ' ')
+      .replace(/(?:[×xX]\s*\d{1,2}|\d{1,2}\s*(?:個|개|pcs?|ea)|qty[:\s]*\d{1,2})/gi, ' ')
+      .replace(/在庫あり|在庫僅少|取寄せ|販売終了|メーカー在庫あり/g, ' ')
+      .replace(/[\t|]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (/^\d{1,2}$/.test(partName)) partName = '';
+    if (partName.length > 48) partName = partName.slice(0, 48) + '…';
+
     tokens.forEach((t, i) => {
       const q = i === 0 ? qty : 1;
       map.set(t.tok, (map.get(t.tok) || 0) + q);
-      found++;
+      if (i === 0 && (partName || jpy > 0)) {
+        const prev = parsedMeta.get(t.tok) || {};
+        parsedMeta.set(t.tok, { name: partName || prev.name || '', jpy: jpy || prev.jpy || 0 });
+        metaFound++;
+      }
     });
   });
   if (!map.size) {
@@ -991,12 +1018,23 @@ function extractFromPaste() {
   const out = Array.from(map.entries()).map(([pn, qty]) => `${pn} ${qty}`).join('\n');
   ta.value = out;
   renderPreview();
-  toast(`품번 ${map.size}종 자동 추출 완료! (수량을 한 번 더 확인해 주세요)`);
+  toast(metaFound > 0
+    ? `품번 ${map.size}종 추출 완료! (품명·엔화 참고가 포함)`
+    : `품번 ${map.size}종 자동 추출 완료! (수량을 한 번 더 확인해 주세요)`);
 }
 function fillExample() {
-  document.getElementById('pn-input').value = brand === 'kawasaki'
-    ? '16097-0008 2\n92055-1234 4\n11061-0213 1'
-    : '1WS-13440-00 1\n90430-14240 2\n1WD-E4451-00 1';
+  parsedMeta.clear();
+  if (brand === 'kawasaki') {
+    parsedMeta.set('16097-0008', { name: 'オイルフィルター', jpy: 1650 });
+    parsedMeta.set('92055-1234', { name: 'リング(O)', jpy: 320 });
+    parsedMeta.set('11061-0213', { name: 'ガスケット', jpy: 880 });
+    document.getElementById('pn-input').value = '16097-0008 2\n92055-1234 4\n11061-0213 1';
+  } else {
+    parsedMeta.set('1WS-13440-00', { name: 'エレメントアセンブリ,オイル', jpy: 1870 });
+    parsedMeta.set('90430-14240', { name: 'ガスケット', jpy: 165 });
+    parsedMeta.set('1WD-E4451-00', { name: 'エレメント,エアクリーナー', jpy: 2420 });
+    document.getElementById('pn-input').value = '1WS-13440-00 1\n90430-14240 2\n1WD-E4451-00 1';
+  }
   renderPreview();
 }
 function parseParts(text) {
@@ -1009,14 +1047,15 @@ function parseParts(text) {
     const qty = Math.max(1, parseInt(parts[1], 10) || 1);
     const valid = PN_RE.test(pn);
     if (!valid) {
-      raw.push({ pn, qty, valid: false });
+      raw.push({ pn, qty, valid: false, name: '', jpy: 0 });
       return;
     }
+    const meta = parsedMeta.get(pn) || {};
     if (map.has(pn)) {
       map.get(pn).qty += qty;
       dupMerged++;
     } else {
-      const obj = { pn, qty, valid: true };
+      const obj = { pn, qty, valid: true, name: meta.name || '', jpy: meta.jpy || 0 };
       map.set(pn, obj);
       raw.push(obj);
     }
@@ -1027,12 +1066,28 @@ function renderPreview() {
   const { items, dupMerged, invalidCount } = parseParts(document.getElementById('pn-input').value);
   const el = document.getElementById('pn-preview');
   if (!items.length) { el.innerHTML = ''; return; }
+  const hasMeta = items.some(i => i.name || i.jpy > 0);
   let note = '';
   if (dupMerged > 0) note += `<div class="help-txt ok-txt">✓ 중복 품번 ${dupMerged}건의 수량을 자동 합산했어요.</div>`;
   if (invalidCount > 0) note += `<div class="help-txt err-txt">⚠ 형식을 확인해야 하는 줄이 ${invalidCount}건 있어요 (영문·숫자·하이픈 4자 이상).</div>`;
-  el.innerHTML = note + `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>파트번호</th><th>수량</th><th>검증</th></tr></thead><tbody>` +
-    items.map(i => `<tr><td><code>${esc(i.pn)}</code></td><td>${i.qty}개</td><td>${i.valid ? '<span class="ok-txt">형식 정상</span>' : '<span class="err-txt">확인 필요</span>'}</td></tr>`).join('') +
-    `</tbody></table></div>`;
+  if (!hasMeta) {
+    el.innerHTML = note + `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>파트번호</th><th>수량</th><th>검증</th></tr></thead><tbody>` +
+      items.map(i => `<tr><td><code>${esc(i.pn)}</code></td><td>${i.qty}개</td><td>${i.valid ? '<span class="ok-txt">형식 정상</span>' : '<span class="err-txt">확인 필요</span>'}</td></tr>`).join('') +
+      `</tbody></table></div>`;
+    return;
+  }
+  const sumJpy = items.reduce((acc, i) => acc + (i.valid ? (i.jpy || 0) * i.qty : 0), 0);
+  const sumKrw = Math.round(sumJpy * JPY_RATE / 10) * 10;
+  el.innerHTML = note + `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>파트번호</th><th>품명</th><th>수량</th><th>참고가 (¥ / 예상 ₩)</th><th>검증</th></tr></thead><tbody>` +
+    items.map(i => {
+      const priceCell = i.jpy > 0
+        ? `¥${(i.jpy * i.qty).toLocaleString('ja-JP')}<div style="font-size:11px;color:var(--muted);">약 ${(Math.round(i.jpy * i.qty * JPY_RATE / 10) * 10).toLocaleString('ko-KR')}원</div>`
+        : `<span style="color:var(--muted);">-</span>`;
+      return `<tr><td><code>${esc(i.pn)}</code></td><td style="font-size:12px;color:var(--ink);">${esc(i.name || '-')}</td><td>${i.qty}개</td><td>${priceCell}</td><td>${i.valid ? '<span class="ok-txt">형식 정상</span>' : '<span class="err-txt">확인 필요</span>'}</td></tr>`;
+    }).join('') +
+    (sumJpy > 0 ? `<tr style="background:rgba(132,204,22,0.08);font-weight:800;"><td colspan="3">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>` : '') +
+    `</tbody></table></div>` +
+    (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ 일본 현지 부품가 참고치이며, 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
 }
 function submitOrder() {
   const name = document.getElementById('cust-name').value.trim();
