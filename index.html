@@ -588,7 +588,12 @@
         <button class="chip" data-brand="yamaha" onclick="setBrand('yamaha')">YAMAHA (야마하)</button>
       </div>
 
-      <div class="chip-row" style="margin-top:10px;">
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 카와사키 일본 도면·품번 조회 ↗</a>
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·품번 조회 ↗</a>
+      </div>
+
+      <div class="chip-row" style="margin-top:12px;">
         <button class="chip active" id="mode-pn" onclick="setMode('pn')">품번을 알고 있어요</button>
         <button class="chip" id="mode-vin" onclick="setMode('vin')">차대번호로 찾아 주세요</button>
       </div>
@@ -600,8 +605,6 @@
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 품번 넣기</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';renderPreview();">지우기</button>
-          <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.45);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">카와사키 일본 도면 ↗</a>
-          <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.45);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">야마하 일본 도면 ↗</a>
         </div>
         <div class="help-txt" style="margin-top:6px;">두 공식 사이트 모두 <strong>차대번호(프레임 번호)</strong>로 조회 가능해요. 부품 목록을 긁어 복사해 붙여넣은 뒤 <strong>[일본 목록 자동 추출]</strong>을 누르면 품번·수량만 자동으로 정리돼요.</div>
         <div id="pn-preview"></div>
