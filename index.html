@@ -727,7 +727,7 @@
           <div style="margin-bottom:8px;">
             <strong style="color:var(--yamaha);">[야마하 조회 방법]</strong><br>
             1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> <a href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" style="color:var(--yamaha);font-weight:800;text-decoration:underline;">열기</a> → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
-            2) <strong>차대번호(<code>フレームNO</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록(<code>絵目次</code>)에서 부품 클릭<br>
+            2) <strong>차대번호 (<code>車台番号</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록 (<code>絵目次</code>)에서 부품 클릭<br>
             3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
           <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
@@ -1183,13 +1183,13 @@ function updateBrandFormatUI() {
   if (brand === 'kawasaki') {
     banner.style.borderColor = 'rgba(163,230,53,0.42)';
     banner.style.background = 'rgba(163,230,53,0.07)';
-    banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식 (パーツ購入フォーム)</strong> 순서와 동일<br><span style="color:var(--muted);"><code>商品番号(상품번호)</code> | <code>商品名 / 単価(税込)</code> | <code>数量(수량)</code> | <code>小計(소계)</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
-    inp.placeholder = '가와사키 パーツ購入フォーム 표를 그대로 복사·붙여넣기 하세요.\n예: 16097-0008  オイルフィルター  ￥1,650  2  ￥3,300\n또는 번호만 한 줄에 하나: 16097-0008 2';
+    banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식</strong> 순서와 동일<br><span style="color:var(--muted);"><code>상품번호</code> | <code>상품명 · 1개 단가</code> | <code>수량</code> | <code>소계</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    inp.placeholder = '가와사키 공식 구매 양식 표를 그대로 복사·붙여넣기 하세요.\n예: 16097-0008  오일필터  ￥1,650  2  ￥3,300\n또는 번호만 한 줄에 하나: 16097-0008 2';
   } else {
     banner.style.borderColor = 'rgba(56,189,248,0.45)';
     banner.style.background = 'rgba(56,189,248,0.08)';
-    banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록 (選択部品一覧)</strong> 순서와 동일<br><span style="color:var(--muted);"><code>部品番号(부품번호)</code> | <code>部品名称(부품명)</code> | <code>販売価格(税込)</code> | <code>個数(수량)</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
-    inp.placeholder = '야마하 選択部品一覧 표를 그대로 복사·붙여넣기 하세요.\n예: 1WS-13440-00  エレメントアセンブリ,オイル  1,870  1\n또는 번호만 한 줄에 하나: 1WS-13440-00 1';
+    banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록</strong> 순서와 동일<br><span style="color:var(--muted);"><code>부품번호</code> | <code>부품명</code> | <code>1개 가격</code> | <code>수량</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    inp.placeholder = '야마하 공식 선택 목록 표를 그대로 복사·붙여넣기 하세요.\n예: 1WS-13440-00  오일필터 어셈블리  1,870  1\n또는 번호만 한 줄에 하나: 1WS-13440-00 1';
   }
 }
 function setMode(m) {
@@ -1453,8 +1453,8 @@ function renderPreview() {
   const sumKrw = Math.round(sumJpy * JPY_RATE / 10) * 10;
   const isKw = brand === 'kawasaki';
   const theadHtml = isKw
-    ? '<tr><th>商品番号<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">상품번호</span></th><th>商品名 / 単価(税込)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">상품명 · 1개 단가</span></th><th>数量<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">수량</span></th><th>小計 (¥ / 예상 ₩)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">소계</span></th><th>검증</th></tr>'
-    : '<tr><th>部品番号<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">부품번호</span></th><th>部品名称<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">부품명</span></th><th>販売価格(税込)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">1개 가격</span></th><th>個数<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">수량</span></th><th>소계 (예상 ₩)</th><th>검증</th></tr>';
+    ? '<tr><th>상품번호</th><th>상품명 · 1개 단가</th><th>수량</th><th>소계 (¥ / 예상 ₩)</th><th>검증</th></tr>'
+    : '<tr><th>부품번호</th><th>부품명</th><th>1개 가격</th><th>수량</th><th>소계 (예상 ₩)</th><th>검증</th></tr>';
   const tbodyHtml = items.map(i => {
     const unitStr = i.jpy > 0 ? `¥${i.jpy.toLocaleString('ja-JP')}` : '-';
     const subCell = i.jpy > 0
@@ -1782,22 +1782,22 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill">1단계</span> 가와사키 공식 사이트에서 차대번호·모델명으로 검색하기</div>
         <img src="kawasaki-01.png" alt="가와사키 부품 카탈로그 검색 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong>프레임 번호(<code>フレームナンバー</code>)</strong> 칸에 차대번호 입력 → ② <strong><code>SEARCH</code>(검색)</strong> 클릭<br>
-          차대번호를 모르면 ③ <strong>카테고리(<code>カテゴリーを選択</code>)</strong> 선택 → ④ <strong>차량 모델(<code>車両モデルを選択</code>)</strong> 선택 → ⑤ <strong><code>SEARCH</code>(검색)</strong> 클릭
+          ① <strong>프레임 번호(<code>フレームナンバー</code>)</strong> 칸에 차대번호 입력 → ② <strong>검색 (<code>SEARCH</code>)</strong> 클릭<br>
+          차대번호를 모르면 ③ <strong>카테고리(<code>カテゴリーを選択</code>)</strong> 선택 → ④ <strong>차량 모델(<code>車両モデルを選択</code>)</strong> 선택 → ⑤ <strong>검색 (<code>SEARCH</code>)</strong> 클릭
         </div>
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill">2단계</span> 도면에서 필요한 부품 선택하기</div>
         <img src="kawasaki-02.png" alt="가와사키 부품 도면 선택 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① 부위별 도면에서 번호 확인 → ② 오른쪽 목록의 <strong><code>選択</code>(선택)</strong> 칸 체크 → ③ 아래 <strong><code>パーツ購入フォーム</code>(부품 구매 양식)</strong> 버튼 클릭
+          ① 부위별 도면에서 번호 확인 → ② 아래 목록에서 부품 줄의 <strong>선택 (<code>選択</code>)</strong> 버튼 클릭 → ③ 오른쪽 <strong>부품 구매 양식 (<code>パーツ購入フォーム</code>)</strong>에 부품이 담깁니다
         </div>
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="kawasaki-03.png" alt="가와사키 부품 구매 양식 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong><code>商品番号</code>(부품번호)</strong> · ② <strong><code>商品名 / 単価(税込)</code>(부품명 · 소비세 포함 1개 가격)</strong> · ③ <strong><code>数量</code>(수량)</strong> · ④ <strong><code>小計</code>(소계)</strong> 확인 후, 필요한 부품번호나 목록을 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+          ① <strong>부품번호 (<code>商品番号</code>)</strong> · ② <strong>부품명 · 소비세 포함 1개 가격 (<code>商品名 / 単価(税込)</code>)</strong> · ③ <strong>수량 (<code>数量</code>)</strong> · ④ <strong>소계 (<code>小計</code>)</strong> 확인 후, 필요한 부품번호나 목록을 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
         </div>
       </div>
     </div>
@@ -1807,21 +1807,21 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill ym">1단계</span> 야마하 공식 사이트에서 차대번호·모델명으로 검색하기</div>
         <img src="yamaha-01.png" alt="야마하 부품 카탈로그 검색 화면" class="guide-img">
         <div class="guide-shot-desc">
-          (첫 화면 이용약관 동의 후) ① 차대번호(<code>フレームNO</code>) 입력해 검색하거나, 아래 <strong>배기량·모델 명칭·연식</strong>을 골라 검색하세요.
+          (첫 화면 이용약관 동의 후) ① <strong>차대번호 (<code>車台番号</code>)</strong> 입력 → ② <strong>검색 (<code>検索</code>)</strong> 클릭. 차대번호를 모르면 ③ 배기량·④ 모델명·⑤ 연식 등을 고른 뒤 ⑥ 검색하세요.
         </div>
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill ym">2단계</span> 도면에서 필요한 부품 고르고 목록에 담기</div>
         <img src="yamaha-02.png" alt="야마하 부품 도면 선택 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① 도면 번호 확인 → ② 오른쪽 목록에서 부품 줄 클릭 → ③ <strong><code>選択部品リストに追加</code>(선택 부품 목록에 추가)</strong> 클릭 → ④ 아래 <strong><code>在庫価格表示</code>(재고·가격 표시)</strong> 클릭
+          ① 도면 번호 확인 → ② 오른쪽 목록에서 부품 줄 클릭 → ③ <strong>선택 부품 목록에 추가 (<code>選択部品リストに追加</code>)</strong> 클릭 → ④ 아래 <strong>재고·가격 표시 (<code>在庫価格表示</code>)</strong> 클릭
         </div>
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill ym">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="yamaha-03.png" alt="야마하 선택 부품 목록 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong><code>部品番号</code>(부품번호)</strong> · ② <strong><code>個数</code>(수량)</strong> · ③ <strong><code>在庫</code>(일본 재고)</strong> · ④ <strong><code>希望小売価格(税込)</code>(소비세 포함 1개 참고가)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+          ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
         </div>
       </div>
     </div>
@@ -1948,12 +1948,12 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <a class="fg-img-link" href="kawasaki-01-frameno-zoom.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-01-frameno-zoom.png" alt="가와사키 공식 사이트 프레임 번호 입력 칸" class="fg-img" loading="lazy"></a>
         <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
         <div class="fg-desc">
-          <b>①</b> 화면 왼쪽 <code>フレームナンバーから探す</code>(프레임 번호로 찾기) 아래 <strong><code>フレームナンバーを入力</code>(프레임 번호 입력)</strong> 칸에 차대번호를 그대로 입력합니다. 칸 안의 <code>例) BJ250F-123456</code>(예: BJ250F-123456)은 안내 글자이니 그대로 검색하지 마세요. 칸 아래 <code>※フレームナンバーから探す場合必須</code>(프레임 번호로 찾을 경우 필수)라고 적혀 있습니다.<br>
-          <b>②</b> 바로 아래 <strong><code>SEARCH</code>(검색)</strong> 버튼을 누릅니다.
+          <b>①</b> 화면 왼쪽 프레임 번호로 찾기 (<code>フレームナンバーから探す</code>) 아래 <strong>프레임 번호 입력 (<code>フレームナンバーを入力</code>)</strong> 칸에 차대번호를 그대로 입력합니다. 칸 안의 예: BJ250F-123456 (<code>例) BJ250F-123456</code>)은 안내 글자이니 그대로 검색하지 마세요. 칸 아래 프레임 번호로 찾을 경우 필수 (<code>※フレームナンバーから探す場合必須</code>)라고 적혀 있습니다.<br>
+          <b>②</b> 바로 아래 <strong>검색 (<code>SEARCH</code>)</strong> 버튼을 누릅니다.
           <ul>
-            <li><strong>차대번호 검색이 안 될 때:</strong> 오른쪽 <code>モデルから探す</code>(모델에서 찾기)에서 <code>カテゴリーを選択</code>(카테고리 선택) → <code>モーターサイクル</code>(오토바이) → <code>車両モデルを選択</code>(차량 모델 선택) → <code>SEARCH</code>(검색). <code>年式を選択</code>(연식 선택)은 비워 두어도 됩니다. 가와사키 공식 안내에도 “프레임 번호로 검색해 나오지 않는 모델은 <code>モデルから探す</code>로 다시 검색해 달라”고 적혀 있습니다.</li>
+            <li><strong>차대번호 검색이 안 될 때:</strong> 오른쪽 모델에서 찾기 (<code>モデルから探す</code>)에서 카테고리 선택 (<code>カテゴリーを選択</code>) → 오토바이 (<code>モーターサイクル</code>) → 차량 모델 선택 (<code>車両モデルを選択</code>) → 검색 (<code>SEARCH</code>). 연식 선택 (<code>年式を選択</code>)은 비워 두어도 됩니다. 가와사키 공식 안내에도 “프레임 번호로 검색해 나오지 않는 모델은 <code>モデルから探す</code>로 다시 검색해 달라”고 적혀 있습니다.</li>
             <li><strong>17자리 차대번호(수출·국내 모델)이거나 검색이 안 되면</strong> 모델에서 찾기(<code>モデルから探す</code>)를 쓰세요. 이 사이트는 일본 내수 모델 중심(1990년 이후 국내 모델과 2000년 이후 일부 해외 모델)이라 검색되지 않는 차종이 있습니다.</li>
-            <li><strong>이미 부품번호를 알고 있다면:</strong> 화면 맨 위 <code>品番直接入力</code>(부품번호 직접 입력)을 쓰면 됩니다.</li>
+            <li><strong>이미 부품번호를 알고 있다면:</strong> 화면 맨 위 부품번호 직접 입력 (<code>品番直接入力</code>)을 쓰면 됩니다.</li>
           </ul>
         </div>
         
@@ -1962,16 +1962,16 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="fg-shot-title"><span class="fg-pill">2단계</span>도면에서 필요한 부품 고르기</div>
         <a class="fg-img-link" href="kawasaki-02.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-02.png" alt="가와사키 부품 도면과 선택 버튼" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          모델 목록이 나오면 내 차와 같은 줄의 <code>パーツイラスト</code>(부품 일러스트) 칸에서 <code>表示</code>(표시)를 누르고, <code>パーツイラスト一覧</code>(부품 일러스트 목록)에서 보고 싶은 부위의 <code>イラストを表示</code>(일러스트 표시)를 누릅니다.<br>
-          <b>①</b> 도면에서 부품을 누르거나, <b>②</b> 아래 목록에서 부품 줄의 <strong><code>選択</code>(선택)</strong> 버튼을 누르면, <b>③</b> 오른쪽 <strong><code>パーツ購入フォーム</code>(부품 구매 양식)</strong>에 부품이 담깁니다.
+          모델 목록이 나오면 내 차와 같은 줄의 부품 일러스트 (<code>パーツイラスト</code>) 칸에서 표시 (<code>表示</code>)를 누르고, 부품 일러스트 목록 (<code>パーツイラスト一覧</code>)에서 보고 싶은 부위의 일러스트 표시 (<code>イラストを表示</code>)를 누릅니다.<br>
+          <b>①</b> 도면에서 부품을 누르거나, <b>②</b> 아래 목록에서 부품 줄의 <strong>선택 (<code>選択</code>)</strong> 버튼을 누르면, <b>③</b> 오른쪽 <strong>부품 구매 양식 (<code>パーツ購入フォーム</code>)</strong>에 부품이 담깁니다.
         </div>
       </div>
       <div class="fg-shot">
         <div class="fg-shot-title"><span class="fg-pill">3단계</span>부품번호만 복사해 붙여넣기</div>
         <a class="fg-img-link" href="kawasaki-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-03.png" alt="가와사키 부품 구매 양식의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          <b>①</b> <strong><code>商品番号</code>(상품 번호)</strong> 열이 부품번호입니다(예: <code>92200-1858</code>). <strong>이 값만</strong> 복사해 붙여넣기 하세요. <b>②</b> <code>商品名/単価(税込)</code>(상품명·소비세 포함 1개 가격), <b>③</b> <code>数量</code>(수량), <b>④</b> <code>小計</code>(소계)도 여기서 확인할 수 있습니다.<br>
-          왼쪽 <code>見出し番号</code>(도면 번호, 예: 92200)나 <code>部品名</code>(부품명)은 부품번호가 아니니 복사하지 마세요.
+          <b>①</b> <strong>상품 번호 (<code>商品番号</code>)</strong> 열이 부품번호입니다(예: <code>92200-1858</code>). <strong>이 값만</strong> 복사해 붙여넣기 하세요. <b>②</b> 상품명·소비세 포함 1개 가격 (<code>商品名/単価(税込)</code>), <b>③</b> 수량 (<code>数量</code>), <b>④</b> 소계 (<code>小計</code>)도 여기서 확인할 수 있습니다.<br>
+          왼쪽 도면 번호, 예: 92200 (<code>見出し番号</code>)나 부품명 (<code>部品名</code>)은 부품번호가 아니니 복사하지 마세요.
         </div>
         
       </div>
@@ -1984,15 +1984,15 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <a class="fg-img-link" href="yamaha-01-frameno-zoom.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-01-frameno-zoom.png" alt="야마하 공식 사이트 차대번호 입력 칸 두 개" class="fg-img" loading="lazy"></a>
         <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
         <div class="fg-desc">
-          <strong>준비:</strong> 처음 열면 <code>使用約款</code>(이용약관) 화면이 나옵니다. 맨 아래 파란 <strong><code>同意する</code>(동의하기)</strong>를 누르고, <code>カテゴリ選択</code>(카테고리 선택) 화면에서 <strong><code>バイク・スクーター・電動スクーター</code>(바이크·스쿠터·전동 스쿠터)</strong>를 누르세요.<br>
-          <b>①</b> 맨 위 <code>車台番号から正確に検索</code>(차대번호로 정확하게 검색) 아래 빈 칸 <strong>두 개</strong>에 차대번호를 나누어 넣습니다. <strong>왼쪽 칸</strong>은 하이픈(-) 앞의 모델 코드 글자(영문·숫자, 예: <code>RM33J</code>), <strong>오른쪽 칸</strong>은 하이픈(-) 뒤의 숫자(예: <code>001560</code>)입니다. 하이픈(-)은 넣지 않습니다.<br>
-          <b>②</b> 옆의 <strong><code>検索</code>(검색)</strong> 버튼을 누릅니다.<br>
-          <b>③</b> 오른쪽 위 <code>車台番号記載箇所について</code>(차대번호 기재 위치에 대해)를 누르면 차대번호가 적힌 위치를 그린 야마하 공식 안내서(PDF)가 열립니다.
+          <strong>준비:</strong> 처음 열면 이용약관 (<code>使用約款</code>) 화면이 나옵니다. 맨 아래 파란 <strong>동의하기 (<code>同意する</code>)</strong>를 누르고, 카테고리 선택 (<code>カテゴリ選択</code>) 화면에서 <strong>바이크·스쿠터·전동 스쿠터 (<code>バイク・スクーター・電動スクーター</code>)</strong>를 누르세요.<br>
+          <b>①</b> 맨 위 차대번호로 정확하게 검색 (<code>車台番号から正確に検索</code>) 아래 빈 칸 <strong>두 개</strong>에 차대번호를 나누어 넣습니다. <strong>왼쪽 칸</strong>은 하이픈(-) 앞의 모델 코드 글자(영문·숫자, 예: <code>RM33J</code>), <strong>오른쪽 칸</strong>은 하이픈(-) 뒤의 숫자(예: <code>001560</code>)입니다. 하이픈(-)은 넣지 않습니다.<br>
+          <b>②</b> 옆의 <strong>검색 (<code>検索</code>)</strong> 버튼을 누릅니다.<br>
+          <b>③</b> 오른쪽 위 차대번호 기재 위치에 대해 (<code>車台番号記載箇所について</code>)를 누르면 차대번호가 적힌 위치를 그린 야마하 공식 안내서(PDF)가 열립니다.
           <ul>
-            <li><strong>차대번호 검색이 안 될 때:</strong> 아래 <code>モデル名称/ニックネームから検索</code>(모델 이름·별칭으로 검색)에서 <code>排気量</code>(배기량) · <code>モデル名称</code>(모델 명칭) · <code>モデル年度</code>(모델 연식)를 고르고 <code>検索</code>(검색)을 누릅니다. <code>Step1(必須)</code>은 ‘1단계(필수)’라는 뜻입니다.</li>
-            <li><strong>모델 라벨로 찾기:</strong> <code>モデルラベルから正確に検索</code>(모델 라벨로 정확하게 검색)에 <code>登録型式</code>(등록 형식) · <code>製品連番</code>(제품 일련번호) · <code>カラータイプ</code>(컬러 타입)을 넣어도 됩니다.</li>
+            <li><strong>차대번호 검색이 안 될 때:</strong> 아래 모델 이름·별칭으로 검색 (<code>モデル名称/ニックネームから検索</code>)에서 배기량 (<code>排気量</code>) · 모델 명칭 (<code>モデル名称</code>) · 모델 연식 (<code>モデル年度</code>)를 고르고 검색 (<code>検索</code>)을 누릅니다. <code>Step1(必須)</code>은 ‘1단계(필수)’라는 뜻입니다.</li>
+            <li><strong>모델 라벨로 찾기:</strong> 모델 라벨로 정확하게 검색 (<code>モデルラベルから正確に検索</code>)에 등록 형식 (<code>登録型式</code>) · 제품 일련번호 (<code>製品連番</code>) · 컬러 타입 (<code>カラータイプ</code>)을 넣어도 됩니다.</li>
             <li><strong>17자리 차대번호(수출·국내 모델)이거나 검색이 안 되면</strong> 모델 이름 검색을 쓰세요. 이 사이트는 일본 내수 모델 기준이라 수출형과 오래된 모델은 나오지 않을 수 있습니다.</li>
-            <li><strong>이미 부품번호를 알고 있다면:</strong> 맨 아래 <code>部品番号から名称・在庫・希望小売価格を検索</code>(부품번호로 명칭·재고·희망 소매가격 검색)에 <code>部品番号</code>(부품번호)를 넣고 <code>検索</code>(검색)을 누릅니다.</li>
+            <li><strong>이미 부품번호를 알고 있다면:</strong> 맨 아래 부품번호로 명칭·재고·희망 소매가격 검색 (<code>部品番号から名称・在庫・希望小売価格を検索</code>)에 부품번호 (<code>部品番号</code>)를 넣고 검색 (<code>検索</code>)을 누릅니다.</li>
           </ul>
         </div>
         
@@ -2001,15 +2001,15 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="fg-shot-title"><span class="fg-pill ym">2단계</span>도면에서 필요한 부품 고르고 목록에 담기</div>
         <a class="fg-img-link" href="yamaha-02.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-02.png" alt="야마하 부품 도면과 선택 부품 목록에 추가 버튼" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          모델 목록에서 내 차와 같은 카드를 누르면 <code>絵目次</code>(그림 차례)가 나옵니다. 보고 싶은 부위(예: <code>19 フレーム</code>)를 누르세요.<br>
-          <code>部品選択</code>(부품 선택) 화면에서 <b>①</b> 도면의 번호를 확인하고, <b>②</b> 오른쪽 목록에서 그 번호의 부품 줄을 누르면 도면과 목록이 분홍색으로 표시됩니다. <b>③</b> <strong><code>選択部品リストに追加</code>(선택 부품 목록에 추가)</strong>를 누르면(처음에는 <code>注意事項</code>(주의사항) 안내창이 뜨니 <code>OK</code>), <b>④</b> 맨 아래 왼쪽 <strong><code>在庫価格表示</code>(재고·가격 표시)</strong>를 누르면 재고와 가격이 표시됩니다.
+          모델 목록에서 내 차와 같은 카드를 누르면 그림 차례 (<code>絵目次</code>)가 나옵니다. 보고 싶은 부위(예: <code>19 フレーム</code>)를 누르세요.<br>
+          부품 선택 (<code>部品選択</code>) 화면에서 <b>①</b> 도면의 번호를 확인하고, <b>②</b> 오른쪽 목록에서 그 번호의 부품 줄을 누르면 도면과 목록에서 해당 부품 줄이 강조 표시됩니다. <b>③</b> <strong>선택 부품 목록에 추가 (<code>選択部品リストに追加</code>)</strong>를 누르면(처음에는 주의사항 (<code>注意事項</code>) 안내창이 뜨니 <code>OK</code>), <b>④</b> 맨 아래 왼쪽 <strong>재고·가격 표시 (<code>在庫価格表示</code>)</strong>를 누르면 재고와 가격이 표시됩니다.
         </div>
       </div>
       <div class="fg-shot">
         <div class="fg-shot-title"><span class="fg-pill ym">3단계</span>부품번호만 복사해 붙여넣기</div>
         <a class="fg-img-link" href="yamaha-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-03.png" alt="야마하 선택 부품 목록의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          맨 아래 <code>選択部品リスト</code>(선택 부품 목록)에서 <b>①</b> <strong><code>部品番号</code>(부품번호)</strong> 열의 값을 한 칸 통째로 복사해 붙여넣기 하세요(예: <code>90105-10219</code>). <b>②</b> <code>個数</code>(수량), <b>③</b> <code>在庫</code>(재고, <code>あり</code>=있음), <b>④</b> <code>希望小売価格(税込)</code>(희망 소매가격, 소비세 포함)도 여기서 확인할 수 있습니다. <b>⑤</b> <code>在庫価格表示</code>(재고·가격 표시)를 다시 누르면 최신 재고·가격으로 바뀝니다. <b>⑥</b> 조회 시각도 함께 확인하세요.
+          맨 아래 선택 부품 목록 (<code>選択部品リスト</code>)에서 <b>①</b> <strong>부품번호 (<code>部品番号</code>)</strong> 열의 값을 한 칸 통째로 복사해 붙여넣기 하세요(예: <code>90105-10219</code>). <b>②</b> 수량 (<code>個数</code>), <b>③</b> <code>在庫</code>(재고, <code>あり</code>=있음), <b>④</b> 희망 소매가격, 소비세 포함 (<code>希望小売価格(税込)</code>)도 여기서 확인할 수 있습니다. <b>⑤</b> 재고·가격 표시 (<code>在庫価格表示</code>)를 다시 누르면 최신 재고·가격으로 바뀝니다. <b>⑥</b> 조회 시각도 함께 확인하세요.
         </div>
         
       </div>
