@@ -1006,10 +1006,12 @@ function extractFromPaste() {
   const ta = document.getElementById('pn-input');
   const raw = ta.value || '';
   if (!raw.trim()) { toast('먼저 일본 사이트 목록을 붙여넣어 주세요'); return; }
+  // EX-7: 이전 추출 메타데이터 잔존 방지
+  parsedMeta.clear();
   const PN_TOKEN = /\b([A-Z0-9]{2,6}-[A-Z0-9]{3,6}(?:-[A-Z0-9]{2,5})?)\b/gi;
   const isIgnore = (s) => {
     if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return true; // 날짜
-    if (/^0\d{1,3}-\d{2,4}/.test(s)) return true;   // 전화번호
+    if (/^0\d{1,3}-\d{2,4}-\d{3,4}$/.test(s)) return true; // 전화번호(3구간만 제외, EX-10)
     if (/^MW-\d+-\d+$/i.test(s)) return true;      // 주문번호
     if (/^(?:19|20)\d{2}-\d{2}$/.test(s)) return true;
     return false;
@@ -1028,32 +1030,93 @@ function extractFromPaste() {
       tokens.push({ tok, start: m.index, end: m.index + m[0].length });
     }
     if (!tokens.length) return;
-    // 엔화 가격 추출 (¥/￥ 접두 또는 円 접미)
+
+    const cols = line.split('\t').map(c => c.trim()).filter(c => c.length > 0);
+    // EX-1: 치수 패턴(6.5X11.5X1.6 등)을 제거한 문자열에서 수량 탐색
+    const stripDims = (s) => s.replace(/\d+(?:\.\d+)?\s*[xX×]\s*\d+(?:\.\d+)?(?:\s*[xX×]\s*\d+(?:\.\d+)?)?/g, ' ');
+
+    // EX-5: 税込 우선 가격 추출 (단위 없는 탭 숫자 열도 EX-2로 처리)
     let jpy = 0;
-    const pm = line.match(/[¥￥]\s*([\d,]+)/) || line.match(/([\d,]+)\s*円/);
-    if (pm) {
-      const val = parseInt(pm[1].replace(/,/g, ''), 10);
-      if (val > 0 && val < 5000000) jpy = val;
+    let lineTotalJpy = 0;
+    let foundPriceInLine = false;
+    const taxIncMatch = line.match(/[¥￥]\s*([\d,]+)\s*\(?\s*税込\s*\)?/)
+      || line.match(/税込[^¥￥\d]{0,4}[¥￥]\s*([\d,]+)/)
+      || line.match(/([\d,]+)\s*円\s*\(?\s*税込\s*\)?/);
+    if (taxIncMatch) {
+      const val = parseInt(taxIncMatch[1].replace(/,/g, ''), 10);
+      if (val > 0 && val < 5000000) { jpy = val; foundPriceInLine = true; }
     }
-    // 수량 추출 (가격/엔화/원 제거 후 탐색)
-    const after = line.slice(tokens[0].end).replace(/[¥￥]\s*[\d,]+/g, ' ').replace(/[\d,]+\s*(?:円|원|税込|税抜)/g, ' ');
+    if (!foundPriceInLine) {
+      const allUnitPrices = [...line.matchAll(/[¥￥]\s*([\d,]+)|([\d,]+)\s*円/g)]
+        .map(pm => parseInt((pm[1] || pm[2]).replace(/,/g, ''), 10))
+        .filter(v => v > 0 && v < 5000000);
+      if (allUnitPrices.length >= 2) {
+        // 여러 금액이 있으면 税込/소계 판단 전 첫 유효 단가 + 마지막 소계 보관
+        jpy = allUnitPrices[0];
+        lineTotalJpy = allUnitPrices[allUnitPrices.length - 1];
+        foundPriceInLine = true;
+      } else if (allUnitPrices.length === 1) {
+        jpy = allUnitPrices[0];
+        foundPriceInLine = true;
+      }
+    }
+
+    // EX-3 & EX-4: 수량 추출 (한국어/한자 카운터 \b 버그 수정 + 탭 표 정수 열 인식)
     let qty = 1;
-    const qm = after.match(/(?:[×xX]\s*(\d{1,2})\b|(\d{1,2})\s*(?:個|개|pcs?|ea)\b|qty[:\s]*(\d{1,2})\b)/i)
-      || after.match(/^\s*[\t,;|\s]+(\d{1,2})(?=\s|$)/);
+    let qtyFound = false;
+    const afterNoPrice = stripDims(
+      line.slice(tokens[0].end)
+        .replace(/[¥￥]\s*[\d,]+/g, ' ')
+        .replace(/[\d,]+\s*(?:円|원|\(税込\)|\(税抜\)|税込|税抜)/g, ' ')
+    );
+    const qm = afterNoPrice.match(/(?:[×xX]\s*(\d{1,3})(?![.\d])|(?<!\d)(\d{1,3})\s*(?:個|개|pcs?|ea)(?![a-zA-Z0-9])|qty[:\s]*(\d{1,3})(?!\d))/i);
     if (qm) {
       const n = parseInt(qm[1] || qm[2] || qm[3], 10);
-      if (n >= 1 && n <= 99) qty = n;
+      if (n >= 1 && n <= 999) { qty = n; qtyFound = true; }
     }
-    // 품명 추출 (품번·가격·수량·재고 문구 제거)
+
+    if (cols.length >= 3) {
+      // 탭 표: 품번/재고/가격 아닌 순수 정수 열을 수량(앞쪽)·단위없는 가격(뒤쪽)으로 분리
+      const pnIdx = cols.findIndex(c => c.toUpperCase().includes(tokens[0].tok));
+      const numericCols = [];
+      for (let ci = pnIdx + 1; ci < cols.length; ci++) {
+        const c = cols[ci];
+        if (/^[\d,]+$/.test(c)) {
+          numericCols.push({ idx: ci, val: parseInt(c.replace(/,/g, ''), 10), raw: c });
+        }
+      }
+      if (!qtyFound) {
+        const smallInt = numericCols.find(nc => !nc.raw.includes(',') && nc.val >= 1 && nc.val <= 99 && (numericCols.length >= 2 || foundPriceInLine));
+        if (smallInt) { qty = smallInt.val; qtyFound = true; }
+      }
+      if (!foundPriceInLine && numericCols.length >= 1) {
+        const priceCandidate = numericCols.length >= 2 ? numericCols[numericCols.length - 1] : numericCols[0];
+        if (priceCandidate.val >= 10 && priceCandidate.val < 5000000) {
+          jpy = priceCandidate.val;
+          foundPriceInLine = true;
+        }
+      }
+    }
+    // EX-4: 소계 금액(lineTotalJpy)이 있고 수량>=2인데 jpy*qty != lineTotalJpy라면 소계 기준 단가 보정
+    if (qty >= 2 && lineTotalJpy > jpy && lineTotalJpy % qty === 0 && lineTotalJpy / qty === jpy) {
+      // 이미 단가 jpy가 정확함
+    } else if (!qtyFound && !cols.length && afterNoPrice.trim().match(/^(\d{1,2})\s*$/)) {
+      qty = parseInt(RegExp.$1, 10);
+    }
+
+    // EX-6: 품명 추출 (치수 보존! 가격·수량·재고·세금 라벨만 제거)
     let partName = line
-      .replace(tokens[0].tok, ' ')
       .replace(new RegExp(tokens[0].tok, 'gi'), ' ')
       .replace(/[¥￥]\s*[\d,]+/g, ' ')
-      .replace(/[\d,]+\s*(?:円|원|\(税込\)|\(税抜\)|税込|税抜)/g, ' ')
-      .replace(/(?:[×xX]\s*\d{1,2}|\d{1,2}\s*(?:個|개|pcs?|ea)|qty[:\s]*\d{1,2})/gi, ' ')
-      .replace(/在庫あり|在庫僅少|取寄せ|販売終了|メーカー在庫あり/g, ' ')
+      .replace(/[\d,]+\s*(?:円|원)/g, ' ')
+      .replace(/\(?\s*(?:税込|税抜)\s*\)?/g, ' ')
+      .replace(/(?:(?<!\d)\d{1,3}\s*(?:個|개|pcs?|ea)(?![a-zA-Z0-9])|qty[:\s]*\d{1,3}(?!\d))/gi, ' ')
+      .replace(/(?<![.\d])[×xX]\s*\d{1,3}(?![.\d])/g, ' ')
+      .replace(/在庫あり|在庫僅少|取寄せ|販売終了|メーカー在庫あり|\bあり\b|\bなし\b|あり|なし/g, ' ')
       .replace(/[\t|]/g, ' ')
-      .replace(/\s+/g, ' ')
+      .split(/\s+/)
+      .filter(w => w && !/^[\d,]+$/.test(w))
+      .join(' ')
       .trim();
     if (/^\d{1,2}$/.test(partName)) partName = '';
     if (partName.length > 48) partName = partName.slice(0, 48) + '…';
@@ -1069,15 +1132,16 @@ function extractFromPaste() {
     });
   });
   if (!map.size) {
-    toast('추출할 품번을 못 찾았어요 (예: 16097-0008, 1WS-13440-00)');
+    toast('추출할 부품번호를 못 찾았어요 (예: 16097-0008, 1WS-13440-00)');
     return;
   }
   const out = Array.from(map.entries()).map(([pn, qty]) => `${pn} ${qty}`).join('\n');
   ta.value = out;
   renderPreview();
-  toast(metaFound > 0
-    ? `품번 ${map.size}종 추출 완료! (품명·엔화 참고가 포함)`
-    : `품번 ${map.size}종 자동 추출 완료! (수량을 한 번 더 확인해 주세요)`);
+  const hasPrice = Array.from(parsedMeta.values()).some(v => v.jpy > 0);
+  toast(hasPrice
+    ? `부품번호 ${map.size}종 추출 완료! (품명·엔화 참고가 포함)`
+    : `부품번호 ${map.size}종 추출 완료! (가격 정보 없는 항목은 수량 확인)`);
 }
 function fillExample() {
   parsedMeta.clear();
@@ -1203,7 +1267,16 @@ function submitOrder() {
   };
   list.unshift(entry);
   saveOrders(list);
-  document.getElementById('pn-input').value = '';
+  // OR-1: 접수 후 개인정보·체크박스·메타데이터 초기화
+  ['pn-input', 'cust-name', 'cust-phone', 'cust-email', 'cust-addr', 'cust-pcc', 'cust-otp', 'vin-model', 'vin-no', 'vin-desc'].forEach(fid => {
+    const fel = document.getElementById(fid);
+    if (fel) fel.value = '';
+  });
+  ['chk-pn', 'chk-terms', 'chk-privacy-use', 'chk-privacy-3rd', 'chk-withdraw', 'chk-mkt'].forEach(cid => {
+    const cel = document.getElementById(cid);
+    if (cel) cel.checked = false;
+  });
+  parsedMeta.clear();
   renderPreview();
   toast('견적 요청 접수 완료! (' + id + ')');
   switchTab('track');
@@ -1400,7 +1473,18 @@ function openGuideModal(b, singleBrand) {
     }
   }
   const openLink = document.getElementById('guide-open-link');
-  if (openLink && !singleBrand) openLink.style.display = 'none';
+  if (openLink) {
+    if (singleBrand) {
+      const catUrl = pick === 'yamaha'
+        ? 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html'
+        : 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx';
+      openLink.href = catUrl;
+      openLink.textContent = (pick === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 열기 ↗';
+      openLink.style.display = 'inline-flex';
+    } else {
+      openLink.style.display = 'none';
+    }
+  }
   el.classList.add('open');
 }
 function closeGuideModal(hideToday) {
