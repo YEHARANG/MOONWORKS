@@ -220,7 +220,15 @@
   .cat-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    cursor: pointer; text-align: left; color: var(--text); font: inherit;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
   }
+  .cat-card:hover { border-color: rgba(163,230,53,0.65); background: var(--surface-2); transform: translateY(-2px); }
+  .cat-card:active { transform: translateY(0); }
+  .cat-card .c-cta { font-size: 11px; font-weight: 700; color: var(--accent); margin-top: auto; padding-top: 4px; }
+  .cat-card .c-cta.soon { color: var(--cyan); }
+  .foot-brand img { cursor: pointer; transition: transform 0.14s ease; }
+  .foot-brand img:hover { transform: scale(1.05); }
   .cat-card .c-top { display: flex; justify-content: space-between; align-items: center; }
   .cat-card .c-icon { font-size: 22px; }
   .cat-card .c-status { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 999px; }
@@ -434,7 +442,7 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand" onclick="switchTab('home')">
+    <div class="brand" role="button" tabindex="0" onclick="switchTab('home');window.scrollTo({top:0,behavior:'smooth'})" onkeydown="if(event.key==='Enter'||event.key===' '){switchTab('home');window.scrollTo({top:0,behavior:'smooth'});}">
       <div class="brand-mark"><img src="logo-mark.png" alt="MOONWORKS 마크"></div>
       <div class="brand-text">
         <strong>MOONWORKS</strong>
@@ -549,26 +557,30 @@
       </div>
     </div>
     <div class="cat-grid">
-      <div class="cat-card">
+      <button type="button" class="cat-card" onclick="openCategory('oem')">
         <div class="c-top"><span class="c-icon">⚙️</span><span class="c-status open">OPEN</span></div>
         <strong>순정 OEM 부속</strong>
         <span class="desc">엔진 · 프레임 · 전장 · 카울 일본 순정부품 품번 발주</span>
-      </div>
-      <div class="cat-card">
+        <span class="c-cta">주문하러 가기 →</span>
+      </button>
+      <button type="button" class="cat-card" onclick="openCategory('consumables')">
         <div class="c-top"><span class="c-icon">🛢️</span><span class="c-status open">OPEN</span></div>
         <strong>소모품 · 케미컬</strong>
         <span class="desc">오일필터 · 패드 · 씰 · 가스켓 정비 패키지</span>
-      </div>
-      <div class="cat-card">
+        <span class="c-cta">주문하러 가기 →</span>
+      </button>
+      <button type="button" class="cat-card" onclick="openCategory('tuning')">
         <div class="c-top"><span class="c-icon">🔩</span><span class="c-status soon">COMING SOON</span></div>
         <strong>일본 튜닝 파츠</strong>
         <span class="desc">요시무라 · 키타코 · 데이토나 등 직수입 파츠</span>
-      </div>
-      <div class="cat-card">
+        <span class="c-cta soon">오픈 안내 보기 →</span>
+      </button>
+      <button type="button" class="cat-card" onclick="openCategory('gear')">
         <div class="c-top"><span class="c-icon">🪖</span><span class="c-status soon">COMING SOON</span></div>
         <strong>라이딩 기어</strong>
         <span class="desc">헬멧 · 글러브 · 투어링 장비 큐레이션</span>
-      </div>
+        <span class="c-cta soon">오픈 안내 보기 →</span>
+      </button>
     </div>
 
     <div class="sec-head">
@@ -880,7 +892,7 @@
 
   <footer class="site-foot">
     <div class="foot-brand">
-      <img src="logo-mark.png" alt="MOONWORKS 마크">
+      <img src="logo-mark.png" alt="MOONWORKS 마크" role="button" tabindex="0" title="홈으로 이동" onclick="switchTab('home');window.scrollTo({top:0,behavior:'smooth'})">
       <div>
         <strong>MOONWORKS (문웍스)</strong> · moonworks.kr · <strong>해외구매대행(무재고 주문 후 발주)</strong><br>
         대표자: [발급 후 기재] · 사업자등록번호: [발급 후 기재] · 통신판매업: [신고 후 기재]<br>
@@ -1477,5 +1489,61 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
   </div>
 </div>
+
+<!-- Category info modal -->
+<div class="guide-backdrop" id="cat-modal" onclick="if(event.target===this)closeCatModal()">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="cat-modal-title" style="max-width:460px;">
+    <div class="guide-head">
+      <div>
+        <div class="sec-kicker">COMING SOON</div>
+        <h3 id="cat-modal-title">카테고리 오픈 준비 중</h3>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeCatModal()">닫기</button>
+    </div>
+    <p id="cat-modal-desc" style="font-size:13.5px;line-height:1.65;color:var(--muted);margin:10px 0 14px;"></p>
+    <div class="guide-note" id="cat-modal-note"></div>
+    <div class="guide-foot">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeCatModal()">닫기</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeCatModal();switchTab('order');window.scrollTo({top:0,behavior:'smooth'});">부품번호로 사전 문의</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CAT_INFO = {
+  tuning: {
+    title: '🔩 일본 튜닝 파츠 (오픈 준비 중)',
+    desc: '요시무라 · 키타코 · 데이토나 등 일본 정품 튜닝 파츠를 순정부속과 같은 해외구매대행 방식으로 준비하고 있어요.',
+    note: '💡 찾으시는 정확한 제품명이나 부품번호가 있다면 지금도 [부품번호 주문] 탭에서 사전 문의로 남겨 주실 수 있어요.'
+  },
+  gear: {
+    title: '🪖 라이딩 기어 (오픈 준비 중)',
+    desc: '헬멧 · 글러브 · 투어링 장비 큐레이션을 준비 중이에요. 안전인증 대상 품목과 사이즈 교환 기준까지 깔끔하게 정리한 뒤 열 예정입니다.',
+    note: '💡 특정 모델·사이즈 확인이 필요하시면 [부품번호 주문] 탭에서 사전 문의로 남겨 주세요.'
+  }
+};
+function openCategory(key) {
+  if (key === 'oem') {
+    switchTab('order');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (key === 'consumables') {
+    switchTab('order');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('오일필터·패드·가스켓 등 소모품도 부품번호로 바로 주문 가능해요! (케미컬 액체류는 금지 품목 확인 필요)');
+    return;
+  }
+  const info = CAT_INFO[key];
+  if (!info) return;
+  document.getElementById('cat-modal-title').textContent = info.title;
+  document.getElementById('cat-modal-desc').textContent = info.desc;
+  document.getElementById('cat-modal-note').textContent = info.note;
+  document.getElementById('cat-modal').classList.add('open');
+}
+function closeCatModal() {
+  document.getElementById('cat-modal').classList.remove('open');
+}
+</script>
 </body>
 </html>
