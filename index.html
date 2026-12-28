@@ -593,6 +593,27 @@
         <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·품번 조회 ↗</a>
       </div>
 
+      <details style="margin-top:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:10px 14px;">
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 복붙하는 방법 (30초 안내)</summary>
+        <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;">
+          <div style="margin-bottom:8px;">
+            <strong style="color:var(--kawasaki);">[카와사키]</strong><br>
+            1) 위 <strong>카와사키 일본 도면·품번 조회 ↗</strong> 클릭 → 차대번호(<code>フレームナンバー</code>) 또는 모델명으로 검색<br>
+            2) 도면에서 필요한 부품을 고른 뒤 목록/장바구니 화면을 <strong>드래그 복사</strong> (PC는 <code>Ctrl+A</code> → <code>Ctrl+C</code>)<br>
+            3) 아래 입력칸에 붙여넣고 <strong>[📋 일본 목록 자동 추출]</strong> 버튼을 누르면 품번·품명·수량·참고가가 자동 정리돼요.
+          </div>
+          <div style="margin-bottom:8px;">
+            <strong style="color:var(--yamaha);">[야마하]</strong><br>
+            1) 위 <strong>야마하 일본 도면·품번 조회 ↗</strong> 클릭 → 첫 화면 <strong><code>同意する</code></strong> → <strong><code>バイク・スクーター</code></strong> 선택<br>
+            2) 차대번호(<code>フレームNO</code>) 또는 모델명 검색 → 부품 체크 후 <strong><code>選択部品一覧</code></strong>(선택 부품 목록) 화면 열기<br>
+            3) 목록을 전체 복사해 아래 입력칸에 붙여넣고 <strong>[📋 일본 목록 자동 추출]</strong> 클릭!
+          </div>
+          <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
+            💡 <strong>꿀팁</strong> 일본 내수 기준 사이트라 수출형 모델이나 옛날 연식이 안 뜨면, 아래 <strong>[차대번호로 찾아 주세요]</strong> 탭으로 요청해 주세요! 추출된 수량과 엔화 참고가는 꼭 한 번 확인해 주세요.
+          </div>
+        </div>
+      </details>
+
       <div class="chip-row" style="margin-top:12px;">
         <button class="chip active" id="mode-pn" onclick="setMode('pn')">품번을 알고 있어요</button>
         <button class="chip" id="mode-vin" onclick="setMode('vin')">차대번호로 찾아 주세요</button>
