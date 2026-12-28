@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0d10">
-<title>MOONWORKS · 문웍스 일본 순정부속 직구</title>
+<title>MOONWORKS · 문웍스 일본 순정부속 구매대행</title>
 <style>
   :root {
     --bg: #0b0d10;
@@ -396,6 +396,24 @@
     .quote-grid { grid-template-columns: 1fr 1fr; }
     .progress { grid-template-columns: repeat(3, 1fr); }
   }
+  /* Guide modal */
+  .guide-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 11, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .guide-backdrop.open { display: flex; }
+  .guide-modal { width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; background: #0f141b; border: 1px solid rgba(132, 204, 22, 0.35); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); padding: 20px; color: var(--ink); }
+  .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .guide-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
+  .guide-close-x { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--ink); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .guide-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 14px; }
+  .guide-steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .guide-step { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+  .guide-step strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
+  .guide-step .num { color: var(--kawasaki); font-weight: 800; margin-right: 4px; }
+  .guide-note { font-size: 12px; color: var(--ink); background: rgba(132,204,22,0.08); border: 1px solid rgba(132,204,22,0.22); border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; line-height: 1.55; }
+  .guide-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 12px; }
+  @media (max-width: 640px) {
+    .guide-steps-3 { grid-template-columns: 1fr; }
+    .guide-modal { padding: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -411,7 +429,7 @@
     </div>
     <nav class="tabs" aria-label="주요 메뉴">
       <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">홈</button>
-      <button class="tab-btn" data-tab="order" onclick="switchTab('order')">품번 주문</button>
+      <button class="tab-btn" data-tab="order" onclick="switchTab('order')">부품번호 주문</button>
       <button class="tab-btn" data-tab="track" onclick="switchTab('track')">진행 조회 <span class="badge" id="nav-count">2</span></button>
       <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">약관·안내</button>
       <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')">사장님 관리</button>
@@ -426,7 +444,7 @@
     <div class="hero">
       <div>
         <div class="hero-stripe"><span class="dot"></span> JAPAN DIRECT OEM PARTS · 해외구매대행</div>
-        <h1>사진 없어도 OK.<br><em>품번 한 줄</em>로 끝내는<br>일본 순정부속 직구</h1>
+        <h1>사진 없어도 OK.<br><em>부품번호 한 줄</em>로 끝내는<br>일본 순정부속 구매대행</h1>
         <p class="lead">카와사키 · 야마하 일본 협력사 직발주(무재고 주문 후 발주).<br>도면 번호만 붙여 넣으면 확정 견적·발주·통관까지 문웍스가 한 번에 챙겨요.</p>
 
         <div class="quick-bar">
@@ -476,7 +494,7 @@
     <div class="trust-grid">
       <div class="trust-item"><strong>100% 일본 정품</strong><span>일본 현지 협력업체 직발주</span></div>
       <div class="trust-item"><strong>무재고 해외구매대행</strong><span>주문 확정 후 고객 명의 통관</span></div>
-      <div class="trust-item"><strong>일괄 품번 검증</strong><span>중복 합산 · 형식 오류 자동 체크</span></div>
+      <div class="trust-item"><strong>일괄 부품번호 검증</strong><span>중복 합산 · 형식 오류 자동 체크</span></div>
       <div class="trust-item"><strong>투명한 취소·환불</strong><span>발주 전 전액 환불 · 3단 기준</span></div>
     </div>
 
@@ -484,7 +502,7 @@
       <div>
         <div class="sec-kicker">BRANDS</div>
         <h2>주력 브랜드 바로가기</h2>
-        <p>공식 파츠 카탈로그에서 품번을 확인하고 그대로 붙여 넣으세요.</p>
+        <p>공식 파츠 카탈로그에서 부품번호를 확인하고 그대로 붙여 넣으세요.</p>
       </div>
     </div>
     <div class="brand-grid">
@@ -493,8 +511,8 @@
         <h3>카와사키 순정부속</h3>
         <p>Ninja · Z · KLX · W · ZX 시리즈.<br>엔진·가스켓·볼트·카울까지 일본 도면 번호로 정확하게.</p>
         <div class="b-actions">
-          <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">카와사키 품번 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">일본 공식 도면·품번 조회 ↗</a>
+          <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">카와사키 부품번호 주문</button>
+          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
       <div class="brand-card ym">
@@ -502,8 +520,8 @@
         <h3>야마하 순정부속</h3>
         <p>YZF-R · MT · XMAX · SR · TRACER 시리즈.<br>단종 직전 소모품·볼트류까지 협력업체 재고 확인 후 발주.</p>
         <div class="b-actions">
-          <button class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" onclick="startBrand('yamaha')">야마하 품번 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">일본 공식 도면·품번 조회 ↗</a>
+          <button class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" onclick="startBrand('yamaha')">야마하 부품번호 주문</button>
+          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
     </div>
@@ -512,7 +530,7 @@
       <div>
         <div class="sec-kicker">CATEGORIES</div>
         <h2>문웍스 카테고리 확장 로드맵</h2>
-        <p>순정부속 직구로 시작해 바이크 튜닝·라이딩 용품까지 한곳에서.</p>
+        <p>순정부속 해외구매대행으로 시작해 오토바이 튜닝·라이딩 용품까지 한곳에서.</p>
       </div>
     </div>
     <div class="cat-grid">
@@ -566,8 +584,8 @@
   <!-- ================= ORDER TAB ================= -->
   <section id="view-order" class="view">
     <div class="panel">
-      <h2>품번 일괄 주문 / 견적 요청</h2>
-      <p class="sub">브랜드를 고르고 파트번호를 한 줄에 하나씩 붙여 넣어 주세요. (<code>품번 수량</code> 형식 지원)</p>
+      <h2>부품번호 일괄 주문 / 견적 요청</h2>
+      <p class="sub">브랜드를 고르고 부품번호를 한 줄에 하나씩 붙여 넣어 주세요. (<code>부품번호 수량</code> 형식 지원)</p>
 
       <div class="callout">
         <strong>해외구매대행(주문 후 발주) 안내</strong><br>
@@ -589,45 +607,46 @@
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 카와사키 일본 도면·품번 조회 ↗</a>
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·품번 조회 ↗</a>
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 카와사키 일본 도면·부품번호 조회 ↗</a>
+        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
       </div>
 
       <details style="margin-top:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:10px 14px;">
-        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 복붙하는 방법 (30초 안내)</summary>
+        <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 부품번호 조회하는 방법</summary>
         <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;">
           <div style="margin-bottom:8px;">
-            <strong style="color:var(--kawasaki);">[카와사키]</strong><br>
-            1) 위 <strong>카와사키 일본 도면·품번 조회 ↗</strong> 클릭 → 차대번호(<code>フレームナンバー</code>) 또는 모델명으로 검색<br>
-            2) 도면에서 필요한 부품을 고른 뒤 목록/장바구니 화면을 <strong>드래그 복사</strong> (PC는 <code>Ctrl+A</code> → <code>Ctrl+C</code>)<br>
-            3) 아래 입력칸에 붙여넣고 <strong>[📋 일본 목록 자동 추출]</strong> 버튼을 누르면 품번·품명·수량·참고가가 자동 정리돼요.
+            <strong style="color:var(--kawasaki);">[카와사키 조회 방법]</strong><br>
+            1) 위 <strong>카와사키 일본 도면·부품번호 조회 ↗</strong> 열기<br>
+            2) <strong>차대번호(<code>フレームナンバー</code>)</strong> 입력 후 검색 버튼(<code>SEARCH</code>) 클릭 (안 뜨면 아래 모델 찾기 <code>モデルから探す</code>에서 종류·연식·모델명 선택)<br>
+            3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
           <div style="margin-bottom:8px;">
-            <strong style="color:var(--yamaha);">[야마하]</strong><br>
-            1) 위 <strong>야마하 일본 도면·품번 조회 ↗</strong> 클릭 → 첫 화면 <strong><code>同意する</code></strong> → <strong><code>バイク・スクーター</code></strong> 선택<br>
-            2) 차대번호(<code>フレームNO</code>) 또는 모델명 검색 → 부품 체크 후 <strong><code>選択部品一覧</code></strong>(선택 부품 목록) 화면 열기<br>
-            3) 목록을 전체 복사해 아래 입력칸에 붙여넣고 <strong>[📋 일본 목록 자동 추출]</strong> 클릭!
+            <strong style="color:var(--yamaha);">[야마하 조회 방법]</strong><br>
+            1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> 열기 → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
+            2) <strong>차대번호(<code>フレームNO</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록(<code>絵目次</code>)에서 부품 클릭<br>
+            3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
           <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
-            💡 <strong>꿀팁</strong> 일본 내수 기준 사이트라 수출형 모델이나 옛날 연식이 안 뜨면, 아래 <strong>[차대번호로 찾아 주세요]</strong> 탭으로 요청해 주세요! 추출된 수량과 엔화 참고가는 꼭 한 번 확인해 주세요.
+            💡 <strong>참고</strong> 일본 내수 모델 기준이라 수출형·1990년 이전 구형은 안 나올 수 있어요. 조회가 안 되면 아래 <strong>[차대번호로 찾아 주세요]</strong>를 눌러 주세요! (표시되는 엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
           </div>
         </div>
       </details>
 
       <div class="chip-row" style="margin-top:12px;">
-        <button class="chip active" id="mode-pn" onclick="setMode('pn')">품번을 알고 있어요</button>
+        <button class="chip active" id="mode-pn" onclick="setMode('pn')">부품번호를 알고 있어요</button>
         <button class="chip" id="mode-vin" onclick="setMode('vin')">차대번호로 찾아 주세요</button>
       </div>
 
       <div id="box-pn">
-        <label class="f-lbl">파트번호 입력 (한 줄에 하나, 예: 16097-0008 2 · 일본 사이트 목록 통째 복붙 가능)</label>
-        <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 카와사키·야마하 부품 목록을 통째로 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
+        <label class="f-lbl">부품번호 입력 (한 줄에 하나, 예: 16097-0008 2 · 일본 사이트 목록 통째 복사·붙여넣기 가능)</label>
+        <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 카와사키·야마하 부품 목록을 통째로 복사해 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 품번 넣기</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 부품번호 넣기</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';parsedMeta.clear();renderPreview();">지우기</button>
         </div>
-        <div class="help-txt" style="margin-top:6px;">두 공식 사이트 모두 <strong>차대번호(프레임 번호)</strong>로 조회 가능해요. 부품 목록을 긁어 복사해 붙여넣은 뒤 <strong>[일본 목록 자동 추출]</strong>을 누르면 품번·수량만 자동으로 정리돼요.</div>
+        <div class="help-txt" style="margin-top:6px;">두 공식 사이트 모두 <strong>차대번호(프레임 번호)</strong>로 조회 가능해요. 부품 목록을 복사해 붙여넣은 뒤 <strong>[일본 목록 자동 추출]</strong>을 누르면 부품번호·부품명·수량·참고가가 자동으로 정리돼요.</div>
         <div id="pn-preview"></div>
       </div>
 
@@ -712,7 +731,7 @@
         </label>
         <label class="chk-row">
           <input type="checkbox" id="chk-privacy-3rd">
-          <span><span class="tag-req">[필수]</span> 개인정보 제3자 제공(관세사·특송·배송대행·PG사 등, 일본 협력사에는 통관번호 미제공)에 동의합니다.</span>
+          <span><span class="tag-req">[필수]</span> 개인정보 제3자 제공(관세사·특송사·배송대행지·결제대행사 등, 일본 협력사에는 개인통관고유부호 미제공)에 동의합니다.</span>
         </label>
         <label class="chk-row">
           <input type="checkbox" id="chk-mkt">
@@ -750,7 +769,7 @@
         <button class="chip active" data-pol="terms" onclick="showPolicy('terms')">이용약관 (17조)</button>
         <button class="chip" data-pol="refund" onclick="showPolicy('refund')">별표1 · 취소/환불</button>
         <button class="chip" data-pol="resp" onclick="showPolicy('resp')">별표2 · 책임 구분</button>
-        <button class="chip" data-pol="customs" onclick="showPolicy('customs')">관부가세 · PCCC</button>
+        <button class="chip" data-pol="customs" onclick="showPolicy('customs')">관부가세 · 개인통관고유부호</button>
         <button class="chip" data-pol="privacy" onclick="showPolicy('privacy')">개인정보 · 제3자 제공</button>
       </div>
 
@@ -761,7 +780,7 @@
         <div class="policy-article"><h4>제7조 (품번 주문 및 차대번호 조회 대행 책임)</h4><p>고객이 직접 입력한 품번은 고객이 최종 확인한 것으로 보고 그대로 발주합니다. 차대번호·사진 조회 대행을 요청해 문웍스가 확인·안내한 품번은 문웍스가 책임을 집니다.</p></div>
         <div class="policy-article"><h4>제8조~제9조 (통관 · 관부가세)</h4><p>고객은 본인 개인통관고유부호·일회용 인증번호(해당 시)·성명·연락처·주소·이메일을 정확히 제공해야 합니다. 일본 발송 150달러 이하 자가사용 물품은 목록통관 면세, 초과 시 총과세가격 전체에 관·부가세가 부과됩니다. 개인통관고유부호는 일본 협력사에 제공하지 않습니다.</p></div>
         <div class="policy-article"><h4>제10조 (청약철회 3단 구조 · 지연배상금 · 미개시 비용)</h4><p>① <strong>발주 개시 전</strong>: 언제든 무료 취소 · 3영업일 내 전액 환불 (발주 일시 미증빙 시에도 동일).<br>② <strong>발주 개시 후</strong>: 사전 별도 고지·전자 동의를 받은 주문에 한해 단순변심 청약철회 제한 (미동의 주문은 증빙 실비 부담 시 철회 가능, 대행수수료·위약금 청구 없음, <strong>미개시 국제·국내 운송비와 미발생 관부가세 전액 환급</strong>).<br>③ <strong>하자 · 오배송 · 표시광고 불일치</strong>: 동의와 무관하게 수령 후 3개월 이내(안 날부터 30일 이내) 교환·환불, 비용은 문웍스 부담.<br>④ 재화 반환일(발주 전 취소·미공급·용역은 청약철회일)부터 3영업일 초과 시 그 다음 날부터 실제 환급일까지 법정 지연배상금(<strong>연 15%</strong>, 일할)을 지급합니다.</p></div>
-        <div class="policy-article"><h4>제11조~제17조 (생활화학 금지 · 위험물 · 부품 특화 · 장기 미수령)</h4><p>· <strong>생활화학제품법 금지 품목</strong>: 워셔액·부동액·세정제·제거제·광택코팅제·윤활제 등 미신고 생활화학제품은 법령상 구매대행 불가합니다.<br>· <strong>항공 위험물</strong>: 리튬배터리·오일·브레이크액·스프레이·도료·가스 쇼바(압력 용기) 등은 취소되거나 해상 전환(추가 운임·기간)될 수 있습니다.<br>· <strong>순정부품 특화</strong>: 제조사 대체 품번(supersession), 최소 주문수량(LOT), 신품 공정상 미세 외관 공차는 발주 전 안내·확인 후 진행합니다.<br>· <strong>장기 미수령</strong>: 1주일 이상 수령 요청 후 미수령 시 1개월 이상 처분 지시를 최고하며, 경매·매각·공탁 후 실제 비용을 공제한 잔액을 반환·공탁합니다(청약철회 건 제외). 분쟁은 1372·한국소비자원·전자거래분쟁조정위원회, 통관 문의는 관세청(125).</p></div>
+        <div class="policy-article"><h4>제11조~제17조 (생활화학 금지 · 위험물 · 부품 특화 · 장기 미수령)</h4><p>· <strong>생활화학제품법 금지 품목</strong>: 워셔액·부동액·세정제·제거제·광택코팅제·윤활제 등 미신고 생활화학제품은 법령상 구매대행 불가합니다.<br>· <strong>항공 위험물</strong>: 리튬배터리·오일·브레이크액·스프레이·도료·가스 쇼바(압력 용기) 등은 취소되거나 해상 전환(추가 운임·기간)될 수 있습니다.<br>· <strong>순정부품 특화</strong>: 제조사 대체 부품번호(supersession), 최소 주문수량(묶음 판매 단위), 신품 공정상 미세 외관 공차는 발주 전 안내·확인 후 진행합니다.<br>· <strong>장기 미수령</strong>: 1주일 이상 수령 요청 후 미수령 시 1개월 이상 처분 지시를 최고하며, 경매·매각·공탁 후 실제 비용을 공제한 잔액을 반환·공탁합니다(청약철회 건 제외). 분쟁은 1372·한국소비자원·전자거래분쟁조정위원회, 통관 문의는 관세청(125).</p></div>
       </div>
 
       <div id="pol-refund" class="policy-body">
@@ -801,7 +820,7 @@
       <div id="pol-customs" class="policy-body">
         <div class="policy-article"><h4>목록통관 면세 · 과세 기준</h4><p>일본 발송 자가사용 물품은 물품가격(물품대금+현지세금·내륙운임) <strong>미화 150달러 이하</strong> 시 관·부가세 면제입니다. 초과 시 초과분이 아니라 <strong>총과세가격(물품가격+국제운송비+보험료) 전체</strong>에 과세됩니다.</p></div>
         <div class="policy-article"><h4>세율 예시 (이륜자동차 부분품 HS 8714.10)</h4><p>기본세율 <strong>8%</strong> + 부가가치세 <strong>10%</strong> (예: 과세가격 300,000원 → 관세 24,000원 + 부가세 32,400원 = 56,400원). RCEP 협정세율(4%)은 원산지 증명 요건 충족 시 적용됩니다.</p></div>
-        <div class="policy-article"><h4>합산과세 주의 (고시 제2025-66호 제68조)</h4><p>입항일이 같다는 이유만으로 합산과세하던 기준은 폐지(2022.11.17)되었습니다. 현행 기준상 ① 하나의 B/L·AWB 분할 통관, ② <strong>같은 해외공급자로부터 같은 날짜에 구매한 물품의 분할 반입</strong>(다른 경로 주문 포함)만 합산과세 대상입니다. 다른 해외공급자·다른 날 구매 건은 원칙적으로 제외됩니다.</p></div>
+        <div class="policy-article"><h4>합산과세 주의 (고시 제2025-66호 제68조)</h4><p>입항일이 같다는 이유만으로 합산과세하던 기준은 폐지(2022.11.17)되었습니다. 현행 기준상 ① 하나의 선하증권·항공화물운송장 분할 통관, ② <strong>같은 해외공급자로부터 같은 날짜에 구매한 물품의 분할 반입</strong>(다른 경로 주문 포함)만 합산과세 대상입니다. 다른 해외공급자·다른 날 구매 건은 원칙적으로 제외됩니다.</p></div>
         <div class="policy-article"><h4>개인 자가사용 vs 사업자·정비소 통관 구분</h4><p>사업자·재판매 목적 수입은 목록통관·150달러 면세가 불가하며 <strong>사업자통관고유부호</strong>로 일반수입신고(관부가세 전액 과세)해야 합니다. 개인통관고유부호 대여·무단 사용 시 관세법상 처벌될 수 있습니다.</p></div>
         <div class="policy-article"><h4>개인통관고유부호 · 일회용 인증번호 (2026.08.28 시행)</h4><p>관세청 전자상거래 통관포털(ecos.customs.go.kr) 또는 모바일관세청 앱에서 무료 발급합니다. 신규 발급·정보 변경자는 주문 시 일회용 인증번호 입력이 필요하며, 기존 발급자는 2027년 생일 전후 갱신 시점부터 적용됩니다.</p></div>
       </div>
@@ -813,7 +832,7 @@
             <tbody>
               <tr><td>성명·연락처·주소·이메일</td><td>견적·배송·통관</td><td>목적 달성 후 파기 (법정 보존: 계약·결제 5년, 불만 3년)</td></tr>
               <tr><td>개인통관고유부호·일회용 인증번호</td><td>수입신고·통관 검증</td><td>통관 완료 후 파기(법정 제외). <strong>일본 협력사 미제공</strong></td></tr>
-              <tr><td>제3자 제공 대상</td><td>관세사·특송·배대지·PG·호스팅</td><td>업무 완료 시까지 (배대지는 통관부호 제외)</td></tr>
+              <tr><td>제3자 제공 대상</td><td>관세사·특송사·배송대행지·결제대행사·호스팅사</td><td>업무 완료 시까지 (배송대행지는 개인통관고유부호 제외)</td></tr>
             </tbody>
           </table>
         </div>
@@ -938,6 +957,7 @@ function switchTab(name) {
   document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
   if (name === 'track') renderTrack();
   if (name === 'admin') renderAdmin();
+  if (name === 'order') maybeShowGuideModal();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showPolicy(id) {
@@ -1314,6 +1334,63 @@ function renderAdmin() {
 }
 
 updateCount(loadOrders());
+
+function getKstTodayKey() {
+  const now = new Date();
+  const kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+  const y = kst.getFullYear();
+  const m = String(kst.getMonth() + 1).padStart(2, '0');
+  const d = String(kst.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function openGuideModal() {
+  const el = document.getElementById('guide-modal-backdrop');
+  if (el) el.classList.add('open');
+}
+function closeGuideModal(hideToday) {
+  if (hideToday) {
+    try { localStorage.setItem('mw_guide_hide_date', getKstTodayKey()); } catch (e) {}
+  }
+  const el = document.getElementById('guide-modal-backdrop');
+  if (el) el.classList.remove('open');
+}
+function maybeShowGuideModal() {
+  let hidden = '';
+  try { hidden = localStorage.getItem('mw_guide_hide_date') || ''; } catch (e) {}
+  if (hidden !== getKstTodayKey()) openGuideModal();
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuideModal(false); });
 </script>
+
+<div id="guide-modal-backdrop" class="guide-backdrop" onclick="if(event.target===this) closeGuideModal(false);">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+    <div class="guide-head">
+      <h3 id="guide-modal-title">📖 일본 공식 사이트 부품 조회 · 주문 방법</h3>
+      <button type="button" class="guide-close-x" aria-label="닫기" onclick="closeGuideModal(false)">×</button>
+    </div>
+    <img src="paste-guide.png" alt="일본 도면 조회, 부품 목록 복사, 문웍스 붙여넣기 3단계 안내 그림" class="guide-img">
+    <div class="guide-steps-3">
+      <div class="guide-step">
+        <strong><span class="num">1단계</span> 공식 도면에서 부품 찾기</strong>
+        카와사키·야마하 일본 공식 사이트에서 <strong>차대번호</strong> 또는 모델명으로 검색하고, 도면에서 필요한 부품을 눌러 <strong>부품번호·수량·가격(소비세 포함)</strong>을 확인하세요.
+      </div>
+      <div class="guide-step">
+        <strong><span class="num">2단계</span> 부품 목록 복사하기</strong>
+        확인한 부품 목록(야마하는 <strong>선택 부품 목록</strong>)을 마우스나 손가락으로 끌어 <strong>복사</strong>하세요. (컴퓨터에서는 전체 선택 후 복사)
+      </div>
+      <div class="guide-step">
+        <strong><span class="num">3단계</span> 문웍스에 붙여넣고 정리</strong>
+        주문 화면 입력칸에 <strong>붙여넣기</strong>하고 <strong>[일본 목록 자동 추출]</strong> 버튼을 누르면 부품번호·부품명·수량·참고가가 자동으로 정리됩니다.
+      </div>
+    </div>
+    <div class="guide-note">
+      💡 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 안 나올 수 있어요. 조회가 어려우시면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
+    </div>
+    <div class="guide-foot">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeGuideModal(true)">오늘 하루 그만 보기</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeGuideModal(false)">알겠어요 · 닫기</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
