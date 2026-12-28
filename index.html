@@ -459,6 +459,71 @@
     .guide-steps-3 { grid-template-columns: 1fr; }
     .guide-modal { padding: 16px; }
   }
+
+/* fg-guide */
+/* ▼ 차대번호로 조회하기 팝업 (접두사 fg-, 기존 guide-*·btn-* 와 충돌 없음) */
+/* ============================================================
+   [붙여넣기 1] 차대번호로 조회하기 팝업 전용 CSS
+   - 모든 클래스 접두사는 fg- (기존 guide-*, btn-* 와 충돌 없음)
+   - 기존 0-index.html 의 <style> 닫는 태그 바로 앞에 붙여넣기
+   ============================================================ */
+.fg-backdrop { position: fixed; inset: 0; background: rgba(7, 9, 13, 0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; }
+.fg-backdrop.open { display: flex; }
+.fg-modal { width: 100%; max-width: 800px; max-height: 92vh; overflow-y: auto; background: #0f141b; border: 1px solid rgba(163, 230, 53, 0.35); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); padding: 20px; color: #f8fafc; }
+.fg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.fg-head-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fg-logo { width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px rgba(163,230,53,0.35); display: block; }
+.fg-brand { font-size: 12px; font-weight: 800; color: #f8fafc; letter-spacing: 0.04em; padding-right: 10px; margin-right: 2px; border-right: 1px solid #475569; white-space: nowrap; }
+.fg-head h3 { font-size: 17px; font-weight: 800; margin: 0; line-height: 1.35; }
+.fg-close-x { background: rgba(255,255,255,0.06); border: 1px solid #262f3d; color: #f8fafc; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fg-lead { font-size: 13px; line-height: 1.65; color: #e2e8f0; background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.28); border-radius: 12px; padding: 11px 13px; margin-bottom: 8px; }
+.fg-lead strong { color: #a3e635; }
+.fg-lead b { color: #f8fafc; }
+.fg-warn { font-size: 12.5px; line-height: 1.6; color: #fde68a; background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.32); border-radius: 12px; padding: 10px 13px; margin-bottom: 12px; }
+.fg-warn b { color: #fbbf24; }
+.fg-card { background: rgba(255,255,255,0.03); border: 1px solid #262f3d; border-radius: 12px; padding: 12px 13px; margin-bottom: 12px; }
+.fg-card-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+.fg-find-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fg-find { background: rgba(255,255,255,0.025); border: 1px solid #262f3d; border-radius: 10px; padding: 9px 10px; font-size: 12px; line-height: 1.6; color: #98a4b7; }
+.fg-find strong { display: block; color: #f8fafc; font-size: 12.5px; margin-bottom: 3px; }
+.fg-find b { color: #e2e8f0; }
+.fg-link { color: #a3e635; font-weight: 700; text-decoration: underline; }
+.fg-format { font-size: 12px; line-height: 1.6; color: #98a4b7; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #262f3d; }
+.fg-format b { color: #f8fafc; }
+.fg-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.fg-tab { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid #262f3d; background: rgba(255,255,255,0.03); color: #98a4b7; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.fg-tab.active.kw { border-color: rgba(132,204,22,0.6); background: rgba(132,204,22,0.14); color: #84cc16; }
+.fg-tab.active.ym { border-color: rgba(56,189,248,0.6); background: rgba(56,189,248,0.14); color: #38bdf8; }
+.fg-panel { display: none; }
+.fg-panel.active { display: block; }
+.fg-shot { background: rgba(255,255,255,0.025); border: 1px solid #262f3d; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+.fg-shot-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; line-height: 1.5; }
+.fg-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-right: 6px; background: rgba(132,204,22,0.18); color: #84cc16; }
+.fg-pill.ym { background: rgba(56,189,248,0.18); color: #38bdf8; }
+.fg-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #262f3d; display: block; }
+.fg-img-link { display: block; cursor: zoom-in; }
+.fg-zoom-hint { font-size: 11px; color: #6e7b8f; margin-top: 5px; }
+.fg-desc { font-size: 12.5px; color: #98a4b7; line-height: 1.68; margin-top: 8px; }
+.fg-desc strong { color: #f8fafc; }
+.fg-desc b { color: #f8fafc; }
+.fg-desc code, .fg-warn code, .fg-format code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; background: rgba(255,255,255,0.06); border: 1px solid #262f3d; border-radius: 4px; padding: 1px 4px; color: #e2e8f0; white-space: nowrap; }
+.fg-desc ul { margin: 6px 0 0; padding-left: 16px; }
+.fg-desc li { margin-bottom: 4px; }
+.fg-more { margin-top: 8px; font-size: 12px; color: #98a4b7; }
+.fg-more summary { cursor: pointer; color: #a3e635; font-weight: 700; font-size: 12px; }
+.fg-more img { margin-top: 8px; }
+.fg-note { font-size: 12px; color: #e2e8f0; background: rgba(132,204,22,0.08); border: 1px solid rgba(132,204,22,0.22); border-radius: 10px; padding: 9px 12px; margin-bottom: 14px; line-height: 1.6; }
+.fg-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; border-top: 1px solid #262f3d; padding-top: 12px; }
+.fg-foot .btn { cursor: pointer; }
+.fg-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .fg-modal { padding: 16px; }
+  .fg-find-grid { grid-template-columns: 1fr; }
+  .fg-head h3 { font-size: 15.5px; }
+  .fg-foot-right { width: 100%; }
+  .fg-foot-right .btn { flex: 1; }
+}
+
 </style>
 </head>
 <body>
@@ -502,6 +567,7 @@
         </div>
         <div class="hero-actions">
           <button class="btn btn-ghost btn-sm" onclick="openStepsModal()">이용 방법 3단계</button>
+          <button class="btn btn-ghost btn-sm" onclick="openFgGuide()">🔎 차대번호로 조회하기</button>
           <button class="btn btn-ghost btn-sm" onclick="switchTab('policy')">약관 · 관부가세 안내</button>
           <button class="btn btn-ghost btn-sm" onclick="switchTab('track')">내 주문 진행 조회</button>
         </div>
@@ -645,6 +711,7 @@
         <a id="btn-cat-kw" class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 가와사키 일본 도면·부품번호 조회 ↗</a>
         <a id="btn-cat-ym" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);display:none;" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openFgGuide()">🔎 차대번호로 조회하기</button>
       </div>
       <div class="help-txt" style="margin-top:6px;">※ 문웍스는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
 
@@ -879,7 +946,7 @@
 
     <div class="panel" style="margin-top:16px;">
       <div class="panel-title">🧮 관부가세 $150 간이 계산기 (참고용)</div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">일본 현지 부품가(엔화)를 입력하면 미화 $150 면세 기준 초과 여부와 예상 관부가세를 간이 계산해 드립니다. (기준 참고 환율: 100엔 ≈ 828원 / 1달러 ≈ 1,450원 · 2026-12-28 참고, 실제 과세 환율은 관세청 고시 환율 적용)</p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">일본 현지 부품가(엔화)를 입력하면 미화 $150 면세 기준 초과 여부와 예상 관부가세를 간이 계산해 드립니다. <span id="duty-fx-desc">(기준 참고 환율: 100엔 ≈ 828원 / 1달러 ≈ 1,450원 · 2026-12-28 기본 참고, 실제 과세 환율은 관세청 고시 환율 적용)</span></p>
       <div class="duty-box">
         <div>
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">일본 부품 합계 (엔화 ¥)</label>
@@ -1141,6 +1208,8 @@ async function loadLiveFx() {
       FX_DATE_LABEL = y + '-' + m + '-' + d + ' 자동 반영';
       const dr = document.getElementById('duty-rate');
       if (dr) dr.value = String(Math.round(JPY_RATE * 100));
+      const dfx = document.getElementById('duty-fx-desc');
+      if (dfx) dfx.textContent = '(기준 참고 환율: 100엔 ≈ ' + Math.round(JPY_RATE * 100).toLocaleString('ko-KR') + '원 / 1달러 ≈ ' + USD_KRW_RATE.toLocaleString('ko-KR') + '원 · ' + FX_DATE_LABEL + ', 실제 과세 환율은 관세청 고시 환율 적용)';
       if (typeof renderPreview === 'function') renderPreview();
       if (typeof calcDuty === 'function') calcDuty();
     }
@@ -1371,7 +1440,7 @@ function renderPreview() {
     }).join('') +
     (sumJpy > 0 ? `<tr style="background:rgba(132,204,22,0.08);font-weight:800;"><td colspan="3">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>` : '') +
     `</tbody></table></div>` +
-    (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ 2026-12-28 기준 참고 환율(100엔 = 828원)으로 계산한 일본 현지 부품가 참고치이며, 실제 환율 변동에 따라 달라질 수 있습니다. 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
+    (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ ${FX_DATE_LABEL} 기준 참고 환율(100엔 = ${Math.round(JPY_RATE * 100).toLocaleString('ko-KR')}원)으로 계산한 일본 현지 부품가 참고치이며, 실제 환율 변동에 따라 달라질 수 있습니다. 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
 }
 function submitOrder() {
   const name = document.getElementById('cust-name').value.trim();
@@ -1789,6 +1858,144 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
   </div>
 </div>
 
+
+<!-- fg-guide modal -->
+<!-- ▼ 차대번호로 조회하기 팝업 본체 (기존 guide-backdrop·steps-modal·cat-modal 뒤, </body> 앞) -->
+<div id="fg-backdrop" class="fg-backdrop" onclick="if(event.target===this)closeFgGuide(false)">
+  <div class="fg-modal" role="dialog" aria-modal="true" aria-labelledby="fg-title">
+    <div class="fg-head">
+      <div class="fg-head-title">
+        <img src="logo-mark.png" alt="MOONWORKS" class="fg-logo" width="22" height="22">
+        <span class="fg-brand">MOONWORKS</span>
+        <h3 id="fg-title">공식 사이트에서 차대번호(프레임 번호)로 부품번호 찾기</h3>
+      </div>
+      <button type="button" class="fg-close-x" aria-label="닫기" onclick="closeFgGuide(false)">×</button>
+    </div>
+
+    <div class="fg-lead">
+      <strong>문웍스는 부품번호를 대신 조회·검색해 드리지 않습니다.</strong>
+      고객님이 가와사키·야마하 <b>공식 사이트</b>에서 차대번호(프레임 번호)로 부품번호를 직접 찾아, <b>문웍스 주문 칸에는 부품번호만</b> 입력해 주세요.
+      문웍스는 확인해 주신 부품번호로 <b>실제 일본 재고가 있는지만 확인</b>해 확정 견적 안내와 결제·구매를 도와드립니다.
+    </div>
+    <div class="fg-warn">
+      ⚠️ <b>문웍스 주문 칸에는 차대번호(프레임 번호)를 넣지 마세요.</b> 문웍스에 입력하는 것은 공식 사이트에서 찾은 <b>부품번호</b>뿐입니다. (예: <code>92200-1858</code> · <code>90105-10219</code>)
+    </div>
+
+    <div class="fg-card">
+      <div class="fg-card-title">🪪 차대번호(프레임 번호)는 어디에 적혀 있나요?</div>
+      <div class="fg-find-grid">
+        <div class="fg-find">
+          <strong>1. 국내 서류</strong>
+          자동차등록증 또는 이륜자동차 사용신고필증의 <b>차대번호</b> 칸을 보세요. 보통 17자리 영문·숫자입니다.
+        </div>
+        <div class="fg-find">
+          <strong>2. 일본 서류</strong>
+          자동차검사증(自動車検査証), 경자동차 신고필증(軽自動車届出済証), 자동차 손해배상책임보험 증명서(自動車損害賠償責任保険証明書), 차량 인수 확인서(車両受渡確認書), 보증서(保証書)의 <b>차대번호(車台番号)</b> 칸.
+          <a class="fg-link" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/help/ja/explain_pno_10.pdf" target="_blank" rel="noopener">야마하 공식 ‘차대번호 기재 위치’ 보기 ↗</a>
+        </div>
+        <div class="fg-find">
+          <strong>3. 내 차 몸체</strong>
+          핸들을 한쪽으로 꺾으면 프레임 앞쪽(스티어링 헤드)에 번호가 새겨져 있습니다. 스쿠터는 다리 앞 판넬이나 시트 아래쪽, 비즈니스 모델은 프레임 앞 기둥에 있는 경우가 있습니다. <b>위치는 차종마다 달라요.</b>
+        </div>
+      </div>
+      <div class="fg-format">
+        <b>형식이 두 가지입니다.</b> 17자리 영문·숫자(수출·국내 모델)이거나, 일본 내수 모델처럼 <b>모델 코드-일련번호</b> 형식(예: <code>EX400G-A12345</code>, <code>BJ250F-123456</code>)일 수 있습니다.
+        어느 형식이든 <b>공식 사이트 입력 칸에만</b> 넣고, 문웍스 주문 칸에는 넣지 마세요.
+      </div>
+    </div>
+
+    <div class="fg-tabs" role="tablist" aria-label="제조사 선택">
+      <button type="button" class="fg-tab kw active" data-fgb="kawasaki" role="tab" aria-selected="true" aria-controls="fg-panel-kawasaki" onclick="switchFgBrand('kawasaki')">가와사키 (Kawasaki)</button>
+      <button type="button" class="fg-tab ym" data-fgb="yamaha" role="tab" aria-selected="false" aria-controls="fg-panel-yamaha" onclick="switchFgBrand('yamaha')">야마하 (Yamaha)</button>
+    </div>
+
+    <!-- ───── 가와사키 ───── -->
+    <div id="fg-panel-kawasaki" class="fg-panel active" role="tabpanel">
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill">1단계</span>가와사키 공식 사이트에서 차대번호(프레임 번호) 입력하기</div>
+        <a class="fg-img-link" href="kawasaki-01-frameno-zoom.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-01-frameno-zoom.png" alt="가와사키 공식 사이트 프레임 번호 입력 칸" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          <b>①</b> 화면 왼쪽 <code>フレームナンバーから探す</code>(프레임 번호로 찾기) 아래 <strong><code>フレームナンバーを入力</code>(프레임 번호 입력)</strong> 칸에 차대번호를 그대로 입력합니다. 칸 안의 <code>例) BJ250F-123456</code>(예: BJ250F-123456)은 안내 글자이니 그대로 검색하지 마세요. 칸 아래 <code>※フレームナンバーから探す場合必須</code>(프레임 번호로 찾을 경우 필수)라고 적혀 있습니다.<br>
+          <b>②</b> 바로 아래 <strong><code>SEARCH</code>(검색)</strong> 버튼을 누릅니다.
+          <ul>
+            <li><strong>차대번호 검색이 안 될 때:</strong> 오른쪽 <code>モデルから探す</code>(모델에서 찾기)에서 <code>カテゴリーを選択</code>(카테고리 선택) → <code>モーターサイクル</code>(오토바이) → <code>車両モデルを選択</code>(차량 모델 선택) → <code>SEARCH</code>(검색). <code>年式を選択</code>(연식 선택)은 비워 두어도 됩니다. 가와사키 공식 안내에도 “프레임 번호로 검색해 나오지 않는 모델은 <code>モデルから探す</code>로 다시 검색해 달라”고 적혀 있습니다.</li>
+            <li><strong>17자리 차대번호(수출·국내 모델)이거나 검색이 안 되면</strong> 모델에서 찾기(<code>モデルから探す</code>)를 쓰세요. 이 사이트는 일본 내수 모델 중심(1990년 이후 국내 모델과 2000년 이후 일부 해외 모델)이라 검색되지 않는 차종이 있습니다.</li>
+            <li><strong>이미 부품번호를 알고 있다면:</strong> 화면 맨 위 <code>品番直接入力</code>(부품번호 직접 입력)을 쓰면 됩니다.</li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill">2단계</span>도면에서 필요한 부품 고르기</div>
+        <a class="fg-img-link" href="kawasaki-02.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-02.png" alt="가와사키 부품 도면과 선택 버튼" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          모델 목록이 나오면 내 차와 같은 줄의 <code>パーツイラスト</code>(부품 일러스트) 칸에서 <code>表示</code>(표시)를 누르고, <code>パーツイラスト一覧</code>(부품 일러스트 목록)에서 보고 싶은 부위의 <code>イラストを表示</code>(일러스트 표시)를 누릅니다.<br>
+          <b>①</b> 도면에서 부품을 누르거나, <b>②</b> 아래 목록에서 부품 줄의 <strong><code>選択</code>(선택)</strong> 버튼을 누르면, <b>③</b> 오른쪽 <strong><code>パーツ購入フォーム</code>(부품 구매 양식)</strong>에 부품이 담깁니다.
+        </div>
+      </div>
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill">3단계</span>부품번호만 복사해 붙여넣기</div>
+        <a class="fg-img-link" href="kawasaki-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-03.png" alt="가와사키 부품 구매 양식의 부품번호와 가격" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          <b>①</b> <strong><code>商品番号</code>(상품 번호)</strong> 열이 부품번호입니다(예: <code>92200-1858</code>). <strong>이 값만</strong> 복사해 붙여넣기 하세요. <b>②</b> <code>商品名/単価(税込)</code>(상품명·소비세 포함 1개 가격), <b>③</b> <code>数量</code>(수량), <b>④</b> <code>小計</code>(소계)도 여기서 확인할 수 있습니다. <b>⑤</b> <code>購入フォームの商品をカートに入れる</code>(구매 양식의 상품을 장바구니에 담기)는 가와사키에서 실제로 살 때 쓰는 버튼이고, 문웍스 주문에는 필요 없습니다.<br>
+          왼쪽 <code>見出し番号</code>(도면 번호, 예: 92200)나 <code>部品名</code>(부품명)은 부품번호가 아니니 복사하지 마세요.
+        </div>
+        
+      </div>
+    </div>
+
+    <!-- ───── 야마하 ───── -->
+    <div id="fg-panel-yamaha" class="fg-panel" role="tabpanel">
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill ym">1단계</span>야마하 공식 사이트에서 차대번호(프레임 번호) 입력하기</div>
+        <a class="fg-img-link" href="yamaha-01-frameno-zoom.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-01-frameno-zoom.png" alt="야마하 공식 사이트 차대번호 입력 칸 두 개" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          <strong>준비:</strong> 처음 열면 <code>使用約款</code>(이용약관) 화면이 나옵니다. 맨 아래 파란 <strong><code>同意する</code>(동의하기)</strong>를 누르고, <code>カテゴリ選択</code>(카테고리 선택) 화면에서 <strong><code>バイク・スクーター・電動スクーター</code>(바이크·스쿠터·전동 스쿠터)</strong>를 누르세요.<br>
+          <b>①</b> 맨 위 <code>車台番号から正確に検索</code>(차대번호로 정확하게 검색) 아래 빈 칸 <strong>두 개</strong>에 차대번호를 나누어 넣습니다. <strong>왼쪽 칸</strong>은 하이픈(-) 앞의 모델 코드 글자(영문·숫자, 예: <code>RM33J</code>), <strong>오른쪽 칸</strong>은 하이픈(-) 뒤의 숫자(예: <code>001560</code>)입니다. 하이픈(-)은 넣지 않습니다.<br>
+          <b>②</b> 옆의 <strong><code>検索</code>(검색)</strong> 버튼을 누릅니다.<br>
+          <b>③</b> 오른쪽 위 <code>車台番号記載箇所について</code>(차대번호 기재 위치에 대해)를 누르면 차대번호가 적힌 위치를 그린 야마하 공식 안내서(PDF)가 열립니다.
+          <ul>
+            <li><strong>차대번호 검색이 안 될 때:</strong> 아래 <code>モデル名称/ニックネームから検索</code>(모델 이름·별칭으로 검색)에서 <code>排気量</code>(배기량) · <code>モデル名称</code>(모델 명칭) · <code>モデル年度</code>(모델 연식)를 고르고 <code>検索</code>(검색)을 누릅니다. <code>Step1(必須)</code>은 ‘1단계(필수)’라는 뜻입니다.</li>
+            <li><strong>모델 라벨로 찾기:</strong> <code>モデルラベルから正確に検索</code>(모델 라벨로 정확하게 검색)에 <code>登録型式</code>(등록 형식) · <code>製品連番</code>(제품 일련번호) · <code>カラータイプ</code>(컬러 타입)을 넣어도 됩니다.</li>
+            <li><strong>17자리 차대번호(수출·국내 모델)이거나 검색이 안 되면</strong> 모델 이름 검색을 쓰세요. 이 사이트는 일본 내수 모델 기준이라 수출형과 오래된 모델은 나오지 않을 수 있습니다.</li>
+            <li><strong>이미 부품번호를 알고 있다면:</strong> 맨 아래 <code>部品番号から名称・在庫・希望小売価格を検索</code>(부품번호로 명칭·재고·희망 소매가격 검색)에 <code>部品番号</code>(부품번호)를 넣고 <code>検索</code>(검색)을 누릅니다.</li>
+          </ul>
+        </div>
+        
+      </div>
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill ym">2단계</span>도면에서 필요한 부품 고르고 목록에 담기</div>
+        <a class="fg-img-link" href="yamaha-02.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-02.png" alt="야마하 부품 도면과 선택 부품 목록에 추가 버튼" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          모델 목록에서 내 차와 같은 카드를 누르면 <code>絵目次</code>(그림 차례)가 나옵니다. 보고 싶은 부위(예: <code>19 フレーム</code>)를 누르세요.<br>
+          <code>部品選択</code>(부품 선택) 화면에서 <b>①</b> 도면의 번호를 확인하고, <b>②</b> 오른쪽 목록에서 그 번호의 부품 줄을 누르면 도면과 목록이 분홍색으로 표시됩니다. <b>③</b> <strong><code>選択部品リストに追加</code>(선택 부품 목록에 추가)</strong>를 누르면(처음에는 <code>注意事項</code>(주의사항) 안내창이 뜨니 <code>OK</code>), <b>④</b> 맨 아래 왼쪽 <strong><code>在庫価格表示</code>(재고·가격 표시)</strong>를 누르면 재고와 가격이 표시됩니다.
+        </div>
+      </div>
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill ym">3단계</span>부품번호만 복사해 붙여넣기</div>
+        <a class="fg-img-link" href="yamaha-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-03.png" alt="야마하 선택 부품 목록의 부품번호와 가격" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          맨 아래 <code>選択部品リスト</code>(선택 부품 목록)에서 <b>①</b> <strong><code>部品番号</code>(부품번호)</strong> 열의 값을 한 칸 통째로 복사해 붙여넣기 하세요(예: <code>90105-10219</code>). <b>②</b> <code>個数</code>(수량), <b>③</b> <code>在庫</code>(재고, <code>あり</code>=있음), <b>④</b> <code>希望小売価格(税込)</code>(희망 소매가격, 소비세 포함)도 여기서 확인할 수 있습니다. <b>⑤</b> <code>在庫価格表示</code>(재고·가격 표시)를 다시 누르면 최신 재고·가격으로 바뀝니다. <b>⑥</b> 조회 시각도 함께 확인하세요.
+        </div>
+        
+      </div>
+    </div>
+
+    <div class="fg-note">
+      💡 두 공식 사이트에 보이는 가격은 일본 소비세가 포함된 1개당 엔화 참고가입니다. 한국까지 오는 국제배송비·관세·부가세·대행수수료는 들어 있지 않습니다. 문웍스는 확인해 주신 부품번호로 실제 일본 재고 유무만 확인해 확정 견적을 안내해 드립니다. (문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다.)
+    </div>
+    <div class="fg-foot">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeFgGuide(true)">오늘 하루 그만 보기</button>
+      <div class="fg-foot-right">
+        <a id="fg-open-link" class="btn btn-ghost btn-sm" style="border-color:rgba(163,230,53,0.45);color:var(--accent);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="closeFgGuide(false)">가와사키 공식 사이트 열기 ↗</a>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeFgGuide(false)">알겠어요 · 닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 const CAT_INFO = {
   tuning: {
@@ -1873,6 +2080,67 @@ function submitCsInquiry() {
   const chk = document.getElementById('cs-agree'); if (chk) chk.checked = false;
   toast('문의 폼 입력 검증 완료 (오픈 준비 중 안내)');
 }
+
+
+// fg-guide JS
+/* ▼ 차대번호로 조회하기 팝업 동작 (함수·저장소 키 모두 fg* / mw_fg_* 로 분리) */
+function fgTodayKey() {
+  var now = new Date();
+  var kst = new Date(now.getTime() + (9 * 60 + now.getTimezoneOffset()) * 60000);
+  var y = kst.getFullYear();
+  var m = String(kst.getMonth() + 1).padStart(2, '0');
+  var d = String(kst.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
+}
+function fgCatUrl(b) {
+  return b === 'yamaha'
+    ? 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html'
+    : 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx';
+}
+function switchFgBrand(b) {
+  document.querySelectorAll('.fg-tab').forEach(function (t) {
+    var on = t.getAttribute('data-fgb') === b;
+    t.classList.toggle('active', on);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.fg-panel').forEach(function (p) {
+    p.classList.toggle('active', p.id === 'fg-panel-' + b);
+  });
+  var titleEl = document.getElementById('fg-title');
+  if (titleEl) titleEl.style.color = b === 'yamaha' ? '#38bdf8' : '#a3e635';
+  var link = document.getElementById('fg-open-link');
+  if (link) {
+    link.href = fgCatUrl(b);
+    link.textContent = (b === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 열기 ↗';
+  }
+}
+function openFgGuide(b) {
+  var el = document.getElementById('fg-backdrop');
+  if (!el) return;
+  var pick = (b === 'yamaha' || b === 'kawasaki') ? b
+    : (typeof brand === 'string' && brand === 'yamaha' ? 'yamaha' : 'kawasaki');
+  switchFgBrand(pick);
+  el.classList.add('open');
+  var closeBtn = el.querySelector('.fg-close-x');
+  if (closeBtn) closeBtn.focus();
+}
+function closeFgGuide(hideToday) {
+  if (hideToday) {
+    try { localStorage.setItem('mw_fg_hide_date', fgTodayKey()); } catch (e) {}
+  }
+  var el = document.getElementById('fg-backdrop');
+  if (el) el.classList.remove('open');
+}
+function maybeShowFgGuide(b) {
+  var hidden = '';
+  try { hidden = localStorage.getItem('mw_fg_hide_date') || ''; } catch (e) {}
+  if (hidden !== fgTodayKey()) openFgGuide(b);
+}
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var el = document.getElementById('fg-backdrop');
+  if (el && el.classList.contains('open')) closeFgGuide(false);
+});
 
 </script>
 </body>
