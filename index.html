@@ -426,7 +426,7 @@
   .guide-shot-desc strong { color: var(--ink); }
   .guide-head-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .guide-inline-logo { width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px rgba(163,230,53,0.35); display: block; }
-  .guide-inline-brand { font-size: 12px; font-weight: 800; color: #f8fafc; letter-spacing: 0.04em; margin-right: 4px; white-space: nowrap; }
+  .guide-inline-brand { font-size: 12px; font-weight: 800; color: #f8fafc; letter-spacing: 0.04em; padding-right: 10px; margin-right: 2px; border-right: 1px solid #475569; white-space: nowrap; }
   .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
   .guide-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
   .guide-close-x { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--ink); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -1459,6 +1459,10 @@ function getKstTodayKey() {
 function switchGuideBrand(b) {
   document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === b));
   document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + b));
+  const titleEl = document.getElementById('guide-modal-title');
+  if (titleEl) {
+    titleEl.style.color = b === 'yamaha' ? '#38bdf8' : '#a3e635';
+  }
 }
 function openGuideModal(b, singleBrand) {
   const el = document.getElementById('guide-modal-backdrop');
