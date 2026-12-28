@@ -469,7 +469,7 @@
       <div>
         <div class="hero-stripe"><span class="dot"></span> JAPAN DIRECT OEM PARTS · 해외구매대행</div>
         <h1>사진 없어도 OK.<br><em>부품번호 한 줄</em>로 끝내는<br>일본 순정부속 구매대행</h1>
-        <p class="lead">카와사키 · 야마하 일본 협력사 직발주(주문 후 발주).<br>도면 번호만 붙여 넣으면 확정 견적·발주·통관까지 문웍스가 한 번에 챙겨요.</p>
+        <p class="lead">가와사키 · 야마하 일본 협력사 직발주(주문 후 발주).<br>도면 번호만 붙여 넣으면 확정 견적·발주·통관까지 문웍스가 한 번에 챙겨요.</p>
 
         <div class="quick-bar">
           <input id="hero-search" type="text" placeholder="예: 16097-0008 또는 1WS-13440-00" onkeydown="if(event.key==='Enter')goHeroOrder()">
@@ -538,10 +538,10 @@
     <div class="brand-grid">
       <div class="brand-card kw">
         <span class="b-pill">KAWASAKI</span>
-        <h3>카와사키 순정부속</h3>
+        <h3>가와사키 순정부속</h3>
         <p>Ninja · Z · KLX · W · ZX 시리즈.<br>엔진·가스켓·볼트·카울까지 일본 도면 번호로 정확하게.</p>
         <div class="b-actions">
-          <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">카와사키 부품번호 주문</button>
+          <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">가와사키 부품번호 주문</button>
           <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
@@ -613,23 +613,23 @@
       </details>
 
       <div class="chip-row" id="brand-chips">
-        <button class="chip active" data-brand="kawasaki" onclick="setBrand('kawasaki')">KAWASAKI (카와사키)</button>
+        <button class="chip active" data-brand="kawasaki" onclick="setBrand('kawasaki')">KAWASAKI (가와사키)</button>
         <button class="chip" data-brand="yamaha" onclick="setBrand('yamaha')">YAMAHA (야마하)</button>
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">🔍 카와사키 일본 도면·부품번호 조회 ↗</a>
-        <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
+        <a id="btn-cat-kw" class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">🔍 가와사키 일본 도면·부품번호 조회 ↗</a>
+        <a id="btn-cat-ym" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);display:none;" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
       </div>
-      <div class="help-txt" style="margin-top:6px;">※ 문웍스는 카와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
+      <div class="help-txt" style="margin-top:6px;">※ 문웍스는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
 
       <details style="margin-top:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:10px 14px;">
         <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 부품번호 조회하는 방법</summary>
         <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;">
           <div style="margin-bottom:8px;">
-            <strong style="color:var(--kawasaki);">[카와사키 조회 방법]</strong><br>
-            1) 위 <strong>카와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
+            <strong style="color:var(--kawasaki);">[가와사키 조회 방법]</strong><br>
+            1) 위 <strong>가와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
             2) <strong>차대번호(<code>フレームナンバー</code>)</strong> 입력 후 검색 버튼(<code>SEARCH</code>) 클릭 (안 뜨면 아래 모델 찾기 <code>モデルから探す</code>에서 종류·연식·모델명 선택)<br>
             3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
@@ -652,7 +652,7 @@
 
       <div id="box-pn">
         <label class="f-lbl">부품번호 입력 (한 줄에 하나, 예: 16097-0008 2 · 일본 사이트 목록 통째 복사·붙여넣기 가능)</label>
-        <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 카와사키·야마하 부품 목록을 통째로 복사해 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
+        <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 가와사키·야마하 부품 목록을 통째로 복사해 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 부품번호 넣기</button>
@@ -786,7 +786,7 @@
       </div>
 
       <div id="pol-terms" class="policy-body active">
-        <div class="policy-article"><h4>제1조~제3조 (목적 · 정의 · 사업자 정보)</h4><p>본 약관은 문웍스(MOONWORKS / moonworks.kr)가 제공하는 카와사키·야마하 일본 순정부속 해외구매대행 서비스의 조건과 권리·의무를 정합니다. 상품의 수입화주는 고객이며, 사업자등록·통신판매업·대표자·연락처·이메일은 발급 확정 후 사이트 하단에 게시합니다.</p></div>
+        <div class="policy-article"><h4>제1조~제3조 (목적 · 정의 · 사업자 정보)</h4><p>본 약관은 문웍스(MOONWORKS / moonworks.kr)가 제공하는 가와사키·야마하 일본 순정부속 해외구매대행 서비스의 조건과 권리·의무를 정합니다. 상품의 수입화주는 고객이며, 사업자등록·통신판매업·대표자·연락처·이메일은 발급 확정 후 사이트 하단에 게시합니다.</p></div>
         <div class="policy-article"><h4>제4조~제5조 (거래 구조 · 현지 검수 한계 · 국내 A/S)</h4><p>주문 후 일본 발주 방식입니다. ① 주문·견적 요청 → ② 일본 재고·가격 확인 및 확정 견적 제시 → ③ <strong>고객의 확정 견적 승인 및 결제</strong> → ④ 일본 협력업체 발주 → ⑤ 검수·국제운송 → ⑥ 고객 명의 통관 → ⑦ 국내 배송 순으로 진행됩니다. 구매계약은 확정 견적 승인·결제 완료 시 성립합니다.<br>· <strong>현지 검수 범위</strong>: 밀봉 순정부속은 개봉 없이 <strong>품번 라벨·수량·외관 파손 여부만 확인</strong>하며 차대번호 실물 일치·장착 가능 여부는 제외됩니다.<br>· <strong>국내 공식 A/S</strong>: 해외 구매 상품은 국내 공식 수입원의 무상 보증·리콜·A/S가 제한될 수 있습니다.</p></div>
         <div class="policy-article"><h4>제6조 (가격 · 대행수수료 · 환율)</h4><p>지급 금액은 <strong>상품대금(엔화) + 일본 내 운송비 + 국제운송비 + 대행수수료 + 국내배송비(해당 시)</strong>이며 관·부가세는 별도 고객 부담입니다. 건별 대행수수료·환율 기준·유효기간은 확정 견적에 구분 명시합니다.</p></div>
         <div class="policy-article"><h4>제7조 (품번 주문 및 차대번호 조회 대행 책임)</h4><p>고객이 직접 입력한 품번은 고객이 최종 확인한 것으로 보고 그대로 발주합니다. 차대번호·사진 조회 대행을 요청해 문웍스가 확인·안내한 품번은 문웍스가 책임을 집니다.</p></div>
@@ -979,6 +979,10 @@ function showPolicy(id) {
 function setBrand(b) {
   brand = b;
   document.querySelectorAll('#brand-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.brand === b));
+  const kwBtn = document.getElementById('btn-cat-kw');
+  const ymBtn = document.getElementById('btn-cat-ym');
+  if (kwBtn) kwBtn.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
+  if (ymBtn) ymBtn.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
 }
 function setMode(m) {
   mode = m;
@@ -1390,7 +1394,7 @@ function openGuideModal(b, singleBrand) {
   const titleEl = document.getElementById('guide-modal-title');
   if (titleEl) {
     if (singleBrand) {
-      titleEl.textContent = (pick === 'yamaha' ? '야마하' : '카와사키') + ' 공식 사이트 부품번호 조회 방법';
+      titleEl.textContent = (pick === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 부품번호 조회 방법';
     } else {
       titleEl.textContent = '일본 공식 사이트 부품번호 조회 방법';
     }
@@ -1422,14 +1426,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
 
     <div class="guide-brand-tabs">
-      <button type="button" class="guide-brand-tab kw active" data-gb="kawasaki" onclick="switchGuideBrand('kawasaki')">카와사키 (Kawasaki)</button>
+      <button type="button" class="guide-brand-tab kw active" data-gb="kawasaki" onclick="switchGuideBrand('kawasaki')">가와사키 (Kawasaki)</button>
       <button type="button" class="guide-brand-tab ym" data-gb="yamaha" onclick="switchGuideBrand('yamaha')">야마하 (Yamaha)</button>
     </div>
 
     <div id="guide-panel-kawasaki" class="guide-panel active">
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill">1단계</span> 차대번호 또는 모델명으로 검색하기</div>
-        <img src="kawasaki-01.png" alt="카와사키 부품 카탈로그 검색 화면" class="guide-img">
+        <img src="kawasaki-01.png" alt="가와사키 부품 카탈로그 검색 화면" class="guide-img">
         <div class="guide-shot-desc">
           ① <strong>프레임 번호(<code>フレームナンバー</code>)</strong> 칸에 차대번호 입력 → ② <strong><code>SEARCH</code>(검색)</strong> 클릭<br>
           차대번호를 모르면 ③ <strong>카테고리(<code>カテゴリーを選択</code>)</strong> 선택 → ④ <strong>차량 모델(<code>車両モデルを選択</code>)</strong> 선택 → ⑤ <strong><code>SEARCH</code>(검색)</strong> 클릭
@@ -1437,14 +1441,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill">2단계</span> 도면에서 필요한 부품 선택하기</div>
-        <img src="kawasaki-02.png" alt="카와사키 부품 도면 선택 화면" class="guide-img">
+        <img src="kawasaki-02.png" alt="가와사키 부품 도면 선택 화면" class="guide-img">
         <div class="guide-shot-desc">
           ① 부위별 도면에서 번호 확인 → ② 오른쪽 목록의 <strong><code>選択</code>(선택)</strong> 칸 체크 → ③ 아래 <strong><code>パーツ購入フォーム</code>(부품 구매 양식)</strong> 버튼 클릭
         </div>
       </div>
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
-        <img src="kawasaki-03.png" alt="카와사키 부품 구매 양식 화면" class="guide-img">
+        <img src="kawasaki-03.png" alt="가와사키 부품 구매 양식 화면" class="guide-img">
         <div class="guide-shot-desc">
           ① <strong><code>商品番号</code>(부품번호)</strong> · ② <strong><code>商品名 / 単価(税込)</code>(부품명 · 소비세 포함 1개 가격)</strong> · ③ <strong><code>数量</code>(수량)</strong> · ④ <strong><code>小計</code>(소계)</strong> 확인 후, 필요한 부품번호나 목록을 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
         </div>
@@ -1476,7 +1480,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
 
     <div class="guide-note">
-      💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 조회가 어렵다면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 카와사키 Ninja 400 · 야마하 MT-07)
+      💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 조회가 어렵다면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 가와사키 Ninja 400 · 야마하 MT-07)
     </div>
     <div class="guide-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeGuideModal(true)">오늘 하루 그만 보기</button>
@@ -1579,7 +1583,7 @@ function openCatalogLink(brand, url) {
   const link = document.getElementById('guide-open-link');
   if (link) {
     link.href = url;
-    link.textContent = (brand === 'yamaha' ? '야마하' : '카와사키') + ' 공식 사이트 열기 ↗';
+    link.textContent = (brand === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 열기 ↗';
     link.style.display = 'inline-flex';
   }
   return false;
