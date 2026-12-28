@@ -695,7 +695,12 @@
           </div>
           <div>
             <label class="f-lbl">차대번호 (프레임 번호)<span class="req">*</span></label>
-            <input id="vin-no" class="inp" placeholder="예: EX400G-A12345">
+            <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;">
+              <input id="vin-no" class="inp" placeholder="예: EX400G-A12345" style="flex:1;min-width:160px;">
+              <a id="vin-link-kw" class="btn btn-primary btn-sm" style="white-space:nowrap;" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">가와사키 공식 조회 ↗</a>
+              <a id="vin-link-ym" class="btn btn-primary btn-sm" style="white-space:nowrap;display:none;" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">야마하 공식 조회 ↗</a>
+            </div>
+            <div class="help-txt" style="margin-top:4px;">차대번호를 길게 눌러 복사한 뒤 위 공식 사이트에 붙여넣어 조회하실 수 있어요.</div>
           </div>
         </div>
         <label class="f-lbl">필요한 부위 설명<span class="req">*</span></label>
@@ -1121,6 +1126,10 @@ function setBrand(b) {
   const ymBtn = document.getElementById('btn-cat-ym');
   if (kwBtn) kwBtn.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
   if (ymBtn) ymBtn.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
+  const vkw = document.getElementById('vin-link-kw');
+  const vym = document.getElementById('vin-link-ym');
+  if (vkw) vkw.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
+  if (vym) vym.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
 }
 function setMode(m) {
   mode = m;
