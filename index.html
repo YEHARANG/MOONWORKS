@@ -399,11 +399,23 @@
   /* Guide modal */
   .guide-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 11, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 9999; display: none; align-items: center; justify-content: center; padding: 16px; }
   .guide-backdrop.open { display: flex; }
-  .guide-modal { width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto; background: #0f141b; border: 1px solid rgba(132, 204, 22, 0.35); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); padding: 20px; color: var(--ink); }
+  .guide-modal { width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; background: #0f141b; border: 1px solid rgba(132, 204, 22, 0.35); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.65); padding: 20px; color: var(--ink); }
+  .guide-brand-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+  .guide-brand-tab { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.03); color: var(--muted); font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .guide-brand-tab.active.kw { border-color: rgba(132,204,22,0.6); background: rgba(132,204,22,0.14); color: var(--kawasaki); }
+  .guide-brand-tab.active.ym { border-color: rgba(56,189,248,0.6); background: rgba(56,189,248,0.14); color: var(--yamaha); }
+  .guide-panel { display: none; }
+  .guide-panel.active { display: block; }
+  .guide-shot-card { background: rgba(255,255,255,0.025); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+  .guide-shot-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
+  .guide-shot-title .step-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-right: 6px; background: rgba(132,204,22,0.18); color: var(--kawasaki); }
+  .guide-shot-title .step-pill.ym { background: rgba(56,189,248,0.18); color: var(--yamaha); }
+  .guide-shot-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
+  .guide-shot-desc strong { color: var(--ink); }
   .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
   .guide-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
   .guide-close-x { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--ink); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .guide-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 14px; }
+  .guide-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
   .guide-steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
   .guide-step { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
   .guide-step strong { display: block; color: var(--ink); font-size: 13px; margin-bottom: 4px; }
@@ -611,6 +623,7 @@
         <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
       </div>
+      <div class="help-txt" style="margin-top:6px;">※ 문웍스는 카와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
 
       <details style="margin-top:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:10px 14px;">
         <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 부품번호 조회하는 방법</summary>
@@ -702,7 +715,7 @@
       </div>
 
       <div class="consent-box">
-        <h4>주문 · 약관 동의 (v0.3 기준)</h4>
+        <h4>주문 · 약관 동의 (v0.4 기준)</h4>
         <label class="chk-row" id="row-pn-confirm">
           <input type="checkbox" id="chk-pn">
           <span><span class="tag-req">[필수]</span> <strong>입력하신 품번·수량 최종 확인</strong> — 고객 직접 입력 품번 착오는 교환·환불이 제한되며, 차대번호 조회 대행 건은 문웍스가 책임집니다.</span>
@@ -722,7 +735,7 @@
         </div>
         <label class="chk-row">
           <input type="checkbox" id="chk-withdraw">
-          <span><span class="tag-opt">[별도 동의]</span> 위 청약철회 제한 사전 고지를 이해했고, <strong>일본 협력업체 발주 개시 이후 단순변심 청약철회 제한</strong>에 동의합니다.</span>
+          <span><span class="tag-opt">[별도 동의 · 선택]</span> 위 청약철회 제한 사전 고지를 이해했고, <strong>일본 협력업체 발주 개시 이후 단순변심 청약철회 제한</strong>에 동의합니다. (동의하지 않아도 주문 요청 가능합니다)</span>
         </label>
 
         <label class="chk-row">
@@ -731,7 +744,7 @@
         </label>
         <label class="chk-row">
           <input type="checkbox" id="chk-privacy-3rd">
-          <span><span class="tag-req">[필수]</span> 개인정보 제3자 제공(관세사·특송사·배송대행지·결제대행사 등, 일본 협력사에는 개인통관고유부호 미제공)에 동의합니다.</span>
+          <span><span class="tag-req">[필수]</span> 개인정보 제3자 제공 및 국외 이전(관세사·특송사·일본 배송대행업체·결제대행사 등, 일본 협력사에는 개인통관고유부호 미제공)에 동의합니다.</span>
         </label>
         <label class="chk-row">
           <input type="checkbox" id="chk-mkt">
@@ -753,7 +766,7 @@
       <p class="sub">보안을 위해 개인통관고유부호는 가운데를 마스킹(예: <code>P1*******9012</code>)해서 보여 드려요. 실제 운영 시에는 주문번호+연락처 확인 후 본인 주문만 조회됩니다.</p>
       <div class="row-2" style="margin-bottom:14px;">
         <input id="track-q" class="inp" placeholder="주문번호(예: MW-261227-01) 또는 연락처 끝 4자리" oninput="renderTrack()">
-        <button class="btn btn-ghost" onclick="document.getElementById('track-q').value='';renderTrack();">전체 예시 보기 (시연용)</button>
+        <button class="btn btn-ghost" onclick="showAllDemoTracks()">전체 예시 보기 (시연용)</button>
       </div>
       <div id="track-list"></div>
     </div>
@@ -763,7 +776,7 @@
   <section id="view-policy" class="view">
     <div class="panel">
       <h2>문웍스 약관 · 환불 · 관부가세 안내</h2>
-      <p class="sub">v0.3 안내 기준 (2026-12-28). 실제 서비스 오픈 시 사업자 정보 확정 및 전문가 최종 검토 후 정식 게시됩니다.</p>
+      <p class="sub">v0.4 안내 기준 (2026-12-28). 실제 서비스 오픈 시 사업자 정보 확정 및 전문가 최종 검토 후 정식 게시됩니다.</p>
 
       <div class="sub-tabs">
         <button class="chip active" data-pol="terms" onclick="showPolicy('terms')">이용약관 (17조)</button>
@@ -779,7 +792,7 @@
         <div class="policy-article"><h4>제6조 (가격 · 대행수수료 · 환율)</h4><p>지급 금액은 <strong>상품대금(엔화) + 일본 내 운송비 + 국제운송비 + 대행수수료 + 국내배송비(해당 시)</strong>이며 관·부가세는 별도 고객 부담입니다. 건별 대행수수료·환율 기준·유효기간은 확정 견적에 구분 명시합니다.</p></div>
         <div class="policy-article"><h4>제7조 (품번 주문 및 차대번호 조회 대행 책임)</h4><p>고객이 직접 입력한 품번은 고객이 최종 확인한 것으로 보고 그대로 발주합니다. 차대번호·사진 조회 대행을 요청해 문웍스가 확인·안내한 품번은 문웍스가 책임을 집니다.</p></div>
         <div class="policy-article"><h4>제8조~제9조 (통관 · 관부가세)</h4><p>고객은 본인 개인통관고유부호·일회용 인증번호(해당 시)·성명·연락처·주소·이메일을 정확히 제공해야 합니다. 일본 발송 150달러 이하 자가사용 물품은 목록통관 면세, 초과 시 총과세가격 전체에 관·부가세가 부과됩니다. 개인통관고유부호는 일본 협력사에 제공하지 않습니다.</p></div>
-        <div class="policy-article"><h4>제10조 (청약철회 3단 구조 · 지연배상금 · 미개시 비용)</h4><p>① <strong>발주 개시 전</strong>: 언제든 무료 취소 · 3영업일 내 전액 환불 (발주 일시 미증빙 시에도 동일).<br>② <strong>발주 개시 후</strong>: 사전 별도 고지·전자 동의를 받은 주문에 한해 단순변심 청약철회 제한 (미동의 주문은 증빙 실비 부담 시 철회 가능, 대행수수료·위약금 청구 없음, <strong>미개시 국제·국내 운송비와 미발생 관부가세 전액 환급</strong>).<br>③ <strong>하자 · 오배송 · 표시광고 불일치</strong>: 동의와 무관하게 수령 후 3개월 이내(안 날부터 30일 이내) 교환·환불, 비용은 문웍스 부담.<br>④ 재화 반환일(발주 전 취소·미공급·용역은 청약철회일)부터 3영업일 초과 시 그 다음 날부터 실제 환급일까지 법정 지연배상금(<strong>연 15%</strong>, 일할)을 지급합니다.</p></div>
+        <div class="policy-article"><h4>제10조 (청약철회 3단 구조 · 지연배상금 · 미개시 비용)</h4><p>① <strong>발주 개시 전</strong>: 언제든 무료 취소 · 3영업일(토요일·공휴일 제외) 내 전액 환불 (발주 일시 증빙이 없는 경우도 동일).<br>② <strong>발주 개시 후</strong>: 사전 별도 고지·전자 동의를 받은 주문에 한해 단순변심 청약철회 제한 (미동의 주문은 증빙 실비 부담 시 철회 가능, 대행수수료·위약금 청구 없음, <strong>미개시 국제·국내 운송비와 미발생 관부가세 전액 환급</strong>).<br>③ <strong>하자 · 오배송 · 표시광고 불일치</strong>: 동의와 무관하게 수령 후 3개월 이내(안 날부터 30일 이내) 교환·환불, 비용은 문웍스 부담.<br>④ 재화 반환일(발주 전 취소·미공급·용역은 청약철회일)부터 3영업일 초과 시 그 다음 날부터 실제 환급일까지 법정 지연배상금(<strong>연 15%</strong>, 일할)을 지급하며, 카드 결제는 지체 없이 카드사에 취소 요청합니다.</p></div>
         <div class="policy-article"><h4>제11조~제17조 (생활화학 금지 · 위험물 · 부품 특화 · 장기 미수령)</h4><p>· <strong>생활화학제품법 금지 품목</strong>: 워셔액·부동액·세정제·제거제·광택코팅제·윤활제 등 미신고 생활화학제품은 법령상 구매대행 불가합니다.<br>· <strong>항공 위험물</strong>: 리튬배터리·오일·브레이크액·스프레이·도료·가스 쇼바(압력 용기) 등은 취소되거나 해상 전환(추가 운임·기간)될 수 있습니다.<br>· <strong>순정부품 특화</strong>: 제조사 대체 부품번호(supersession), 최소 주문수량(묶음 판매 단위), 신품 공정상 미세 외관 공차는 발주 전 안내·확인 후 진행합니다.<br>· <strong>장기 미수령</strong>: 1주일 이상 수령 요청 후 미수령 시 1개월 이상 처분 지시를 최고하며, 경매·매각·공탁 후 실제 비용을 공제한 잔액을 반환·공탁합니다(청약철회 건 제외). 분쟁은 1372·한국소비자원·전자거래분쟁조정위원회, 통관 문의는 관세청(125).</p></div>
       </div>
 
@@ -899,7 +912,7 @@ const SAMPLE = [
     name: '김라이더', phone: '010-1234-5678', email: 'rider@example.com', addr: '서울 영등포구 국회대로 ○○',
     pcc: 'P123456789012', otp: '', step: 3, ex: '',
     quote: { item: 38000, ship: 12000, fee: 8000, tax: 0, note: '현지 재고 확인 · 12/30 항공 발송 예정' },
-    consents: { withdrawLimit: true, version: 'v0.3', agreedAt: '2026-12-28 09:10' }
+    consents: { withdrawLimit: true, version: 'v0.4', agreedAt: '2026-12-28 09:10' }
   },
   {
     id: 'MW-261227-02', brand: 'YAMAHA', mode: 'vin',
@@ -908,7 +921,7 @@ const SAMPLE = [
     name: '박투어', phone: '010-9876-5432', email: 'tour@example.com', addr: '서울 구로구 오류로 ○○',
     pcc: '', otp: '', step: 1, ex: '',
     quote: { item: 46000, ship: 14000, fee: 8000, tax: 0, note: '도면 확인 완료 · 견적 승인 대기 (유효기간 3일)' },
-    consents: { withdrawLimit: true, version: 'v0.3', agreedAt: '2026-12-27 16:40' }
+    consents: { withdrawLimit: true, version: 'v0.4', agreedAt: '2026-12-27 16:40' }
   }
 ];
 
@@ -983,7 +996,7 @@ function goHeroOrder() {
   if (v) document.getElementById('pn-input').value = v;
   setMode('pn'); switchTab('order'); renderPreview();
 }
-const JPY_RATE = 8.28; // 2026-12-28 참고 환율 (100엔 ≈ 827.67원)
+const JPY_RATE = 8.28; // 2026-12-28 참고 환율 (100엔 = 828원, 반올림 참고치 · 확정 견적 아님)
 const parsedMeta = new Map(); // pn -> { name, jpy }
 
 function extractFromPaste() {
@@ -1128,7 +1141,7 @@ function renderPreview() {
     }).join('') +
     (sumJpy > 0 ? `<tr style="background:rgba(132,204,22,0.08);font-weight:800;"><td colspan="3">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>` : '') +
     `</tbody></table></div>` +
-    (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ 일본 현지 부품가 참고치이며, 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
+    (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ 2026-12-28 기준 참고 환율(100엔 = 828원)으로 계산한 일본 현지 부품가 참고치이며, 실제 환율 변동에 따라 달라질 수 있습니다. 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
 }
 function submitOrder() {
   const name = document.getElementById('cust-name').value.trim();
@@ -1182,7 +1195,7 @@ function submitOrder() {
       privacy3rd: !!document.getElementById('chk-privacy-3rd')?.checked,
       withdrawLimit: !!document.getElementById('chk-withdraw')?.checked,
       marketing: !!document.getElementById('chk-mkt')?.checked,
-      version: 'v0.3', agreedAt: nowStr
+      version: 'v0.4', agreedAt: nowStr
     }
   };
   list.unshift(entry);
@@ -1197,18 +1210,29 @@ function statusBadge(o) {
   const cls = o.step >= 4 ? 'ship' : o.step <= 1 ? 'wait' : '';
   return `<span class="st-pill ${cls}">${STEPS[o.step] || STEPS[0]}</span>`;
 }
+let demoTrackAll = false;
+function showAllDemoTracks() {
+  demoTrackAll = true;
+  document.getElementById('track-q').value = '';
+  renderTrack();
+}
 function renderTrack() {
   const all = loadOrders();
   updateCount(all);
   const q = (document.getElementById('track-q')?.value || '').trim().toUpperCase();
   const qDigits = q.replace(/\D/g,'');
+  if (!q && !demoTrackAll) {
+    document.getElementById('track-list').innerHTML = `<div class="notice">보안을 위해 <strong>주문번호 전체</strong>(예: <code>MW-261228-1001</code>) 또는 <strong>연락처 끝 4자리</strong>를 입력해 조회해 주세요.</div>`;
+    return;
+  }
+  if (q) demoTrackAll = false;
   const list = q ? all.filter(o =>
-    o.id.toUpperCase().includes(q) ||
-    (qDigits.length >= 4 && (o.phone || '').replace(/\D/g,'').endsWith(qDigits))
+    o.id.toUpperCase() === q ||
+    (qDigits.length === 4 && (o.phone || '').replace(/\D/g,'').endsWith(qDigits))
   ) : all;
 
   if (!list.length) {
-    document.getElementById('track-list').innerHTML = `<div class="notice">일치하는 주문이 없어요. 주문번호 또는 연락처 끝 4자리를 확인해 주세요.</div>`;
+    document.getElementById('track-list').innerHTML = `<div class="notice">일치하는 주문이 없어요. 주문번호 전체 또는 연락처 끝 4자리를 정확히 입력해 주세요.</div>`;
     return;
   }
   document.getElementById('track-list').innerHTML = list.map(o => {
@@ -1343,9 +1367,16 @@ function getKstTodayKey() {
   const d = String(kst.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
-function openGuideModal() {
+function switchGuideBrand(b) {
+  document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === b));
+  document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + b));
+}
+function openGuideModal(brand) {
   const el = document.getElementById('guide-modal-backdrop');
-  if (el) el.classList.add('open');
+  if (!el) return;
+  const pick = brand || (typeof curBrand === 'string' && curBrand === 'yamaha' ? 'yamaha' : 'kawasaki');
+  switchGuideBrand(pick);
+  el.classList.add('open');
 }
 function closeGuideModal(hideToday) {
   if (hideToday) {
@@ -1365,26 +1396,66 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
 <div id="guide-modal-backdrop" class="guide-backdrop" onclick="if(event.target===this) closeGuideModal(false);">
   <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
     <div class="guide-head">
-      <h3 id="guide-modal-title">📖 일본 공식 사이트 부품 조회 · 주문 방법</h3>
+      <h3 id="guide-modal-title">📖 일본 공식 사이트 실제 화면 · 부품 조회 방법</h3>
       <button type="button" class="guide-close-x" aria-label="닫기" onclick="closeGuideModal(false)">×</button>
     </div>
-    <img src="paste-guide.png" alt="일본 도면 조회, 부품 목록 복사, 문웍스 붙여넣기 3단계 안내 그림" class="guide-img">
-    <div class="guide-steps-3">
-      <div class="guide-step">
-        <strong><span class="num">1단계</span> 공식 도면에서 부품 찾기</strong>
-        카와사키·야마하 일본 공식 사이트에서 <strong>차대번호</strong> 또는 모델명으로 검색하고, 도면에서 필요한 부품을 눌러 <strong>부품번호·수량·가격(소비세 포함)</strong>을 확인하세요.
+
+    <div class="guide-brand-tabs">
+      <button type="button" class="guide-brand-tab kw active" data-gb="kawasaki" onclick="switchGuideBrand('kawasaki')">카와사키 (Kawasaki)</button>
+      <button type="button" class="guide-brand-tab ym" data-gb="yamaha" onclick="switchGuideBrand('yamaha')">야마하 (Yamaha)</button>
+    </div>
+
+    <div id="guide-panel-kawasaki" class="guide-panel active">
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill">1단계</span> 차대번호 또는 모델명으로 검색하기</div>
+        <img src="kawasaki-01.png" alt="카와사키 부품 카탈로그 검색 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          ① <strong>프레임 번호(<code>フレームナンバー</code>)</strong> 칸에 차대번호 입력 → ② <strong><code>SEARCH</code>(검색)</strong> 클릭<br>
+          차대번호를 모르면 ③ <strong>카테고리(<code>カテゴリーを選択</code>)</strong> 선택 → ④ <strong>차량 모델(<code>車両モデルを選択</code>)</strong> 선택 → ⑤ <strong><code>SEARCH</code>(검색)</strong> 클릭
+        </div>
       </div>
-      <div class="guide-step">
-        <strong><span class="num">2단계</span> 부품 목록 복사하기</strong>
-        확인한 부품 목록(야마하는 <strong>선택 부품 목록</strong>)을 마우스나 손가락으로 끌어 <strong>복사</strong>하세요. (컴퓨터에서는 전체 선택 후 복사)
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill">2단계</span> 도면에서 필요한 부품 선택하기</div>
+        <img src="kawasaki-02.png" alt="카와사키 부품 도면 선택 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          ① 부위별 도면에서 번호 확인 → ② 오른쪽 목록의 <strong><code>選択</code>(선택)</strong> 칸 체크 → ③ 아래 <strong><code>パーツ購入フォーム</code>(부품 구매 양식)</strong> 버튼 클릭
+        </div>
       </div>
-      <div class="guide-step">
-        <strong><span class="num">3단계</span> 문웍스에 붙여넣고 정리</strong>
-        주문 화면 입력칸에 <strong>붙여넣기</strong>하고 <strong>[일본 목록 자동 추출]</strong> 버튼을 누르면 부품번호·부품명·수량·참고가가 자동으로 정리됩니다.
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
+        <img src="kawasaki-03.png" alt="카와사키 부품 구매 양식 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          ① <strong><code>商品番号</code>(부품번호)</strong> · ② <strong><code>商品名 / 単価(税込)</code>(부품명 · 소비세 포함 1개 가격)</strong> · ③ <strong><code>数量</code>(수량)</strong> · ④ <strong><code>小計</code>(소계)</strong> 확인 후, 필요한 부품번호나 목록을 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+        </div>
       </div>
     </div>
+
+    <div id="guide-panel-yamaha" class="guide-panel">
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill ym">1단계</span> 차대번호 또는 모델명으로 검색하기</div>
+        <img src="yamaha-01.png" alt="야마하 부품 카탈로그 검색 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          (첫 화면 이용약관 동의 후) ① 차대번호(<code>フレームNO</code>) 입력해 검색하거나, 아래 <strong>배기량·모델 명칭·연식</strong>을 골라 검색하세요.
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill ym">2단계</span> 도면에서 필요한 부품 고르고 목록에 담기</div>
+        <img src="yamaha-02.png" alt="야마하 부품 도면 선택 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          ① 도면 번호 확인 → ② 오른쪽 목록에서 부품 줄 클릭 → ③ <strong><code>選択部品リストに追加</code>(선택 부품 목록에 추가)</strong> 클릭 → ④ 아래 <strong><code>在庫価格表示</code>(재고·가격 표시)</strong> 클릭
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill ym">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
+        <img src="yamaha-03.png" alt="야마하 선택 부품 목록 화면" class="guide-img">
+        <div class="guide-shot-desc">
+          ① <strong><code>部品番号</code>(부품번호)</strong> · ② <strong><code>個数</code>(수량)</strong> · ③ <strong><code>在庫</code>(일본 재고)</strong> · ④ <strong><code>希望小売価格(税込)</code>(소비세 포함 1개 참고가)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+        </div>
+      </div>
+    </div>
+
     <div class="guide-note">
-      💡 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 안 나올 수 있어요. 조회가 어려우시면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
+      💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 조회가 어렵다면 <strong>[차대번호로 찾아 주세요]</strong>로 편하게 요청해 주세요! (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 카와사키 Ninja 400 · 야마하 MT-07)
     </div>
     <div class="guide-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeGuideModal(true)">오늘 하루 그만 보기</button>
