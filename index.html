@@ -567,7 +567,7 @@
         <p>Ninja · Z · KLX · W · ZX 시리즈.<br>엔진·가스켓·볼트·카울까지 일본 도면 번호로 정확하게.</p>
         <div class="b-actions">
           <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">가와사키 부품번호 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">일본 공식 도면·부품번호 조회 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
       <div class="brand-card ym">
@@ -576,7 +576,7 @@
         <p>YZF-R · MT · XMAX · SR · TRACER 시리즈.<br>단종 직전 소모품·볼트류까지 협력업체 재고 확인 후 발주.</p>
         <div class="b-actions">
           <button class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" onclick="startBrand('yamaha')">야마하 부품번호 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">일본 공식 도면·부품번호 조회 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
     </div>
@@ -643,8 +643,8 @@
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <a id="btn-cat-kw" class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)">🔍 가와사키 일본 도면·부품번호 조회 ↗</a>
-        <a id="btn-cat-ym" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);display:none;" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
+        <a id="btn-cat-kw" class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.5);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">🔍 가와사키 일본 도면·부품번호 조회 ↗</a>
+        <a id="btn-cat-ym" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);display:none;" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">🔍 야마하 일본 도면·부품번호 조회 ↗</a>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
       </div>
       <div class="help-txt" style="margin-top:6px;">※ 문웍스는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
@@ -654,13 +654,13 @@
         <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;">
           <div style="margin-bottom:8px;">
             <strong style="color:var(--kawasaki);">[가와사키 조회 방법]</strong><br>
-            1) 위 <strong>가와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" onclick="return openCatalogLink('kawasaki', this.href)" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
+            1) 위 <strong>가와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
             2) <strong>차대번호(<code>フレームナンバー</code>)</strong> 입력 후 검색 버튼(<code>SEARCH</code>) 클릭 (안 뜨면 아래 모델 찾기 <code>モデルから探す</code>에서 종류·연식·모델명 선택)<br>
             3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
           <div style="margin-bottom:8px;">
             <strong style="color:var(--yamaha);">[야마하 조회 방법]</strong><br>
-            1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> <a href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" onclick="return openCatalogLink('yamaha', this.href)" style="color:var(--yamaha);font-weight:800;text-decoration:underline;">열기</a> → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
+            1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> <a href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" style="color:var(--yamaha);font-weight:800;text-decoration:underline;">열기</a> → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
             2) <strong>차대번호(<code>フレームNO</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록(<code>絵目次</code>)에서 부품 클릭<br>
             3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
           </div>
