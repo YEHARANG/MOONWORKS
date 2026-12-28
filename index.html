@@ -494,7 +494,7 @@
         <p>Ninja · Z · KLX · W · ZX 시리즈.<br>엔진·가스켓·볼트·카울까지 일본 도면 번호로 정확하게.</p>
         <div class="b-actions">
           <button class="btn btn-primary btn-sm" onclick="startBrand('kawasaki')">카와사키 품번 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://www.kawasaki-motors.com/en-us/owner-center/parts" target="_blank" rel="noopener">공식 도면 보기 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">일본 공식 도면·품번 조회 ↗</a>
         </div>
       </div>
       <div class="brand-card ym">
@@ -503,7 +503,7 @@
         <p>YZF-R · MT · XMAX · SR · TRACER 시리즈.<br>단종 직전 소모품·볼트류까지 협력업체 재고 확인 후 발주.</p>
         <div class="b-actions">
           <button class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);" onclick="startBrand('yamaha')">야마하 품번 주문</button>
-          <a class="btn btn-ghost btn-sm" href="https://www.yamaha-motor.co.jp/parts-search/" target="_blank" rel="noopener">공식 도면 보기 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://www.yamaha-motor.co.jp/parts-search/" target="_blank" rel="noopener">일본 공식 도면·품번 조회 ↗</a>
         </div>
       </div>
     </div>
@@ -596,10 +596,13 @@
       <div id="box-pn">
         <label class="f-lbl">파트번호 입력 (한 줄에 하나, 예: 16097-0008 2)</label>
         <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4" oninput="renderPreview()"></textarea>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="btn btn-ghost btn-sm" onclick="fillExample()">예시 품번 넣기</button>
           <button class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';renderPreview();">지우기</button>
+          <a class="btn btn-ghost btn-sm" style="border-color:rgba(132,204,22,0.45);color:var(--kawasaki);" href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener">카와사키 일본 도면 ↗</a>
+          <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.45);color:var(--yamaha);" href="https://www.yamaha-motor.co.jp/parts-search/" target="_blank" rel="noopener">야마하 일본 도면 ↗</a>
         </div>
+        <div class="help-txt" style="margin-top:6px;">두 공식 사이트 모두 <strong>차대번호(프레임 번호)</strong>로 조회 가능해요. 단, 일본 내수 기준이라 수출형·일부 구형(1990년 이전)은 모델명으로 찾거나 차대번호로 요청해 주세요.</div>
         <div id="pn-preview"></div>
       </div>
 
