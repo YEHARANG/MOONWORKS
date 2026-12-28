@@ -427,6 +427,23 @@
   .guide-head-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .guide-inline-logo { width: 22px; height: 22px; flex-shrink: 0; border-radius: 6px; object-fit: cover; box-shadow: 0 0 0 1px rgba(163,230,53,0.35); display: block; }
   .guide-inline-brand { font-size: 12px; font-weight: 800; color: #f8fafc; letter-spacing: 0.04em; padding-right: 10px; margin-right: 2px; border-right: 1px solid #475569; white-space: nowrap; }
+  /* Top 5 improvements: Notice banner, CS tab, Duty calc, FAQ */
+  .notice-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(163,230,53,0.08); border: 1px solid rgba(163,230,53,0.28); border-radius: 12px; padding: 9px 14px; margin: 0 0 14px; font-size: 12.5px; color: #e2e8f0; cursor: pointer; }
+  .notice-bar strong { color: #a3e635; margin-right: 6px; white-space: nowrap; }
+  .notice-bar .nb-more { color: #a3e635; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .cs-card { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .cs-card h4 { margin: 0 0 8px; font-size: 14px; font-weight: 800; color: #f8fafc; }
+  .cs-card p, .cs-card li { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .cs-faq details { border: 1px solid var(--border); border-radius: 12px; padding: 11px 14px; margin-bottom: 8px; background: rgba(255,255,255,0.02); }
+  .cs-faq summary { cursor: pointer; font-weight: 700; font-size: 13px; color: #f8fafc; list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+  .cs-faq summary::-webkit-details-marker { display: none; }
+  .cs-faq summary::after { content: '+'; color: #a3e635; font-weight: 800; }
+  .cs-faq details[open] summary::after { content: '−'; }
+  .cs-faq .faq-a { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(148,163,184,0.14); font-size: 12.5px; color: #cbd5e1; line-height: 1.65; }
+  .duty-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end; }
+  .duty-result { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(15,23,42,0.7); border: 1px solid var(--border); font-size: 13px; line-height: 1.65; color: #e2e8f0; }
+  .indep-line { font-size: 11.5px; color: #94a3b8; margin-top: 6px; }
   .guide-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
   .guide-head h3 { font-size: 17px; font-weight: 800; margin: 0; }
   .guide-close-x { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--ink); width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
@@ -459,7 +476,7 @@
       <button class="tab-btn" data-tab="order" onclick="switchTab('order')">부품번호 주문</button>
       <button class="tab-btn" data-tab="track" onclick="switchTab('track')">진행 조회 <span class="badge" id="nav-count">2</span></button>
       <button class="tab-btn" data-tab="policy" onclick="switchTab('policy')">약관·안내</button>
-      <button class="tab-btn" data-tab="admin" onclick="switchTab('admin')">사장님 관리</button>
+      <button class="tab-btn" data-tab="cs" onclick="switchTab('cs')">고객센터</button>
     </nav>
   </div>
 </header>
@@ -488,8 +505,8 @@
 
       <div class="hero-visual" role="button" tabindex="0" onclick="openTrackVerify()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openTrackVerify();}" style="cursor:pointer;transition:border-color .18s, transform .18s;" onmouseover="this.style.borderColor='rgba(132,204,22,0.75)';this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='';this.style.transform='';" aria-label="실시간 주문 예시 미리보기 (클릭해 주문번호 확인 후 상세 보기)">
         <div class="spec-head">
-          <span>LIVE ORDER PREVIEW</span>
-          <span style="color:var(--accent)">● BGMOTO (Osaka)</span>
+          <span>주문 진행 예시 (참고 안내)</span>
+          <span style="color:var(--accent)">오사카 현지 발주</span>
         </div>
         <div class="spec-rows">
           <div class="spec-row">
@@ -575,8 +592,8 @@
       </button>
       <button type="button" class="cat-card" onclick="openCategory('consumables')">
         <div class="c-top"><span class="c-icon">🛢️</span><span class="c-status open">OPEN</span></div>
-        <strong>소모품 · 케미컬</strong>
-        <span class="desc">오일필터 · 패드 · 씰 · 가스켓 정비 패키지</span>
+        <strong>소모품 · 일반 부품</strong>
+        <span class="desc">오일필터 · 패드 · 씰 · 가스켓 (액체·화학류 제외)</span>
         <span class="c-cta">주문하러 가기 →</span>
       </button>
       <button type="button" class="cat-card" onclick="openCategory('tuning')">
@@ -856,6 +873,115 @@
     </div>
   </section>
 
+  <!-- VIEW: CUSTOMER SERVICE (고객센터) -->
+  <section id="view-cs" class="view">
+    <div class="panel" id="cs-notice">
+      <div class="panel-title">📢 공지사항 · 운영 안내</div>
+      <div class="cs-grid" style="margin-bottom:0;">
+        <div class="cs-card">
+          <h4>🗓️ 일본 연말연시 휴무 및 오픈 준비 안내</h4>
+          <p>문웍스는 <strong>2027년 1월 사업자등록·통신판매업 신고 완료 후</strong> 정식 주문·결제를 시작합니다. 현재는 견적 흐름·조회 방법을 미리 체험할 수 있는 오픈 준비 상태입니다.<br>※ 일본 파트너(BGMOTO) 실제 연말연시 휴무일은 확정 후 이곳에 공지합니다.</p>
+        </div>
+        <div class="cs-card">
+          <h4>📞 고객센터 · 운영시간 (준비 중)</h4>
+          <p>• 대표 전화: <strong>[확정 후 기재 — 050 안심번호 또는 070 예정]</strong><br>
+             • 카카오톡 채널: <strong>[개설 후 연결 예정]</strong><br>
+             • 이메일: <strong>[확정 후 기재]</strong><br>
+             • 응대 안내: 접수 24시간 · 답변 평일 기준 순차 회신 (주말·공휴일 제외, 정식 오픈 시 확정 시간 고지)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">🧮 관부가세 $150 간이 계산기 (참고용)</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">일본 현지 부품가(엔화)를 입력하면 미화 $150 면세 기준 초과 여부와 예상 관부가세를 간이 계산해 드립니다. (기준 참고 환율: 100엔 ≈ 828원 / 1달러 ≈ 1,450원 · 2026-12-28 참고, 실제 과세 환율은 관세청 고시 환율 적용)</p>
+      <div class="duty-box">
+        <div>
+          <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">일본 부품 합계 (엔화 ¥)</label>
+          <input id="duty-jpy" type="number" min="0" step="100" value="25000" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">적용 환율 (100엔당 원)</label>
+          <input id="duty-rate" type="number" step="1" value="828" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
+        </div>
+        <div>
+          <button type="button" class="btn primary" style="width:100%;padding:11px 14px;" onclick="calcDuty()">간이 계산하기</button>
+        </div>
+      </div>
+      <div id="duty-result" class="duty-result"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">🚚 단계별 예상 소요 기간 · 파손·오배송 접수 3단계</div>
+      <div class="tbl-wrap" style="margin-bottom:14px;">
+        <table class="tbl">
+          <thead><tr><th>단계</th><th>내용</th><th>예상 기간 (참고)</th></tr></thead>
+          <tbody>
+            <tr><td>1. 견적·발주</td><td>부품번호·재고 확인 및 결제 후 일본 발주</td><td>평균 1~2영업일</td></tr>
+            <tr><td>2. 일본 입고·검수</td><td>오사카 물류지 입고, 밀봉 라벨·수량 검수 및 포장</td><td>약 3~7영업일</td></tr>
+            <tr><td>3. 국제 배송</td><td>일본 출고 → 한국 공항 도착</td><td>약 2~4영업일</td></tr>
+            <tr><td>4. 수입 통관</td><td>개인통관고유부호 확인 및 세관 통관</td><td>약 1~3영업일</td></tr>
+            <tr><td>5. 국내 택배</td><td>국내 수령지 최종 배송</td><td>약 1~2영업일</td></tr>
+            <tr style="background:rgba(132,204,22,0.08);font-weight:800;"><td colspan="2">총 예상 소요 기간 (영업일 기준 참고 · 품절/연휴/통관 제외)</td><td>약 10~20영업일</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cs-grid" style="margin-bottom:0;">
+        <div class="cs-card">
+          <h4>1단계 · 사진 3종 준비</h4>
+          <p>택배 외관(운송장 포함) · 내부 완충 포장 · 부품 라벨 및 파손/오배송 부위 사진 각 1장 이상을 촬영해 주세요.</p>
+        </div>
+        <div class="cs-card">
+          <h4>2단계 · 1:1 문의 접수</h4>
+          <p>아래 비회원 1:1 문의 폼(또는 정식 오픈 후 카톡 채널)에 주문번호와 증상을 남겨 주세요. (법정 하자·오배송 청약철회: 수령일로부터 3개월 이내 또는 안 날로부터 30일 이내)</p>
+        </div>
+        <div class="cs-card">
+          <h4>3단계 · 확인 및 처리</h4>
+          <p>일본 발주처 교차 확인 후 영업일 기준 2영업일 내 회신(재발송·교환·환불 안내)해 드립니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">💬 비회원 1:1 문의 (오픈 준비 시연)</div>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">개인통관고유부호·일회용 인증번호·상세 주소·주민등록번호는 문의란에 절대 적지 마세요. (최소 정보만 입력)</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px;">
+        <input id="cs-name" type="text" placeholder="성함 (필수)" style="font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;">
+        <input id="cs-contact" type="text" placeholder="회신 받을 이메일 또는 연락처 (필수)" style="font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;">
+        <select id="cs-type" style="font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;">
+          <option value="견적/부품번호">견적 · 부품번호 문의</option>
+          <option value="배송/통관">배송 · 통관 문의</option>
+          <option value="파손/오배송">파손 · 오배송 접수</option>
+          <option value="취소/환불">취소 · 환불 문의</option>
+          <option value="기타">기타 문의</option>
+        </select>
+        <input id="cs-order" type="text" placeholder="주문번호 (선택, 예: MW-261228-1001)" style="font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;">
+      </div>
+      <textarea id="cs-msg" rows="4" placeholder="문의 내용을 입력해 주세요. (개인통관고유부호·인증번호 입력 금지)" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;margin-bottom:10px;"></textarea>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#cbd5e1;margin-bottom:12px;cursor:pointer;">
+        <input id="cs-agree" type="checkbox" style="margin-top:3px;">
+        <span>[필수] 문의 접수 및 답변 회신을 위한 개인정보 수집·이용에 동의합니다. (수집 항목: 성함, 연락처/이메일, 문의 내용 / 보유 기간: 처리 완료 및 분쟁 예방을 위해 관련 법령에 따라 최대 3년 / 동의를 거부할 수 있으나 답변이 제한됩니다.)</span>
+      </label>
+      <button type="button" class="btn primary" onclick="submitCsInquiry()">문의 내용 임시 접수 (안내 확인)</button>
+      <div id="cs-result" style="margin-top:10px;font-size:12.5px;color:#a3e635;"></div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-title">❓ 자주 묻는 질문 (FAQ)</div>
+      <div class="cs-faq">
+        <details><summary>1. 문웍스는 공식 브랜드 대리점인가요?</summary><div class="faq-a">아니요. 문웍스(MOONWORKS)는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 <strong>독립 해외구매대행업체</strong>로, 고객님의 요청에 따라 일본 현지에서 순정 부품을 대신 구매해 배송해 드립니다.</div></details>
+        <details><summary>2. 부품번호를 모르면 주문할 수 없나요?</summary><div class="faq-a">아니요! <strong>부품번호 주문</strong> 탭에서 일본 공식 도면 조회 방법(실제 화면 3단계 팝업)을 보시거나, <strong>차대번호(프레임 번호) 조회 요청</strong>으로 모델명·부위 설명을 남겨 주시면 확인 후 견적을 드립니다.</div></details>
+        <details><summary>3. 주문 후 배송까지 얼마나 걸리나요?</summary><div class="faq-a">영업일 기준 보통 <strong>약 10~20영업일</strong>(일본 발주·입고·검수·국제배송·통관·국내 배송) 정도 걸립니다. 일본 현지 재고 부족·단종·연휴·세관 통관 사정에 따라 달라질 수 있습니다.</div></details>
+        <details><summary>4. 관세와 부가세는 언제, 어떻게 내나요?</summary><div class="faq-a">자가사용 목적의 해외직구는 미화 <strong>150달러 이하</strong>까지 관·부가세가 면제될 수 있으며(관세청고시 제2025-66호 기준 합산과세 유의), 초과 시 수입 통관 단계에서 관세사 안내에 따라 납부합니다. 위 간이 계산기로 미리 참고해 보세요.</div></details>
+        <details><summary>5. 주문 취소·환불은 어떻게 되나요?</summary><div class="faq-a"><strong>일본 발주 전</strong>에는 위약금 없이 취소가 가능합니다. <strong>발주 후</strong>에는 해외구매대행 특성상 단순변심 취소가 제한될 수 있으며(실제 발생 비용 공제), 오배송·하자 시에는 수령일로부터 3개월 이내(안 날로부터 30일 이내) 교환·환불이 가능합니다.</div></details>
+        <details><summary>6. 개인통관고유부호와 일회용 인증번호는 안전한가요?</summary><div class="faq-a">수입 통관에만 사용되며, 일본 현지 파트너(BGMOTO)에는 전달하지 않습니다. 1:1 문의란에는 통관부호나 인증번호를 적지 마세요.</div></details>
+        <details><summary>7. 오일·워셔액·스프레이 같은 액체류도 구매대행 되나요?</summary><div class="faq-a">아니요. 생활화학제품 안전법 및 항공 위험물 규정에 따라 워셔액·부동액·세정제·코팅제·윤활제·가스 캔 등은 구매대행이 불가합니다.</div></details>
+        <details><summary>8. 현금영수증·카드 결제·구매안전서비스는 지원되나요?</summary><div class="faq-a">2027년 1월 사업자등록 및 통신판매업 신고 완료 후 결제대행사(PG)·구매안전서비스(에스크로)와 10만 원 이상 현금영수증 의무 발급을 모두 연동해 정식 오픈합니다.</div></details>
+        <details><summary>9. 파손되거나 다른 부품이 왔을 때는 어떻게 하나요?</summary><div class="faq-a">위 <strong>파손·오배송 접수 3단계</strong>에 따라 외관·완충재·라벨 사진 3종과 주문번호를 1:1 문의로 남겨 주시면 2영업일 내 확인 후 처리 안내해 드립니다.</div></details>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= ADMIN TAB ================= -->
   <section id="view-admin" class="view">
     <div class="panel">
@@ -880,14 +1006,17 @@
     <div class="foot-brand">
       <img src="logo-mark.png" alt="MOONWORKS 마크" role="button" tabindex="0" title="홈으로 이동" onclick="switchTab('home');window.scrollTo({top:0,behavior:'smooth'})">
       <div>
-        <strong>MOONWORKS (문웍스)</strong> · moonworks.kr · <strong>해외구매대행(주문 후 일본 발주)</strong><br>
-        대표자: [발급 후 기재] · 사업자등록번호: [발급 후 기재] · 통신판매업: [신고 후 기재]<br>
-        주소: [발급 후 기재] · 연락처: [확정 후 기재] · 이메일: [확정 후 기재]
+        <strong>MOONWORKS (문웍스)</strong> · moonworks.kr · <strong>독립 해외구매대행업체(주문 후 일본 발주)</strong><br>
+        대표자: [발급 후 기재] · 사업자등록번호: [발급 후 기재] · 통신판매업: [신고 후 기재] · 공정위 사업자정보 확인: [신고 후 링크 연결]<br>
+        주소: [발급 후 기재] · 연락처: [확정 후 기재] · 이메일: [확정 후 기재] · 호스팅 제공자: GitHub, Inc.<br>
+        <span class="indep-line">※ 문웍스는 가와사키·야마하 공식 대리점이 아닌 독립 해외구매대행업체입니다. 정식 오픈 시 구매안전서비스(에스크로) 및 10만 원 이상 현금영수증 의무 발급을 지원합니다.</span>
         <div class="foot-links">
           <button class="foot-link-btn" onclick="switchTab('policy');showPolicy('terms')">이용약관</button>
           <button class="foot-link-btn" onclick="switchTab('policy');showPolicy('refund')">취소·환불 기준</button>
           <button class="foot-link-btn" onclick="switchTab('policy');showPolicy('customs')">관부가세 안내</button>
           <button class="foot-link-btn" onclick="switchTab('policy');showPolicy('privacy')">개인정보처리방침</button>
+          <button class="foot-link-btn" onclick="switchTab('cs')">고객센터</button>
+          <button class="foot-link-btn" style="opacity:0.45;" onclick="switchTab('admin')">내부 관리(시연)</button>
         </div>
       </div>
     </div>
@@ -969,7 +1098,8 @@ function switchTab(name, guideBrand, singleBrand) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('view-' + name).classList.add('active');
-  document.querySelector(`.tab-btn[data-tab="${name}"]`).classList.add('active');
+  document.querySelector(`.tab-btn[data-tab="${name}"]`)?.classList.add('active');
+  if (name === 'cs') calcDuty();
   if (name === 'track') renderTrack();
   if (name === 'admin') renderAdmin();
   if (name === 'order') maybeShowGuideModal(guideBrand, singleBrand);
@@ -1688,6 +1818,37 @@ function openStepsModal() {
 function closeStepsModal() {
   document.getElementById('steps-modal').classList.remove('open');
 }
+
+function calcDuty() {
+  const jpy = Number(document.getElementById('duty-jpy')?.value || 0);
+  const rate100 = Number(document.getElementById('duty-rate')?.value || 828);
+  const out = document.getElementById('duty-result');
+  if (!out) return;
+  if (jpy <= 0) { out.textContent = '엔화 금액을 입력해 주세요.'; return; }
+  const krw = Math.round(jpy * (rate100 / 100) / 10) * 10;
+  const usdRef = krw / 1450; // 2026-12-28 참고 환율
+  if (usdRef <= 150) {
+    out.innerHTML = '• 참고 원화: <strong>약 ' + krw.toLocaleString('ko-KR') + '원</strong> (약 $' + usdRef.toFixed(1) + ' 참고)<br>• 결과: <strong style="color:#a3e635;">$150 이하 — 면세 대상 가능 (합산과세 제외 시)</strong><br><span style="font-size:11.5px;color:#94a3b8;">※ 국제배송비·동일 공급자 동시 구매 여부에 따라 달라질 수 있습니다.</span>';
+  } else {
+    const duty = Math.round(krw * 0.08 / 10) * 10;
+    const vat = Math.round((krw + duty) * 0.10 / 10) * 10;
+    out.innerHTML = '• 참고 원화: <strong>약 ' + krw.toLocaleString('ko-KR') + '원</strong> (약 $' + usdRef.toFixed(1) + ' 참고)<br>• 결과: <strong style="color:#fbbf24;">$150 초과 — 예상 관세(8%) 약 ' + duty.toLocaleString('ko-KR') + '원 + 부가세(10%) 약 ' + vat.toLocaleString('ko-KR') + '원</strong><br>• 세금 합계 참고: <strong>약 ' + (duty + vat).toLocaleString('ko-KR') + '원</strong><br><span style="font-size:11.5px;color:#94a3b8;">※ 품목별 관세율·과세 환율·국제운임 포함 과세가격에 따라 실제 고지액과 차이가 납니다.</span>';
+  }
+}
+function submitCsInquiry() {
+  const n = document.getElementById('cs-name')?.value.trim();
+  const c = document.getElementById('cs-contact')?.value.trim();
+  const m = document.getElementById('cs-msg')?.value.trim();
+  const ok = document.getElementById('cs-agree')?.checked;
+  const r = document.getElementById('cs-result');
+  if (!n || !c || !m) { toast('성함, 회신 연락처/이메일, 문의 내용을 입력해 주세요'); return; }
+  if (!ok) { toast('개인정보 수집·이용 필수 동의에 체크해 주세요'); return; }
+  if (r) r.textContent = '※ 현재는 오픈 준비 단계라 실제 서버 전송은 꺼져 있습니다. 2027년 1월 정식 오픈 후 1:1 문의 및 카카오톡 채널로 바로 접수됩니다!';
+  ['cs-name', 'cs-contact', 'cs-order', 'cs-msg'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+  const chk = document.getElementById('cs-agree'); if (chk) chk.checked = false;
+  toast('문의 폼 입력 검증 완료 (오픈 준비 중 안내)');
+}
+
 </script>
 </body>
 </html>
