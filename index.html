@@ -739,7 +739,8 @@
 
 
       <div id="box-pn">
-        <label class="f-lbl">부품번호 입력 (한 줄에 하나, 예: 16097-0008 2 · 일본 사이트 목록 통째 복사·붙여넣기 가능)</label>
+        <div id="pn-format-banner" style="margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(163,230,53,0.38);background:rgba(163,230,53,0.06);font-size:12.5px;line-height:1.55;"></div>
+        <label id="pn-input-label" class="f-lbl">부품번호 입력 (일본 공식 사이트 목록 표를 그대로 복사·붙여넣기 하세요)</label>
         <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 가와사키·야마하 부품 목록을 통째로 복사해 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
@@ -1172,6 +1173,24 @@ function setBrand(b) {
   const vym = document.getElementById('vin-link-ym');
   if (vkw) vkw.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
   if (vym) vym.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
+  updateBrandFormatUI();
+  if (document.getElementById('pn-input') && document.getElementById('pn-preview')) renderPreview();
+}
+function updateBrandFormatUI() {
+  const banner = document.getElementById('pn-format-banner');
+  const inp = document.getElementById('pn-input');
+  if (!banner || !inp) return;
+  if (brand === 'kawasaki') {
+    banner.style.borderColor = 'rgba(163,230,53,0.42)';
+    banner.style.background = 'rgba(163,230,53,0.07)';
+    banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식 (パーツ購入フォーム)</strong> 순서와 동일<br><span style="color:var(--muted);"><code>商品番号(상품번호)</code> | <code>商品名 / 単価(税込)</code> | <code>数量(수량)</code> | <code>小計(소계)</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    inp.placeholder = '가와사키 パーツ購入フォーム 표를 그대로 복사·붙여넣기 하세요.\n예: 16097-0008  オイルフィルター  ￥1,650  2  ￥3,300\n또는 번호만 한 줄에 하나: 16097-0008 2';
+  } else {
+    banner.style.borderColor = 'rgba(56,189,248,0.45)';
+    banner.style.background = 'rgba(56,189,248,0.08)';
+    banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록 (選択部品一覧)</strong> 순서와 동일<br><span style="color:var(--muted);"><code>部品番号(부품번호)</code> | <code>部品名称(부품명)</code> | <code>販売価格(税込)</code> | <code>個数(수량)</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    inp.placeholder = '야마하 選択部品一覧 표를 그대로 복사·붙여넣기 하세요.\n예: 1WS-13440-00  エレメントアセンブリ,オイル  1,870  1\n또는 번호만 한 줄에 하나: 1WS-13440-00 1';
+  }
 }
 function setMode(m) {
   mode = 'pn';
@@ -1217,6 +1236,7 @@ async function loadLiveFx() {
     // 오프라인/미니앱 등 네트워크 제한 환경에서는 기본 참고 환율 유지
   }
 }
+updateBrandFormatUI();
 loadLiveFx();
 const parsedMeta = new Map(); // pn -> { name, jpy }
 
@@ -1431,15 +1451,27 @@ function renderPreview() {
   }
   const sumJpy = items.reduce((acc, i) => acc + (i.valid ? (i.jpy || 0) * i.qty : 0), 0);
   const sumKrw = Math.round(sumJpy * JPY_RATE / 10) * 10;
-  el.innerHTML = note + `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>파트번호</th><th>품명</th><th>수량</th><th>참고가 (¥ / 예상 ₩)</th><th>검증</th></tr></thead><tbody>` +
-    items.map(i => {
-      const priceCell = i.jpy > 0
-        ? `¥${(i.jpy * i.qty).toLocaleString('ja-JP')}<div style="font-size:11px;color:var(--muted);">약 ${(Math.round(i.jpy * i.qty * JPY_RATE / 10) * 10).toLocaleString('ko-KR')}원</div>`
-        : `<span style="color:var(--muted);">-</span>`;
-      return `<tr><td><code>${esc(i.pn)}</code></td><td style="font-size:12px;color:var(--ink);">${esc(i.name || '-')}</td><td>${i.qty}개</td><td>${priceCell}</td><td>${i.valid ? '<span class="ok-txt">형식 정상</span>' : '<span class="err-txt">확인 필요</span>'}</td></tr>`;
-    }).join('') +
-    (sumJpy > 0 ? `<tr style="background:rgba(132,204,22,0.08);font-weight:800;"><td colspan="3">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>` : '') +
-    `</tbody></table></div>` +
+  const isKw = brand === 'kawasaki';
+  const theadHtml = isKw
+    ? '<tr><th>商品番号<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">상품번호</span></th><th>商品名 / 単価(税込)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">상품명 · 1개 단가</span></th><th>数量<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">수량</span></th><th>小計 (¥ / 예상 ₩)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">소계</span></th><th>검증</th></tr>'
+    : '<tr><th>部品番号<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">부품번호</span></th><th>部品名称<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">부품명</span></th><th>販売価格(税込)<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">1개 가격</span></th><th>個数<br><span style="font-weight:400;font-size:10.5px;color:var(--muted);">수량</span></th><th>소계 (예상 ₩)</th><th>검증</th></tr>';
+  const tbodyHtml = items.map(i => {
+    const unitStr = i.jpy > 0 ? `¥${i.jpy.toLocaleString('ja-JP')}` : '-';
+    const subCell = i.jpy > 0
+      ? `¥${(i.jpy * i.qty).toLocaleString('ja-JP')}<div style="font-size:11px;color:var(--muted);">약 ${(Math.round(i.jpy * i.qty * JPY_RATE / 10) * 10).toLocaleString('ko-KR')}원</div>`
+      : `<span style="color:var(--muted);">-</span>`;
+    const okBadge = i.valid ? '<span class="ok-txt">형식 정상</span>' : '<span class="err-txt">확인 필요</span>';
+    if (isKw) {
+      return `<tr><td><code>${esc(i.pn)}</code></td><td style="font-size:12px;color:var(--ink);">${esc(i.name || '-')}<div style="font-size:11px;color:var(--muted);">${unitStr}</div></td><td>${i.qty}</td><td>${subCell}</td><td>${okBadge}</td></tr>`;
+    }
+    return `<tr><td><code>${esc(i.pn)}</code></td><td style="font-size:12px;color:var(--ink);">${esc(i.name || '-')}</td><td>${unitStr}</td><td>${i.qty}</td><td>${subCell}</td><td>${okBadge}</td></tr>`;
+  }).join('');
+  const sumRow = sumJpy > 0
+    ? (isKw
+      ? `<tr style="background:rgba(163,230,53,0.08);font-weight:800;"><td colspan="3">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>`
+      : `<tr style="background:rgba(56,189,248,0.09);font-weight:800;"><td colspan="4">추출 부품 참고 합계 (100엔 ≈ ${Math.round(JPY_RATE * 100)}원 기준)</td><td colspan="2">¥${sumJpy.toLocaleString('ja-JP')} · 약 ${sumKrw.toLocaleString('ko-KR')}원</td></tr>`)
+    : '';
+  el.innerHTML = note + `<div class="tbl-wrap"><table class="tbl"><thead>${theadHtml}</thead><tbody>${tbodyHtml}${sumRow}</tbody></table></div>` +
     (sumJpy > 0 ? `<div class="help-txt" style="margin-top:4px;">※ ${FX_DATE_LABEL} 기준 참고 환율(100엔 = ${Math.round(JPY_RATE * 100).toLocaleString('ko-KR')}원)으로 계산한 일본 현지 부품가 참고치이며, 실제 환율 변동에 따라 달라질 수 있습니다. 국제배송비·구매대행 수수료·관부가세를 포함한 확정 견적은 별도 안내해 드려요.</div>` : '');
 }
 function submitOrder() {
