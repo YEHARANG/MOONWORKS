@@ -1380,11 +1380,23 @@ function switchGuideBrand(b) {
   document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === b));
   document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + b));
 }
-function openGuideModal(brand) {
+function openGuideModal(brand, singleBrand) {
   const el = document.getElementById('guide-modal-backdrop');
   if (!el) return;
   const pick = brand || (typeof curBrand === 'string' && curBrand === 'yamaha' ? 'yamaha' : 'kawasaki');
   switchGuideBrand(pick);
+  const tabBar = el.querySelector('.guide-brand-tabs');
+  if (tabBar) tabBar.style.display = singleBrand ? 'none' : 'flex';
+  const titleEl = document.getElementById('guide-modal-title');
+  if (titleEl) {
+    if (singleBrand) {
+      titleEl.textContent = (pick === 'yamaha' ? '야마하' : '카와사키') + ' 공식 사이트 부품번호 조회 방법';
+    } else {
+      titleEl.textContent = '일본 공식 사이트 부품번호 조회 방법';
+    }
+  }
+  const openLink = document.getElementById('guide-open-link');
+  if (openLink && !singleBrand) openLink.style.display = 'none';
   el.classList.add('open');
 }
 function closeGuideModal(hideToday) {
@@ -1563,7 +1575,7 @@ function openCatalogLink(brand, url) {
   let hidden = '';
   try { hidden = localStorage.getItem('mw_guide_hide_date') || ''; } catch (e) {}
   if (hidden === getKstTodayKey()) return true;
-  openGuideModal(brand);
+  openGuideModal(brand, true);
   const link = document.getElementById('guide-open-link');
   if (link) {
     link.href = url;
