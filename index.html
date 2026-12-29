@@ -574,6 +574,27 @@
   .fg-foot-right .btn { flex: 1; }
 }
 
+
+  /* ── Split part input rows (1안: Paste + Split Table) ── */
+  .pn-split-wrap { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .pn-split-head { display: grid; grid-template-columns: 1.25fr 1.6fr 78px 118px 40px; gap: 8px; padding: 0 2px 6px; font-size: 12px; color: var(--muted); }
+  .pn-split-rows { display: flex; flex-direction: column; gap: 8px; }
+  .pn-split-row { display: grid; grid-template-columns: 1.25fr 1.6fr 78px 118px 40px; gap: 8px; align-items: center; }
+  .pn-split-row .inp { padding: 10px 11px; font-size: 13.5px; }
+  .pn-split-row .pn-code { font-family: var(--mono); }
+  .pn-split-row .pn-qty { text-align: center; font-family: var(--mono); }
+  .pn-split-row .pn-jpy { text-align: right; font-family: var(--mono); }
+  .pn-row-del { height: 40px; width: 40px; border-radius: 9px; border: 1px solid rgba(248,113,113,0.35); background: rgba(248,113,113,0.08); color: #f87171; font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .pn-row-del:hover { background: rgba(248,113,113,0.18); }
+  .pn-split-foot { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pn-split-sum { padding: 8px 14px; border-radius: 10px; border: 1px solid rgba(163,230,53,0.38); background: rgba(163,230,53,0.08); color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 700; }
+  @media (max-width: 640px) {
+    .pn-split-head { display: none; }
+    .pn-split-row { grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: rgba(255,255,255,0.02); }
+    .pn-split-row .pn-code { grid-column: 1 / -1; }
+    .pn-split-row .pn-name { grid-column: 1 / -1; }
+    .pn-row-del { width: 100%; grid-column: 1 / -1; height: 34px; font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -790,14 +811,30 @@
 
       <div id="box-pn">
         <div id="pn-format-banner" style="margin-bottom:8px;padding:10px 12px;border-radius:10px;border:1px solid rgba(163,230,53,0.38);background:rgba(163,230,53,0.06);font-size:12.5px;line-height:1.55;"></div>
-        <label id="pn-input-label" class="f-lbl">부품번호 입력 (일본 공식 사이트 목록 표를 그대로 복사·붙여넣기 하세요)</label>
+        <label id="pn-input-label" class="f-lbl" style="color:var(--accent);">① 일본 공식 사이트 표 전체 붙여넣기 (빠름 · 자동 계산)</label>
         <textarea id="pn-input" class="inp" placeholder="16097-0008 2&#10;92055-1234 4&#10;&#10;또는 가와사키·야마하 부품 목록을 통째로 복사해 붙여넣고 [일본 목록 자동 추출]을 눌러 주세요." oninput="renderPreview()"></textarea>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button type="button" class="btn btn-primary btn-sm" onclick="extractFromPaste()">📋 일본 목록 자동 추출</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="fillExample()">예시 부품번호 넣기</button>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('pn-input').value='';parsedMeta.clear();renderPreview();">지우기</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="clearAllParts()">지우기</button>
         </div>
-        <div class="help-txt" style="margin-top:6px;">각 제조사 공식 사이트는 <strong>차대번호(프레임 번호)</strong>로 부품을 찾을 수 있어요. 문웍스에는 차대번호가 아니라, 공식 사이트에서 확인한 <strong>부품번호만</strong> 입력해 주세요. 부품 목록을 복사해 붙여넣은 뒤 <strong>[일본 목록 자동 추출]</strong>을 누르면 부품번호·부품명·수량·참고가가 자동으로 정리돼요.</div>
+        <div class="help-txt" style="margin-top:6px;">각 제조사 공식 사이트는 <strong>차대번호(프레임 번호)</strong>로 부품을 찾을 수 있어요. 문웍스에는 차대번호가 아니라, 공식 사이트에서 확인한 <strong>부품번호만</strong> 입력해 주세요. 위에서 <strong>[일본 목록 자동 추출]</strong>을 누르면 아래 칸에 자동으로 예쁘게 채워집니다.</div>
+
+        <div class="pn-split-wrap">
+          <div class="f-lbl" style="margin-bottom:8px;color:var(--ink);">② 부품별 입력 / 수정 <span style="font-weight:400;color:var(--muted);">(직접 입력하거나 위에서 추출된 목록을 확인·수정)</span></div>
+          <div class="pn-split-head">
+            <div>부품번호 <span class="req">*</span></div>
+            <div>품명 (선택)</div>
+            <div style="text-align:center;">수량 <span class="req">*</span></div>
+            <div style="text-align:right;">일본 단가 (엔)</div>
+            <div></div>
+          </div>
+          <div id="pn-split-rows" class="pn-split-rows"></div>
+          <div class="pn-split-foot">
+            <button type="button" class="btn btn-ghost btn-sm" style="border-color:rgba(163,230,53,0.45);color:var(--accent);" onclick="addSplitRow()">+ 부품 줄 추가</button>
+            <div id="pn-split-sum" class="pn-split-sum" style="display:none;"></div>
+          </div>
+        </div>
         <div id="pn-preview"></div>
       </div>
 
@@ -1289,8 +1326,109 @@ async function loadLiveFx() {
 }
 updateBrandFormatUI();
 loadLiveFx();
+ensureSplitRowsBox();
 const parsedMeta = new Map(); // pn -> { name, jpy }
 
+
+// ── Split part input rows (1안: Paste + Split Table) ──
+let _syncingFromSplit = false;
+function createSplitRowEl(data) {
+  const d = data || { pn: '', name: '', qty: 1, jpy: '' };
+  const row = document.createElement('div');
+  row.className = 'pn-split-row';
+  row.innerHTML =
+    `<input type="text" class="inp pn-code" placeholder="예: 92049-1234" value="${esc(d.pn || '')}" oninput="syncFromSplitRows()">` +
+    `<input type="text" class="inp pn-name" placeholder="예: 오일씰 (비워도 됨)" value="${esc(d.name || '')}" oninput="syncFromSplitRows()">` +
+    `<input type="number" class="inp pn-qty" min="1" max="999" value="${d.qty || 1}" oninput="syncFromSplitRows()">` +
+    `<input type="number" class="inp pn-jpy" min="0" step="1" placeholder="예: 650" value="${d.jpy ? d.jpy : ''}" oninput="syncFromSplitRows()">` +
+    `<button type="button" class="pn-row-del" title="줄 삭제" onclick="removeSplitRow(this)">×</button>`;
+  return row;
+}
+function ensureSplitRowsBox() {
+  const box = document.getElementById('pn-split-rows');
+  if (!box) return null;
+  if (!box.children.length) box.appendChild(createSplitRowEl());
+  return box;
+}
+function addSplitRow(data) {
+  const box = document.getElementById('pn-split-rows');
+  if (!box) return;
+  const el = createSplitRowEl(data);
+  box.appendChild(el);
+  if (!data) el.querySelector('.pn-code').focus();
+}
+function removeSplitRow(btn) {
+  const box = document.getElementById('pn-split-rows');
+  if (!box) return;
+  btn.closest('.pn-split-row').remove();
+  if (!box.children.length) box.appendChild(createSplitRowEl());
+  syncFromSplitRows();
+}
+function populateSplitRowsFromCurrent() {
+  const box = document.getElementById('pn-split-rows');
+  if (!box) return;
+  const ta = document.getElementById('pn-input');
+  const { items } = parseParts(ta.value || '');
+  box.innerHTML = '';
+  const validItems = items.filter(i => i.valid);
+  if (!validItems.length) {
+    box.appendChild(createSplitRowEl());
+  } else {
+    validItems.forEach(i => box.appendChild(createSplitRowEl({
+      pn: i.pn,
+      name: i.name || '',
+      qty: i.qty || 1,
+      jpy: i.jpy > 0 ? i.jpy : ''
+    })));
+  }
+  updateSplitSum();
+}
+function updateSplitSum() {
+  const sumEl = document.getElementById('pn-split-sum');
+  const box = document.getElementById('pn-split-rows');
+  if (!sumEl || !box) return;
+  let kinds = 0, qtySum = 0, jpySum = 0;
+  box.querySelectorAll('.pn-split-row').forEach(r => {
+    const pn = r.querySelector('.pn-code').value.trim();
+    const qty = Math.max(1, parseInt(r.querySelector('.pn-qty').value, 10) || 1);
+    const jpy = Math.max(0, parseInt(r.querySelector('.pn-jpy').value, 10) || 0);
+    if (pn) { kinds++; qtySum += qty; jpySum += qty * jpy; }
+  });
+  if (!kinds) { sumEl.style.display = 'none'; return; }
+  sumEl.style.display = '';
+  sumEl.textContent = jpySum > 0
+    ? `합계 ${kinds}종 ${qtySum}개 · ¥${jpySum.toLocaleString()}`
+    : `합계 ${kinds}종 ${qtySum}개`;
+}
+function syncFromSplitRows() {
+  const box = document.getElementById('pn-split-rows');
+  const ta = document.getElementById('pn-input');
+  if (!box || !ta) return;
+  _syncingFromSplit = true;
+  parsedMeta.clear();
+  const lines = [];
+  box.querySelectorAll('.pn-split-row').forEach(r => {
+    const pn = r.querySelector('.pn-code').value.trim().toUpperCase();
+    const name = r.querySelector('.pn-name').value.trim();
+    const qty = Math.max(1, parseInt(r.querySelector('.pn-qty').value, 10) || 1);
+    const jpy = Math.max(0, parseInt(r.querySelector('.pn-jpy').value, 10) || 0);
+    if (!pn) return;
+    lines.push(`${pn} ${qty}`);
+    if (name || jpy > 0) parsedMeta.set(pn, { name, jpy });
+  });
+  ta.value = lines.join('\n');
+  updateSplitSum();
+  renderPreview();
+  _syncingFromSplit = false;
+}
+function clearAllParts() {
+  document.getElementById('pn-input').value = '';
+  parsedMeta.clear();
+  const box = document.getElementById('pn-split-rows');
+  if (box) { box.innerHTML = ''; box.appendChild(createSplitRowEl()); }
+  updateSplitSum();
+  renderPreview();
+}
 function extractFromPaste() {
   const ta = document.getElementById('pn-input');
   const raw = ta.value || '';
@@ -1475,6 +1613,7 @@ function extractFromPaste() {
   }
   const out = Array.from(map.entries()).map(([pn, qty]) => `${pn} ${qty}`).join('\n');
   ta.value = out;
+  populateSplitRowsFromCurrent();
   renderPreview();
   const hasPrice = Array.from(parsedMeta.values()).some(v => v.jpy > 0);
   toast(hasPrice
@@ -1494,6 +1633,7 @@ function fillExample() {
     parsedMeta.set('1WD-E4451-00', { name: 'エレメント,エアクリーナー', jpy: 2420 });
     document.getElementById('pn-input').value = '1WS-13440-00 1\n90430-14240 2\n1WD-E4451-00 1';
   }
+  populateSplitRowsFromCurrent();
   renderPreview();
 }
 function parseParts(text) {
@@ -1523,6 +1663,7 @@ function parseParts(text) {
 }
 function renderPreview() {
   const rawInput = document.getElementById('pn-input').value || '';
+  if (!_syncingFromSplit) updateSplitSum();
   const { items, dupMerged, invalidCount } = parseParts(rawInput);
   const el = document.getElementById('pn-preview');
   if (!items.length) { el.innerHTML = ''; return; }
