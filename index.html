@@ -1054,7 +1054,7 @@
 
     <div class="panel" style="margin-top:16px;">
       <div class="panel-title">🧮 관부가세 $150 간이 계산기 (참고용)</div>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">일본 현지 부품가(엔화)를 입력하면 미화 $150 면세 기준 초과 여부와 예상 관부가세를 간이 계산해 드립니다. <span id="duty-fx-desc">(문웍스 적용 환율(+3% 포함): 100엔 ≈ 828원 / 1달러 ≈ 1,450원 · 2026-12-28 기본 참고, 실제 과세 환율은 관세청 고시 환율 적용)</span></p>
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 12px;">일본 현지 부품가(엔화)를 입력하면 미화 $150 면세 기준 초과 여부와 예상 관부가세를 간이 계산해 드립니다. <span id="duty-fx-desc">(문웍스 적용 환율(+3% 포함): 100엔 ≈ 853원 / 1달러 ≈ 1,450원 · 기본 참고(+3% 포함), 실제 과세 환율은 관세청 고시 환율 적용)</span></p>
       <div class="duty-box">
         <div>
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">일본 부품 합계 (엔화 ¥)</label>
@@ -1062,7 +1062,7 @@
         </div>
         <div>
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">적용 환율 (100엔당 원)</label>
-          <input id="duty-rate" type="number" step="1" value="828" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
+          <input id="duty-rate" type="number" step="1" value="853" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
         </div>
         <div>
           <button type="button" class="btn btn-primary" style="width:100%;padding:11px 14px;" onclick="calcDuty()">간이 계산하기</button>
@@ -1441,7 +1441,16 @@ function syncFromSplitRows() {
   parsedMeta.clear();
   const lines = [];
   box.querySelectorAll('.pn-split-row').forEach(r => {
-    const pn = r.querySelector('.pn-code').value.trim().toUpperCase();
+    const codeEl = r.querySelector('.pn-code');
+    const qtyEl = r.querySelector('.pn-qty');
+    let rawPn = codeEl.value.trim().toUpperCase();
+    const spMatch = rawPn.match(/^([A-Z0-9][A-Z0-9-]{3,})\s+(\d{1,3})$/);
+    if (spMatch) {
+      rawPn = spMatch[1];
+      codeEl.value = rawPn;
+      qtyEl.value = spMatch[2];
+    }
+    const pn = rawPn;
     const name = r.querySelector('.pn-name').value.trim();
     const qty = Math.max(1, parseInt(r.querySelector('.pn-qty').value, 10) || 1);
     const origPn = (r.dataset.origPn || '').trim().toUpperCase();
@@ -2389,7 +2398,7 @@ function closeStepsModal() {
 
 function calcDuty() {
   const jpy = Number(document.getElementById('duty-jpy')?.value || 0);
-  const rate100 = Number(document.getElementById('duty-rate')?.value || 828);
+  const rate100 = Number(document.getElementById('duty-rate')?.value || 853);
   const out = document.getElementById('duty-result');
   if (!out) return;
   if (jpy <= 0) { out.textContent = '엔화 금액을 입력해 주세요.'; return; }
