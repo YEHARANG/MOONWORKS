@@ -1001,7 +1001,7 @@
       <div class="duty-box">
         <div>
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">일본 부품 합계 (엔화 ¥)</label>
-          <input id="duty-jpy" type="number" min="0" step="100" value="25000" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
+          <input id="duty-jpy" type="number" min="0" step="100" value="20000" style="width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,0.8);color:#f8fafc;" oninput="calcDuty()">
         </div>
         <div>
           <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:4px;">적용 환율 (100엔당 원)</label>
@@ -1295,7 +1295,8 @@ function extractFromPaste() {
   const ta = document.getElementById('pn-input');
   const raw = ta.value || '';
   if (!raw.trim()) { toast('먼저 일본 사이트 목록을 붙여넣어 주세요'); return; }
-  // EX-7: 이전 추출 메타데이터 잔존 방지
+  // P2-2: 재클릭 시 기존 단가·품명 보존 (가격/품명 없는 줄은 prevMeta에서 복구)
+  const prevMeta = new Map(parsedMeta);
   parsedMeta.clear();
   const PN_TOKEN = /\b([A-Z0-9]{2,6}-[A-Z0-9]{3,6}(?:-[A-Z0-9]{2,5})?)\b/gi;
   const isIgnore = (s) => {
@@ -1305,9 +1306,29 @@ function extractFromPaste() {
     if (/^(?:19|20)\d{2}-\d{2}$/.test(s)) return true;
     return false;
   };
+  // P0-1: 가와사키 공식 パーツ購入フォーム Chrome 복사 4줄 블록(부품줄 / 수량 / 소계 / 削除) 자동 1줄 reflow
+  const rawLines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0 && l !== '削除');
+  const reflowedLines = [];
+  for (let i = 0; i < rawLines.length; i++) {
+    let cur = rawLines[i];
+    PN_TOKEN.lastIndex = 0;
+    const hasPn = PN_TOKEN.test(cur);
+    if (hasPn && i + 1 < rawLines.length && /^\d{1,3}$/.test(rawLines[i + 1])) {
+      const qStr = rawLines[i + 1];
+      let j = i + 2;
+      let subStr = '';
+      if (j < rawLines.length && /^[¥￥][\d,]+$|^[\d,]+円$/.test(rawLines[j])) {
+        subStr = rawLines[j];
+        j++;
+      }
+      cur = subStr ? `${cur}\t${qStr}\t${subStr}` : `${cur}\t${qStr}`;
+      i = j - 1;
+    }
+    reflowedLines.push(cur);
+  }
   const map = new Map();
   let metaFound = 0;
-  raw.split(/\r?\n/).forEach(line => {
+  reflowedLines.forEach(line => {
     if (!line.trim()) return;
     let m;
     PN_TOKEN.lastIndex = 0;
@@ -1427,7 +1448,7 @@ function extractFromPaste() {
       .replace(/\(?\s*(?:税込|税抜)\s*\)?/g, ' ')
       .replace(/(?:(?<!\d)\d{1,3}\s*(?:個|개|pcs?|ea)(?![a-zA-Z0-9])|qty[:\s]*\d{1,3}(?!\d))/gi, ' ')
       .replace(/(?<![.\d])[×xX]\s*\d{1,3}(?![.\d])/g, ' ')
-      .replace(/在庫あり|在庫僅少|取寄せ|販売終了|メーカー在庫あり|\bあり\b|\bなし\b|あり|なし/g, ' ')
+      .replace(/在庫有り|在庫あり|在庫僅少|在庫切れ|取寄せ|販売終了|メーカー在庫あり|メーカー在庫なし|約[０-９0-9]+(?:ヶ月|か月|カ月|週間|日)(?:以上|以降)?\s*(?:の)?\s*(?:入荷)?目安|入荷目安|入荷待ち|削除|\bあり\b|\bなし\b|あり|なし/g, ' ')
       .replace(/[\t|]/g, ' ')
       .split(/\s+/)
       .filter(w => w && !/^[\d,]+$/.test(w))
@@ -1439,10 +1460,12 @@ function extractFromPaste() {
     tokens.forEach((t, i) => {
       const q = i === 0 ? qty : 1;
       map.set(t.tok, (map.get(t.tok) || 0) + q);
-      if (i === 0 && (partName || jpy > 0)) {
-        const prev = parsedMeta.get(t.tok) || {};
-        parsedMeta.set(t.tok, { name: partName || prev.name || '', jpy: jpy || prev.jpy || 0 });
-        metaFound++;
+      if (i === 0) {
+        const prev = parsedMeta.get(t.tok) || prevMeta.get(t.tok) || {};
+        if (partName || jpy > 0 || prev.name || prev.jpy > 0) {
+          parsedMeta.set(t.tok, { name: partName || prev.name || '', jpy: jpy || prev.jpy || 0 });
+          if (partName || jpy > 0) metaFound++;
+        }
       }
     });
   });
@@ -1499,10 +1522,17 @@ function parseParts(text) {
   return { items: raw, dupMerged, invalidCount: raw.filter(i => !i.valid).length };
 }
 function renderPreview() {
-  const { items, dupMerged, invalidCount } = parseParts(document.getElementById('pn-input').value);
+  const rawInput = document.getElementById('pn-input').value || '';
+  const { items, dupMerged, invalidCount } = parseParts(rawInput);
   const el = document.getElementById('pn-preview');
   if (!items.length) { el.innerHTML = ''; return; }
   const hasMeta = items.some(i => i.name || i.jpy > 0);
+  // P1-1: 일본 사이트 복사 원문 붙여넣기 직후에는 빨간 오류 경고 대신 자동 추출 안내 배너 표시
+  const looksLikeJpPaste = invalidCount > 0 && (rawInput.includes('削除') || rawInput.includes('税込') || rawInput.includes('在庫') || rawInput.includes('￥') || rawInput.includes('¥') || rawInput.includes('\t'));
+  if (looksLikeJpPaste && !hasMeta) {
+    el.innerHTML = `<div class="callout" style="margin-top:8px;border-color:rgba(163,230,53,0.45);background:rgba(163,230,53,0.08);">📋 <strong>일본 공식 사이트 목록이 감지됐어요!</strong><br>위 <strong>[일본 목록 자동 추출]</strong> 버튼을 누르면 부품번호·수량·엔화 단가만 깔끔하게 정리해 드립니다.</div>`;
+    return;
+  }
   let note = '';
   if (dupMerged > 0) note += `<div class="help-txt ok-txt">✓ 중복 품번 ${dupMerged}건의 수량을 자동 합산했어요.</div>`;
   if (invalidCount > 0) note += `<div class="help-txt err-txt">⚠ 형식을 확인해야 하는 줄이 ${invalidCount}건 있어요 (영문·숫자·하이픈 4자 이상).</div>`;
@@ -1516,8 +1546,8 @@ function renderPreview() {
   const sumKrw = Math.round(sumJpy * JPY_RATE / 10) * 10;
   const isKw = brand === 'kawasaki';
   const theadHtml = isKw
-    ? '<tr><th>상품번호</th><th>상품명 · 1개 단가</th><th>수량</th><th>소계 (¥ / 예상 ₩)</th><th>검증</th></tr>'
-    : '<tr><th>부품번호</th><th>부품명</th><th>1개 가격</th><th>수량</th><th>소계 (예상 ₩)</th><th>검증</th></tr>';
+    ? '<tr><th>상품번호</th><th>상품명 · 1개 단가(소비세 포함)</th><th>수량</th><th>소계 (¥ / 예상 ₩)</th><th>검증</th></tr>'
+    : '<tr><th>부품번호</th><th>부품명</th><th>1개 가격(소비세 포함)</th><th>수량</th><th>소계 (예상 ₩)</th><th>검증</th></tr>';
   const tbodyHtml = items.map(i => {
     const unitStr = i.jpy > 0 ? `¥${i.jpy.toLocaleString('ja-JP')}` : '-';
     const subCell = i.jpy > 0
