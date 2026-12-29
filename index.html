@@ -801,13 +801,13 @@
             <strong style="color:var(--kawasaki);">[가와사키 조회 방법]</strong><br>
             1) 위 <strong>가와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
             2) <strong>차대번호(<code>フレームナンバー</code>)</strong> 입력 후 검색 버튼(<code>SEARCH</code>) 클릭 (안 뜨면 아래 모델 찾기 <code>モデルから探す</code>에서 종류·연식·모델명 선택)<br>
-            3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
+            3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 표 줄 전체를 복사해 문웍스 표 아무 칸에나 <strong>Ctrl+V</strong> 하세요 (자동으로 여러 줄 입력)
           </div>
           <div style="margin-bottom:8px;">
             <strong style="color:var(--yamaha);">[야마하 조회 방법]</strong><br>
             1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> <a href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" style="color:var(--yamaha);font-weight:800;text-decoration:underline;">열기</a> → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
             2) <strong>차대번호 (<code>車台番号</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록 (<code>絵目次</code>)에서 부품 클릭<br>
-            3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 문웍스 입력칸에 직접 적거나 복사해 붙여넣은 뒤 <strong>[📋 일본 목록 자동 추출]</strong> 클릭
+            3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 표 줄 전체를 복사해 문웍스 표 아무 칸에나 <strong>Ctrl+V</strong> 하세요 (자동으로 여러 줄 입력)
           </div>
           <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
             💡 <strong>참고</strong> 일본 내수 모델 기준이라 수출형·1990년 이전 구형은 안 나올 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 실제 재고 유무 확인 후 결제·구매를 도와드립니다. (표시되는 엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
@@ -846,7 +846,16 @@
         </div>
       </div>
 
-      <h3>주문자 · 배송 · 통관 정보</h3>
+      <div id="order-step1-cta" style="margin-top:16px;display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="order-step1-hint" style="font-size:12.5px;color:var(--muted);">부품번호를 1개 이상 넣으면 다음 단계로 넘어갈 수 있어요.</span>
+        <button type="button" id="btn-go-step2" class="btn btn-primary" onclick="goOrderStep2()" disabled style="opacity:0.45;cursor:not-allowed;">다음: 주문자 · 배송 정보 입력 →</button>
+      </div>
+
+      <div id="order-step2" style="display:none;margin-top:22px;padding-top:20px;border-top:1px dashed var(--border-bright);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <h3 style="margin:0;">주문자 · 배송 · 통관 정보</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="backToOrderStep1()">← 부품 다시 수정</button>
+      </div>
       <div class="row-2">
         <div>
           <label class="f-lbl">받는 분 성함<span class="req">*</span></label>
@@ -922,6 +931,7 @@
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
         <button class="btn btn-primary" onclick="submitOrder()">견적 요청 접수하기</button>
         <span style="font-size:12px;color:var(--dim);">※ 시연용 화면이라 이 기기 브라우저에만 저장되며 동의 시각·약관 버전이 함께 기록돼요.</span>
+      </div>
       </div>
     </div>
   </section>
@@ -1279,12 +1289,12 @@ function updateBrandFormatUI() {
   if (brand === 'kawasaki') {
     banner.style.borderColor = 'rgba(163,230,53,0.42)';
     banner.style.background = 'rgba(163,230,53,0.07)';
-    banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식</strong> 순서와 동일<br><span style="color:var(--muted);"><code>상품번호</code> | <code>상품명 · 1개 단가</code> | <code>수량</code> | <code>소계</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식</strong> 순서와 동일<br><span style="color:var(--muted);"><code>상품번호</code> | <code>상품명 · 1개 단가</code> | <code>수량</code> | <code>소계</code> — 표 줄 전체 복사 → 아래 표 아무 칸에나 <strong>Ctrl+V</strong> (자동 입력)</span>`;
     inp.placeholder = '가와사키 공식 구매 양식 표를 그대로 복사·붙여넣기 하세요.\n예: 16097-0008  오일필터  ￥1,650  2  ￥3,300\n또는 번호만 한 줄에 하나: 16097-0008 2';
   } else {
     banner.style.borderColor = 'rgba(56,189,248,0.45)';
     banner.style.background = 'rgba(56,189,248,0.08)';
-    banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록</strong> 순서와 동일<br><span style="color:var(--muted);"><code>부품번호</code> | <code>부품명</code> | <code>1개 가격</code> | <code>수량</code> — 표 전체 복사 후 <strong>[📋 일본 목록 자동 추출]</strong></span>`;
+    banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록</strong> 순서와 동일<br><span style="color:var(--muted);"><code>부품번호</code> | <code>부품명</code> | <code>1개 가격</code> | <code>수량</code> — 표 줄 전체 복사 → 아래 표 아무 칸에나 <strong>Ctrl+V</strong> (자동 입력)</span>`;
     inp.placeholder = '야마하 공식 선택 목록 표를 그대로 복사·붙여넣기 하세요.\n예: 1WS-13440-00  오일필터 어셈블리  1,870  1\n또는 번호만 한 줄에 하나: 1WS-13440-00 1';
   }
 }
@@ -1446,11 +1456,41 @@ function syncFromSplitRows() {
   renderPreview();
   _syncingFromSplit = false;
 }
+
+function updateStep1Btn() {
+  const btn = document.getElementById('btn-go-step2');
+  const hint = document.getElementById('order-step1-hint');
+  if (!btn) return;
+  const { items } = parseParts(document.getElementById('pn-input').value || '');
+  const ok = items.some(i => i.valid);
+  btn.disabled = !ok;
+  btn.style.opacity = ok ? '1' : '0.45';
+  btn.style.cursor = ok ? 'pointer' : 'not-allowed';
+  if (hint) hint.style.display = ok ? 'none' : '';
+}
+function goOrderStep2() {
+  const { items } = parseParts(document.getElementById('pn-input').value || '');
+  if (!items.some(i => i.valid)) { toast('먼저 부품번호를 1개 이상 입력해 주세요'); return; }
+  const s2 = document.getElementById('order-step2');
+  const cta = document.getElementById('order-step1-cta');
+  if (s2) s2.style.display = 'block';
+  if (cta) cta.style.display = 'none';
+  s2 && s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function backToOrderStep1() {
+  const s2 = document.getElementById('order-step2');
+  const cta = document.getElementById('order-step1-cta');
+  if (s2) s2.style.display = 'none';
+  if (cta) cta.style.display = 'flex';
+  const uni = document.querySelector('.pn-uni-wrap');
+  uni && uni.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function clearAllParts() {
   document.getElementById('pn-input').value = '';
   parsedMeta.clear();
   const box = document.getElementById('pn-split-rows');
   if (box) { box.innerHTML = ''; box.appendChild(createSplitRowEl()); }
+  backToOrderStep1();
   renderPreview();
 }
 function extractFromPaste() {
@@ -1689,6 +1729,7 @@ function renderPreview() {
   const rawInput = document.getElementById('pn-input').value || '';
   const { items, dupMerged, invalidCount } = parseParts(rawInput);
   const el = document.getElementById('pn-preview');
+  updateStep1Btn();
   if (!items.length) { el.innerHTML = ''; return; }
   const validItems = items.filter(i => i.valid);
   const totalQty = validItems.reduce((s, i) => s + i.qty, 0);
@@ -2046,7 +2087,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="kawasaki-03.png?v=2" alt="가와사키 부품 구매 양식 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong>부품번호 (<code>商品番号</code>)</strong> · ② <strong>부품명 · 소비세 포함 1개 가격 (<code>商品名 / 単価(税込)</code>)</strong> · ③ <strong>수량 (<code>数量</code>)</strong> · ④ <strong>소계 (<code>小計</code>)</strong> 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → [📋 일본 목록 자동 추출] 클릭</strong>하면 품명·수량·엔화 참고가까지 자동 정리됩니다.
+          ① <strong>부품번호 (<code>商品番号</code>)</strong> · ② <strong>부품명 · 소비세 포함 1개 가격 (<code>商品名 / 単価(税込)</code>)</strong> · ③ <strong>수량 (<code>数量</code>)</strong> · ④ <strong>소계 (<code>小計</code>)</strong> 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 표 아무 칸에나 <code>Ctrl+V</code></strong> 하면 품명·수량·엔화 참고가까지 자동 정리됩니다.
         </div>
       </div>
     </div>
@@ -2070,7 +2111,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill ym">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="yamaha-03.png" alt="야마하 선택 부품 목록 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후, 표 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → [📋 일본 목록 자동 추출] 클릭</strong>하세요.
+          ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후, 표 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 표 아무 칸에나 <code>Ctrl+V</code></strong> 하세요 (자동 입력).
         </div>
       </div>
     </div>
@@ -2219,7 +2260,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="fg-shot-title"><span class="fg-pill">3단계</span>목록 표 전체 복사해 붙여넣기</div>
         <a class="fg-img-link" href="kawasaki-03.png?v=2" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-03.png?v=2" alt="가와사키 부품 구매 양식의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          <b>①</b> 상품 번호 (<code>商品番号</code>) · <b>②</b> 상품명·1개 가격 (<code>商品名/単価(税込)</code>) · <b>③</b> 수량 (<code>数量</code>) · <b>④</b> 소계 (<code>小計</code>)가 보이는 표에서 <strong>마우스로 원하는 줄 전체(번호~소계)를 드래그해 <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → <code>[일본 목록 자동 추출]</code> 클릭</strong>하면 품명·수량·엔화 참고가까지 한 번에 정리돼요.<br>
+          <b>①</b> 상품 번호 (<code>商品番号</code>) · <b>②</b> 상품명·1개 가격 (<code>商品名/単価(税込)</code>) · <b>③</b> 수량 (<code>数量</code>) · <b>④</b> 소계 (<code>小計</code>)가 보이는 표에서 <strong>마우스로 원하는 줄 전체(번호~소계)를 드래그해 <code>Ctrl+C</code> → 문웍스 표 아무 칸에나 <code>Ctrl+V</code></strong> 하면 품명·수량·엔화 참고가까지 한 번에 정리돼요.<br>
           <span style="color:var(--muted);">직접 번호만 치면 가격이 안 나와요! 왼쪽 도면 번호 예: <code>92200</code>은 부품번호가 아닙니다.</span>
         </div>
         
@@ -2258,7 +2299,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="fg-shot-title"><span class="fg-pill ym">3단계</span>목록 표 전체 복사해 붙여넣기</div>
         <a class="fg-img-link" href="yamaha-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-03.png" alt="야마하 선택 부품 목록의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          맨 아래 선택 부품 목록 (<code>選択部品リスト</code>)에서 <b>①</b> 부품번호 (<code>部品番号</code>) · <b>②</b> 수량 (<code>個数</code>) · <b>③</b> 재고 (<code>在庫</code>) · <b>④</b> 소비세 포함 1개 가격 (<code>希望小売価格(税込)</code>)이 보이게 <strong>표 줄 전체를 마우스로 드래그해 <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → <code>[일본 목록 자동 추출]</code> 클릭</strong>하세요. <b>⑤</b> <code>在庫価格表示</code>를 다시 누르면 최신 재고·가격으로 바뀌며, <b>⑥</b> 조회 시각도 함께 확인하세요.<br>
+          맨 아래 선택 부품 목록 (<code>選択部品リスト</code>)에서 <b>①</b> 부품번호 (<code>部品番号</code>) · <b>②</b> 수량 (<code>個数</code>) · <b>③</b> 재고 (<code>在庫</code>) · <b>④</b> 소비세 포함 1개 가격 (<code>希望小売価格(税込)</code>)이 보이게 <strong>표 줄 전체를 마우스로 드래그해 <code>Ctrl+C</code> → 문웍스 표 아무 칸에나 <code>Ctrl+V</code></strong> 하세요 (자동 입력). <b>⑤</b> <code>在庫価格表示</code>를 다시 누르면 최신 재고·가격으로 바뀌며, <b>⑥</b> 조회 시각도 함께 확인하세요.<br>
           <span style="color:var(--muted);">직접 번호만 치면 가격이 안 나와요!</span>
         </div>
         
