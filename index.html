@@ -321,6 +321,7 @@
     padding: 8px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; cursor: pointer; min-height: 36px;
   }
   .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .chip[data-brand="yamaha"].active { background: var(--yamaha); color: #061826; border-color: var(--yamaha); }
 
   /* Info / Legal boxes */
   .callout {
@@ -766,7 +767,7 @@
   <section id="view-order" class="view">
     <div class="panel">
       <h2>부품번호 일괄 주문 / 견적 요청</h2>
-      <p class="sub">브랜드를 고르고 부품번호를 한 줄에 하나씩 붙여 넣어 주세요. (<code>부품번호 수량</code> 형식 지원)</p>
+      <p class="sub">브랜드를 고르고 아래 표 아무 칸에나 <strong>Ctrl+V</strong>로 붙여 넣어 주세요. (<code>부품번호 수량</code> 형식도 자동 분리)</p>
 
       <div class="callout">
         <strong>해외구매대행(주문 후 발주) 안내</strong><br>
@@ -1282,6 +1283,9 @@ function setBrand(b) {
   if (vkw) vkw.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
   if (vym) vym.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
   updateBrandFormatUI();
+  document.querySelectorAll('#pn-split-rows .pn-code').forEach(el => {
+    el.placeholder = b === 'yamaha' ? '예: 1WS-13440-00 (Ctrl+V 가능)' : '예: 92049-1234 (Ctrl+V 가능)';
+  });
   if (document.getElementById('pn-input') && document.getElementById('pn-preview')) renderPreview();
 }
 function updateBrandFormatUI() {
@@ -1367,7 +1371,7 @@ function createSplitRowEl(data) {
   row.dataset.jpy = String(jpy);
   row.dataset.origPn = (d.pn || '').trim().toUpperCase();
   row.innerHTML =
-    `<input type="text" class="inp pn-code" placeholder="예: 92049-1234 (Ctrl+V 가능)" value="${esc(d.pn || '')}" oninput="syncFromSplitRows()" onpaste="handleSplitPaste(event)">` +
+    `<input type="text" class="inp pn-code" placeholder="${brand === 'yamaha' ? '예: 1WS-13440-00 (Ctrl+V 가능)' : '예: 92049-1234 (Ctrl+V 가능)'}" value="${esc(d.pn || '')}" oninput="syncFromSplitRows()" onpaste="handleSplitPaste(event)">` +
     `<input type="text" class="inp pn-name" placeholder="예: 오일씰 (비워도 됨)" value="${esc(d.name || '')}" oninput="syncFromSplitRows()" onpaste="handleSplitPaste(event)">` +
     `<input type="number" class="inp pn-qty" min="1" max="999" value="${qty}" oninput="syncFromSplitRows()">` +
     `<div class="pn-locked pn-unit ${jpy > 0 ? 'has-val' : ''}" title="일본 사이트 자동 입력값 (주문자가 수정할 수 없어요)">${jpy > 0 ? '¥' + jpy.toLocaleString() : '<small>견적 확인</small>'}</div>` +
