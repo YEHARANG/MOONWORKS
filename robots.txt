@@ -1,0 +1,13 @@
+# robots.txt for https://moonworks.kr/
+# Allow search crawlers (Naver Yeti, Googlebot, and all other robots).
+
+User-agent: *
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://moonworks.kr/sitemap.xml
