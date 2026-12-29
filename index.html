@@ -1906,7 +1906,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="kawasaki-03.png?v=2" alt="가와사키 부품 구매 양식 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong>부품번호 (<code>商品番号</code>)</strong> · ② <strong>부품명 · 소비세 포함 1개 가격 (<code>商品名 / 単価(税込)</code>)</strong> · ③ <strong>수량 (<code>数量</code>)</strong> · ④ <strong>소계 (<code>小計</code>)</strong> 확인 후, 필요한 부품번호나 목록을 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+          ① <strong>부품번호 (<code>商品番号</code>)</strong> · ② <strong>부품명 · 소비세 포함 1개 가격 (<code>商品名 / 単価(税込)</code>)</strong> · ③ <strong>수량 (<code>数量</code>)</strong> · ④ <strong>소계 (<code>小計</code>)</strong> 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → [📋 일본 목록 자동 추출] 클릭</strong>하면 품명·수량·엔화 참고가까지 자동 정리됩니다.
         </div>
       </div>
     </div>
@@ -1930,7 +1930,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <div class="guide-shot-title"><span class="step-pill ym">3단계</span> 부품번호·수량·가격 확인 후 문웍스에 넣기</div>
         <img src="yamaha-03.png" alt="야마하 선택 부품 목록 화면" class="guide-img">
         <div class="guide-shot-desc">
-          ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후 문웍스 주문 칸에 복사해 붙여넣으세요. (목록 전체 복사 시 <strong>[📋 일본 목록 자동 추출]</strong> 클릭)
+          ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후, 표 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → [📋 일본 목록 자동 추출] 클릭</strong>하세요.
         </div>
       </div>
     </div>
@@ -2076,11 +2076,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         </div>
       </div>
       <div class="fg-shot">
-        <div class="fg-shot-title"><span class="fg-pill">3단계</span>부품번호만 복사해 붙여넣기</div>
+        <div class="fg-shot-title"><span class="fg-pill">3단계</span>목록 표 전체 복사해 붙여넣기</div>
         <a class="fg-img-link" href="kawasaki-03.png?v=2" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="kawasaki-03.png?v=2" alt="가와사키 부품 구매 양식의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          <b>①</b> <strong>상품 번호 (<code>商品番号</code>)</strong> 열이 부품번호입니다(예: <code>92200-1858</code>). <strong>이 값만</strong> 복사해 붙여넣기 하세요. <b>②</b> 상품명·소비세 포함 1개 가격 (<code>商品名/単価(税込)</code>), <b>③</b> 수량 (<code>数量</code>), <b>④</b> 소계 (<code>小計</code>)도 여기서 확인할 수 있습니다.<br>
-          왼쪽 도면 번호, 예: 92200 (<code>見出し番号</code>)나 부품명 (<code>部品名</code>)은 부품번호가 아니니 복사하지 마세요.
+          <b>①</b> 상품 번호 (<code>商品番号</code>) · <b>②</b> 상품명·1개 가격 (<code>商品名/単価(税込)</code>) · <b>③</b> 수량 (<code>数量</code>) · <b>④</b> 소계 (<code>小計</code>)가 보이는 표에서 <strong>마우스로 원하는 줄 전체(번호~소계)를 드래그해 <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → <code>[일본 목록 자동 추출]</code> 클릭</strong>하면 품명·수량·엔화 참고가까지 한 번에 정리돼요.<br>
+          *(직접 번호만 치면 가격이 안 나와요! 왼쪽 도면 번호 예: <code>92200</code>은 부품번호가 아닙니다.)*
         </div>
         
       </div>
@@ -2115,10 +2115,11 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         </div>
       </div>
       <div class="fg-shot">
-        <div class="fg-shot-title"><span class="fg-pill ym">3단계</span>부품번호만 복사해 붙여넣기</div>
+        <div class="fg-shot-title"><span class="fg-pill ym">3단계</span>목록 표 전체 복사해 붙여넣기</div>
         <a class="fg-img-link" href="yamaha-03.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="yamaha-03.png" alt="야마하 선택 부품 목록의 부품번호와 가격" class="fg-img" loading="lazy"></a>
         <div class="fg-desc">
-          맨 아래 선택 부품 목록 (<code>選択部品リスト</code>)에서 <b>①</b> <strong>부품번호 (<code>部品番号</code>)</strong> 열의 값을 한 칸 통째로 복사해 붙여넣기 하세요(예: <code>90105-10219</code>). <b>②</b> 수량 (<code>個数</code>), <b>③</b> <code>在庫</code>(재고, <code>あり</code>=있음), <b>④</b> 희망 소매가격, 소비세 포함 (<code>希望小売価格(税込)</code>)도 여기서 확인할 수 있습니다. <b>⑤</b> 재고·가격 표시 (<code>在庫価格表示</code>)를 다시 누르면 최신 재고·가격으로 바뀝니다. <b>⑥</b> 조회 시각도 함께 확인하세요.
+          맨 아래 선택 부품 목록 (<code>選択部品リスト</code>)에서 <b>①</b> 부품번호 (<code>部品番号</code>) · <b>②</b> 수량 (<code>個数</code>) · <b>③</b> 재고 (<code>在庫</code>) · <b>④</b> 소비세 포함 1개 가격 (<code>希望小売価格(税込)</code>)이 보이게 <strong>표 줄 전체를 마우스로 드래그해 <code>Ctrl+C</code> → 문웍스 입력칸에 <code>Ctrl+V</code> → <code>[일본 목록 자동 추출]</code> 클릭</strong>하세요. <b>⑤</b> <code>在庫価格表示</code>를 다시 누르면 최신 재고·가격으로 바뀌며, <b>⑥</b> 조회 시각도 함께 확인하세요.<br>
+          *(직접 번호만 치면 가격이 안 나와요!)*
         </div>
         
       </div>
