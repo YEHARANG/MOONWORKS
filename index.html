@@ -784,9 +784,10 @@
         </ul>
       </details>
 
-      <div class="chip-row" id="brand-chips">
+      <div class="chip-row" id="brand-chips" style="align-items:center;">
         <button class="chip active" data-brand="kawasaki" onclick="setBrand('kawasaki')">KAWASAKI (가와사키)</button>
         <button class="chip" data-brand="yamaha" onclick="setBrand('yamaha')">YAMAHA (야마하)</button>
+        <button type="button" id="btn-show-other-brand" onclick="showAllBrands()" style="display:none;background:none;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:6px 8px;text-decoration:underline;">⇄ 다른 브랜드 보기</button>
       </div>
 
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -1218,6 +1219,7 @@ const SAMPLE = [
 ];
 
 let brand = 'kawasaki';
+let singleBrandMode = false;
 let mode = 'pn';
 let adminUnlocked = false;
 let revealPcc = {};
@@ -1271,9 +1273,19 @@ function showPolicy(id) {
   document.querySelectorAll('.sub-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.pol === id));
   document.querySelectorAll('.policy-body').forEach(b => b.classList.toggle('active', b.id === 'pol-' + id));
 }
+function showAllBrands() {
+  singleBrandMode = false;
+  setBrand(brand);
+}
 function setBrand(b) {
   brand = b;
-  document.querySelectorAll('#brand-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.brand === b));
+  document.querySelectorAll('#brand-chips .chip').forEach(c => {
+    const active = c.dataset.brand === b;
+    c.classList.toggle('active', active);
+    c.style.display = (!singleBrandMode || active) ? '' : 'none';
+  });
+  const otherBtn = document.getElementById('btn-show-other-brand');
+  if (otherBtn) otherBtn.style.display = singleBrandMode ? 'inline-flex' : 'none';
   const kwBtn = document.getElementById('btn-cat-kw');
   const ymBtn = document.getElementById('btn-cat-ym');
   if (kwBtn) kwBtn.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
@@ -1311,7 +1323,7 @@ function setMode(m) {
   if (bp) bp.style.display = 'block';
   if (rp) rp.style.display = 'flex';
 }
-function startBrand(b) { setBrand(b); setMode('pn'); switchTab('order', b, true); }
+function startBrand(b) { singleBrandMode = true; setBrand(b); setMode('pn'); switchTab('order', b, true); }
 function openVinMode() { setMode('pn'); switchTab('order'); }
 function goHeroOrder() {
   const v = document.getElementById('hero-search').value.trim();
