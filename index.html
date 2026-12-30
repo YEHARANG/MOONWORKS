@@ -274,7 +274,7 @@
   .brand-card .b-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
   /* Category grid */
-  .cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .cat-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; display: flex; flex-direction: column; gap: 8px;
@@ -904,24 +904,12 @@
 
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">CATEGORIES</div>
-        <h2>문웍스 카테고리 확장 로드맵</h2>
-        <p>순정부속 해외구매대행으로 시작해 오토바이 튜닝·라이딩 용품까지 한곳에서.</p>
+        <div class="sec-kicker">COMING SOON</div>
+        <h2>오픈 예정 카테고리</h2>
+        <p>순정부품·순정 악세사리에 이어 튜닝 파츠·라이딩 기어도 순차 오픈합니다.</p>
       </div>
     </div>
     <div class="cat-grid">
-      <button type="button" class="cat-card" onclick="openCategory('oem')">
-        <div class="c-top"><span class="c-icon">⚙️</span><span class="c-status open">OPEN</span></div>
-        <strong>순정 OEM 부속</strong>
-        <span class="desc">엔진 · 프레임 · 전장 · 카울 일본 순정부품 품번 발주</span>
-        <span class="c-cta">주문하러 가기 →</span>
-      </button>
-      <button type="button" class="cat-card" onclick="openCategory('consumables')">
-        <div class="c-top"><span class="c-icon">🛢️</span><span class="c-status open">OPEN</span></div>
-        <strong>소모품 · 일반 부품</strong>
-        <span class="desc">오일필터 · 패드 · 씰 · 가스켓 (액체·화학류 제외)</span>
-        <span class="c-cta">주문하러 가기 →</span>
-      </button>
       <button type="button" class="cat-card" onclick="openCategory('tuning')">
         <div class="c-top"><span class="c-icon">🔩</span><span class="c-status soon">COMING SOON</span></div>
         <strong>일본 튜닝 파츠</strong>
