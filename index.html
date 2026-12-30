@@ -614,6 +614,70 @@
     .pn-sub::before { content: "소계"; display: block; font-size: 10.5px; color: var(--dim); font-family: var(--font); margin-bottom: 2px; text-align: left; }
     .pn-row-del { width: 100%; grid-column: 1 / -1; height: 34px; font-size: 13px; }
   }
+
+/* 4대 브랜드 중앙 순정 악세사리 허브 원형 버튼 */
+.brand-grid-wrap { position: relative; }
+.acc-hub-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 98px;
+  height: 98px;
+  border-radius: 999px;
+  border: 0;
+  padding: 3px;
+  background: conic-gradient(from 210deg, var(--kawasaki), var(--yamaha), var(--suzuki), var(--honda), var(--kawasaki));
+  box-shadow: 0 12px 28px rgba(0,0,0,0.65), 0 0 0 6px rgba(11,13,16,0.9);
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.acc-hub-btn:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  box-shadow: 0 16px 34px rgba(0,0,0,0.78), 0 0 0 6px rgba(11,13,16,0.95), 0 0 22px rgba(163,230,53,0.32);
+}
+.acc-hub-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 28%, #1e2633 0%, #0e131a 78%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #f8fafc;
+  text-align: center;
+  line-height: 1.15;
+}
+.acc-hub-ico { font-size: 20px; line-height: 1; }
+.acc-hub-label { font-size: 11px; font-weight: 900; letter-spacing: -0.02em; }
+.acc-hub-sub { font-size: 9px; font-weight: 800; color: var(--kawasaki); letter-spacing: 0.06em; }
+@media (max-width: 720px) {
+  .acc-hub-btn {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    margin-top: 12px;
+    border-radius: 14px;
+    padding: 2px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .acc-hub-btn:hover { transform: translateY(-1px); }
+  .acc-hub-inner {
+    border-radius: 12px;
+    flex-direction: row;
+    gap: 8px;
+    padding: 13px 16px;
+  }
+  .acc-hub-label { font-size: 14px; }
+  .acc-hub-sub { font-size: 10px; }
+}
+
 </style>
 </head>
 <body>
@@ -715,6 +779,7 @@
         <p>공식 파츠 카탈로그에서 부품번호를 확인하고 그대로 붙여 넣으세요.</p>
       </div>
     </div>
+    <div class="brand-grid-wrap">
     <div class="brand-grid">
       <div class="brand-card kw">
         <span class="b-pill">KAWASAKI</span>
@@ -752,6 +817,14 @@
           <a class="btn btn-ghost btn-sm" href="https://www1.suzuki.co.jp/motor/support/parts_catalog/" target="_blank" rel="noopener">공식 카탈로그 (점검 중) ↗</a>
         </div>
       </div>
+    </div>
+      <button type="button" class="acc-hub-btn" onclick="openAccModal()" aria-label="4대 브랜드 순정 악세사리 바로가기">
+        <span class="acc-hub-inner">
+          <span class="acc-hub-ico">🧰</span>
+          <span class="acc-hub-label">순정<br>악세사리</span>
+          <span class="acc-hub-sub">4 BRANDS</span>
+        </span>
+      </button>
     </div>
 
     <div class="sec-head">
