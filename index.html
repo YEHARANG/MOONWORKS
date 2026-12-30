@@ -743,6 +743,16 @@
 }
 
 #order-step1, #order-step2, .order-step-card { scroll-margin-top: 84px; }
+
+.guide-shot-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  margin: 10px 0 8px;
+}
+.guide-modal .modal-close, .guide-close { right: 14px; top: 14px; }
 </style>
 </head>
 <body>
@@ -2400,24 +2410,33 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
 
     <div id="guide-panel-honda" class="guide-panel">
       <div class="guide-shot-card">
-        <div class="guide-shot-title"><span class="step-pill hn">1단계</span> 혼다 공식 무료 PDF 카탈로그(Honda Moto Pub) 열기</div>
+        <div class="guide-shot-title"><span class="step-pill hn">1단계</span> 첫 화면 약관 확인 · 배기량 선택</div>
+        <img class="guide-shot-img" src="honda-guide-01.png" alt="혼다 공식 카탈로그 첫 화면 배기량 선택" loading="lazy">
         <div class="guide-shot-desc">
-          ① 아래 <strong>혼다 공식 사이트 열기</strong> 버튼으로 <code>hondamotopub.com/HMJ/</code> 접속<br>
-          ② 차종명·배기량·연식·차대번호로 <strong>무료 PDF 파츠카탈로그</strong> 선택<br>
-          ③ 일본 내수 모델 기준이라 수출형은 차대번호/부품번호가 다를 수 있어요.
+          ① <strong>EV/排気量</strong>에서 배기량(예: <code>126-400</code>)을 고릅니다.<br>
+          ② <strong>ご利用条件(이용조건)</strong> 안내를 확인한 뒤 아래 단계로 이동하세요.
         </div>
       </div>
       <div class="guide-shot-card">
-        <div class="guide-shot-title"><span class="step-pill hn">2단계</span> PDF 도면에서 부품번호 확인하기</div>
+        <div class="guide-shot-title"><span class="step-pill hn">2단계</span> 모델명 · 연식 선택</div>
+        <img class="guide-shot-img" src="honda-guide-02.png" alt="혼다 공식 카탈로그 모델명과 연식 선택" loading="lazy">
         <div class="guide-shot-desc">
-          PDF 도면에서 원하는 부품을 찾은 뒤 <strong>부품번호</strong>(예: <code>15410-MCJ-505</code>)와 필요 수량을 확인하세요.<br>
-          <span style="color:var(--muted);">※ 혼다 공식 PDF 카탈로그에는 일본 엔화 가격이 표시되지 않습니다. 접수해 주시면 일본 현지 재고와 최신 정가를 확인해 확정 견적을 드립니다.</span>
+          ① <strong>モデル名</strong>에서 차종(예: <code>CBR400R</code>) 선택 → ② <strong>年式</strong>(연식) 선택 → ③ 결과 카드를 클릭합니다.
         </div>
       </div>
       <div class="guide-shot-card">
-        <div class="guide-shot-title"><span class="step-pill hn">3단계</span> 문웍스 표에 직접 입력해 견적 요청</div>
+        <div class="guide-shot-title"><span class="step-pill hn">3단계</span> パーツカタログ → 약관 동의 → PDF 열기</div>
+        <img class="guide-shot-img" src="honda-guide-03.png" alt="혼다 공식 카탈로그 PDF 다운로드 단계" loading="lazy">
         <div class="guide-shot-desc">
-          문웍스 주문 표에 <strong><code>부품번호 수량</code></strong> 형식(한 줄에 하나, 예: <code>15410-MCJ-505 1</code>)으로 입력하거나 붙여넣고 견적 요청을 눌러 주세요.
+          ① <strong>パーツカタログ</strong> 클릭 → ② <strong>上記内容すべてに同意します。</strong> 체크 → ③ 빨간 <strong>PDF版</strong> 버튼으로 무료 PDF를 엽니다.
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill hn">4단계</span> PDF 부품표에서 번호 · 수량 확인 후 문웍스 입력</div>
+        <img class="guide-shot-img" src="honda-guide-04.png" alt="혼다 PDF 부품표 부품번호와 수량 확인" loading="lazy">
+        <div class="guide-shot-desc">
+          ① <strong>部品番号</strong> · ② <strong>部品名</strong> · ③ <strong>使用個数</strong>를 확인하세요.<br>
+          <span style="color:var(--muted);">※ 혼다 공식 PDF에는 가격이 표시되지 않습니다. 문웍스 <strong>HONDA(혼다)</strong> 탭에 <code>부품번호 수량</code>(예: <code>15410-MFJ-D02 1</code>)으로 입력하면 일본 현지 재고와 정가를 확인해 확정 견적을 드립니다.</span>
         </div>
       </div>
     </div>
@@ -2425,6 +2444,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <div id="guide-panel-suzuki" class="guide-panel">
       <div class="guide-shot-card">
         <div class="guide-shot-title"><span class="step-pill sz">안내</span> 스즈키 일본 본사 파츠카탈로그 현재 점검 중</div>
+        <img class="guide-shot-img" src="suzuki-guide-maintenance.png" alt="스즈키 공식 파츠카탈로그 점검 중 안내 화면" loading="lazy">
         <div class="guide-shot-desc">
           현재 스즈키 일본 본사의 공식 파츠카탈로그(<code>parts_catalog</code>)가 <strong>시스템 점검 중(재개 시기 미정)</strong>으로 열리지 않습니다.<br>
           이미 알고 계신 스즈키 순정 <strong>부품번호</strong>가 있다면 바로 주문 표에 <code>부품번호 수량</code> 형식으로 입력해 견적을 요청해 주세요.
