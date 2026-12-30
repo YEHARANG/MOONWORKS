@@ -678,6 +678,54 @@
   .acc-hub-sub { font-size: 10px; }
 }
 
+
+/* 79차: 좌측(가와사키·혼다) 좌정렬 · 우측(야마하·스즈키) 우정렬 + 중앙 허브 아이콘 2배 확대 */
+@media (min-width: 721px) {
+  .brand-grid-wrap .brand-grid {
+    gap: 24px 28px;
+  }
+  .brand-grid-wrap .brand-card.kw,
+  .brand-grid-wrap .brand-card.hn {
+    text-align: left;
+    padding-right: 112px;
+  }
+  .brand-grid-wrap .brand-card.kw .b-actions,
+  .brand-grid-wrap .brand-card.hn .b-actions {
+    justify-content: flex-start;
+  }
+  .brand-grid-wrap .brand-card.ym,
+  .brand-grid-wrap .brand-card.sz {
+    text-align: right;
+    padding-left: 112px;
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-grid-wrap .brand-card.ym .b-actions,
+  .brand-grid-wrap .brand-card.sz .b-actions {
+    justify-content: flex-end;
+  }
+  .brand-grid-wrap .brand-card.kw,
+  .brand-grid-wrap .brand-card.ym {
+    padding-bottom: 34px;
+  }
+  .brand-grid-wrap .brand-card.hn,
+  .brand-grid-wrap .brand-card.sz {
+    padding-top: 34px;
+  }
+  .acc-hub-btn {
+    width: 176px;
+    height: 176px;
+    padding: 4px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.72), 0 0 0 8px rgba(11,13,16,0.94), 0 0 32px rgba(163,230,53,0.18);
+  }
+  .acc-hub-inner {
+    gap: 5px;
+  }
+  .acc-hub-ico { font-size: 36px; }
+  .acc-hub-label { font-size: 19px; line-height: 1.18; }
+  .acc-hub-sub { font-size: 11.5px; letter-spacing: 0.1em; }
+}
 </style>
 </head>
 <body>
