@@ -774,7 +774,7 @@
         <span class="desc">오일필터 · 패드 · 씰 · 가스켓 (액체·화학류 제외)</span>
         <span class="c-cta">주문하러 가기 →</span>
       </button>
-      <button type="button" class="cat-card" onclick="startBrand('kawasaki');toast('원하는 브랜드 선택 후 순정 악세서리 품번을 입력해 주세요!')">
+      <button type="button" class="cat-card" onclick="openAccModal()">
         <div class="c-top"><span class="c-icon">🎒</span><span class="c-status open">OPEN</span></div>
         <strong>순정 악세서리</strong>
         <span class="desc">스크린 · 캐리어 · 사이드박스 · 가드 등 4대 브랜드 옵션 파츠</span>
@@ -2295,6 +2295,39 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
 </div>
 
 
+<!-- OEM Accessories info modal -->
+<div class="guide-backdrop" id="acc-modal" onclick="if(event.target===this)closeAccModal()">
+  <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="acc-modal-title" style="max-width:560px;">
+    <div class="guide-head">
+      <div>
+        <div class="sec-kicker">GENUINE ACCESSORIES</div>
+        <div class="guide-head-title-wrap"><img src="logo-mark.png" alt="MOONWORKS" class="guide-inline-logo" width="22" height="22" style="width:22px;height:22px;flex-shrink:0;border-radius:6px;object-fit:cover;display:block;"><span class="guide-inline-brand">MOONWORKS</span><h3 id="acc-modal-title">4대 브랜드 순정 악세서리 구매 안내</h3></div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeAccModal()">닫기</button>
+    </div>
+    <p style="font-size:13.5px;line-height:1.65;color:var(--muted);margin:10px 0 14px;">
+      각 브랜드 일본 공식 카탈로그에서 원하는 <strong style="color:var(--text);">순정 악세서리 품번·제품명</strong>을 찾은 뒤, 아래 주문 화면에서 견적을 요청해 주세요.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+      <a class="btn btn-ghost btn-sm" style="border-color:rgba(163,230,53,0.5);color:var(--kawasaki);justify-content:center;" href="https://kawasaki-onlineshop.jp/shop/default.aspx" target="_blank" rel="noopener">KAWASAKI 악세서리 ↗</a>
+      <a class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.5);color:var(--yamaha);justify-content:center;" href="https://www.ysgear.co.jp/mc/lineup/" target="_blank" rel="noopener">YAMAHA (Y'S GEAR) ↗</a>
+      <a class="btn btn-ghost btn-sm" style="border-color:rgba(248,113,113,0.5);color:var(--honda);justify-content:center;" href="https://www.honda.co.jp/bike-accessories/" target="_blank" rel="noopener">HONDA 악세서리 ↗</a>
+      <a class="btn btn-ghost btn-sm" style="border-color:rgba(96,165,250,0.5);color:var(--suzuki);justify-content:center;" href="https://www1.suzuki.co.jp/motor/accessory/" target="_blank" rel="noopener">SUZUKI 악세서리 ↗</a>
+    </div>
+    <div class="guide-note" style="line-height:1.7;">
+      <strong>이용 방법</strong><br>
+      1) 위 브랜드 공식 사이트에서 차종별 순정 악세서리·커버·투어링 용품의 <strong>부품번호</strong>를 확인하세요.<br>
+      2) 아래 <strong>견적 요청하기</strong>에서 해당 브랜드를 고르고 부품번호·수량을 입력하세요.<br>
+      3) 일본 현지 재고·운송비·관부가세 안내를 확인한 뒤 승인·결제하시면 발주가 진행됩니다.<br>
+      <span style="color:#fbbf24;">※ 오일·케미컬·배터리 등 항공 위험물은 해외배송에서 제외됩니다.</span>
+    </div>
+    <div class="guide-foot">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeAccModal()">닫기</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="closeAccModal();switchTab('order');window.scrollTo({top:0,behavior:'smooth'});">부품번호로 견적 요청 →</button>
+    </div>
+  </div>
+</div>
+
 <!-- fg-guide modal -->
 <!-- ▼ 차대번호로 조회하기 팝업 본체 (기존 guide-backdrop·steps-modal·cat-modal 뒤, </body> 앞) -->
 <div id="fg-backdrop" class="fg-backdrop" onclick="if(event.target===this)closeFgGuide(false)">
@@ -2477,6 +2510,12 @@ function openCatalogLink(brand, url) {
     link.style.display = 'inline-flex';
   }
   return false;
+}
+function openAccModal() {
+  document.getElementById('acc-modal').classList.add('open');
+}
+function closeAccModal() {
+  document.getElementById('acc-modal').classList.remove('open');
 }
 function closeCatModal() {
   document.getElementById('cat-modal').classList.remove('open');
