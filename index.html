@@ -72,6 +72,8 @@
     --accent-ink: #0b1102;
     --kawasaki: #84cc16;
     --yamaha: #38bdf8;
+    --honda: #f87171;
+    --suzuki: #60a5fa;
     --danger: #f87171;
     --warn: #fbbf24;
     --radius: 14px;
@@ -257,12 +259,16 @@
   .brand-card:hover { transform: translateY(-2px); border-color: var(--border-bright); }
   .brand-card.kw { background: linear-gradient(135deg, rgba(132,204,22,0.12) 0%, var(--surface) 55%); }
   .brand-card.ym { background: linear-gradient(135deg, rgba(56,189,248,0.12) 0%, var(--surface) 55%); }
+  .brand-card.hn { background: linear-gradient(135deg, rgba(248,113,113,0.12) 0%, var(--surface) 55%); }
+  .brand-card.sz { background: linear-gradient(135deg, rgba(96,165,250,0.12) 0%, var(--surface) 55%); }
   .brand-card .b-pill {
     font-size: 10px; font-weight: 900; letter-spacing: 0.14em; padding: 2px 8px; border-radius: 999px;
     display: inline-block; margin-bottom: 6px;
   }
   .brand-card.kw .b-pill { background: rgba(132,204,22,0.18); color: var(--kawasaki); }
   .brand-card.ym .b-pill { background: rgba(56,189,248,0.18); color: var(--yamaha); }
+  .brand-card.hn .b-pill { background: rgba(248,113,113,0.18); color: var(--honda); }
+  .brand-card.sz .b-pill { background: rgba(96,165,250,0.18); color: var(--suzuki); }
   .brand-card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 900; letter-spacing: 0.04em; }
   .brand-card p { margin: 0 0 18px; font-size: 13px; color: var(--muted); line-height: 1.5; }
   .brand-card .b-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -322,6 +328,8 @@
   }
   .chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
   .chip[data-brand="yamaha"].active { background: var(--yamaha); color: #061826; border-color: var(--yamaha); }
+  .chip[data-brand="honda"].active { background: var(--honda); color: #2b0909; border-color: var(--honda); }
+  .chip[data-brand="suzuki"].active { background: var(--suzuki); color: #061529; border-color: var(--suzuki); }
 
   /* Info / Legal boxes */
   .callout {
@@ -726,6 +734,24 @@
           <a class="btn btn-ghost btn-sm" href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener">일본 공식 도면·부품번호 조회 ↗</a>
         </div>
       </div>
+      <div class="brand-card hn">
+        <span class="b-pill">HONDA</span>
+        <h3>혼다 순정부속</h3>
+        <p>CBR · CB · CT125 · PCX · NC750 시리즈.<br>순정 소모품·악세서리 품번을 일본 현지 재고 확인 후 발주.</p>
+        <div class="b-actions">
+          <button class="btn btn-ghost btn-sm" style="border-color:rgba(248,113,113,0.5);color:var(--honda);" onclick="startBrand('honda')">혼다 부품번호 주문</button>
+          <span class="btn btn-ghost btn-sm" style="opacity:0.65;cursor:default;">공식 조회 링크 준비 중</span>
+        </div>
+      </div>
+      <div class="brand-card sz">
+        <span class="b-pill">SUZUKI</span>
+        <h3>스즈키 순정부속</h3>
+        <p>GSX-R · GSX-S · V-STROM · 버그만 시리즈.<br>순정 소모품·외장·악세서리까지 부품번호로 투명 견적.</p>
+        <div class="b-actions">
+          <button class="btn btn-ghost btn-sm" style="border-color:rgba(96,165,250,0.5);color:var(--suzuki);" onclick="startBrand('suzuki')">스즈키 부품번호 주문</button>
+          <span class="btn btn-ghost btn-sm" style="opacity:0.65;cursor:default;">공식 조회 링크 준비 중</span>
+        </div>
+      </div>
     </div>
 
     <div class="sec-head">
@@ -747,6 +773,12 @@
         <strong>소모품 · 일반 부품</strong>
         <span class="desc">오일필터 · 패드 · 씰 · 가스켓 (액체·화학류 제외)</span>
         <span class="c-cta">주문하러 가기 →</span>
+      </button>
+      <button type="button" class="cat-card" onclick="startBrand('kawasaki');toast('원하는 브랜드 선택 후 순정 악세서리 품번을 입력해 주세요!')">
+        <div class="c-top"><span class="c-icon">🎒</span><span class="c-status open">OPEN</span></div>
+        <strong>순정 악세서리</strong>
+        <span class="desc">스크린 · 캐리어 · 사이드박스 · 가드 등 4대 브랜드 옵션 파츠</span>
+        <span class="c-cta">품번으로 견적 요청 →</span>
       </button>
       <button type="button" class="cat-card" onclick="openCategory('tuning')">
         <div class="c-top"><span class="c-icon">🔩</span><span class="c-status soon">COMING SOON</span></div>
@@ -787,6 +819,8 @@
       <div class="chip-row" id="brand-chips" style="align-items:center;">
         <button class="chip active" data-brand="kawasaki" onclick="setBrand('kawasaki')">KAWASAKI (가와사키)</button>
         <button class="chip" data-brand="yamaha" onclick="setBrand('yamaha')">YAMAHA (야마하)</button>
+        <button class="chip" data-brand="honda" onclick="setBrand('honda')">HONDA (혼다)</button>
+        <button class="chip" data-brand="suzuki" onclick="setBrand('suzuki')">SUZUKI (스즈키)</button>
         <button type="button" id="btn-show-other-brand" onclick="showAllBrands()" style="display:none;background:none;border:none;color:var(--dim);font-size:12px;cursor:pointer;padding:6px 8px;text-decoration:underline;">⇄ 다른 브랜드 보기</button>
       </div>
 
@@ -1297,7 +1331,7 @@ function setBrand(b) {
   if (vym) vym.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
   updateBrandFormatUI();
   document.querySelectorAll('#pn-split-rows .pn-code').forEach(el => {
-    el.placeholder = b === 'yamaha' ? '예: 1WS-13440-00 (Ctrl+V 가능)' : '예: 92049-1234 (Ctrl+V 가능)';
+    el.placeholder = b === 'yamaha' ? '예: 1WS-13440-00 (Ctrl+V 가능)' : b === 'honda' ? '예: 15410-MFJ-D01 (직접 입력)' : b === 'suzuki' ? '예: 16510-07J00 (직접 입력)' : '예: 92049-1234 (Ctrl+V 가능)';
   });
   if (document.getElementById('pn-input') && document.getElementById('pn-preview')) renderPreview();
 }
@@ -1310,11 +1344,21 @@ function updateBrandFormatUI() {
     banner.style.background = 'rgba(163,230,53,0.07)';
     banner.innerHTML = `<strong style="color:var(--kawasaki);">가와사키 공식 구매 양식</strong> 순서와 동일<br><span style="color:var(--muted);"><code>상품번호</code> | <code>상품명 · 1개 단가</code> | <code>수량</code> | <code>소계</code> — 표 줄 전체 복사 → 아래 표 아무 칸에나 <strong>Ctrl+V</strong> (자동 입력)</span>`;
     inp.placeholder = '가와사키 공식 구매 양식 표를 그대로 복사·붙여넣기 하세요.\n예: 16097-0008  오일필터  ￥1,650  2  ￥3,300\n또는 번호만 한 줄에 하나: 16097-0008 2';
-  } else {
+  } else if (brand === 'yamaha') {
     banner.style.borderColor = 'rgba(56,189,248,0.45)';
     banner.style.background = 'rgba(56,189,248,0.08)';
     banner.innerHTML = `<strong style="color:var(--yamaha);">야마하 공식 선택 목록</strong> 순서와 동일<br><span style="color:var(--muted);"><code>부품번호</code> | <code>부품명</code> | <code>1개 가격</code> | <code>수량</code> — 표 줄 전체 복사 → 아래 표 아무 칸에나 <strong>Ctrl+V</strong> (자동 입력)</span>`;
     inp.placeholder = '야마하 공식 선택 목록 표를 그대로 복사·붙여넣기 하세요.\n예: 1WS-13440-00  오일필터 어셈블리  1,870  1\n또는 번호만 한 줄에 하나: 1WS-13440-00 1';
+  } else if (brand === 'honda') {
+    banner.style.borderColor = 'rgba(248,113,113,0.45)';
+    banner.style.background = 'rgba(248,113,113,0.08)';
+    banner.innerHTML = `<strong style="color:var(--honda);">혼다(HONDA) 순정부속 · 악세서리</strong><br><span style="color:var(--muted);">순정 부품번호와 수량을 입력해 주세요. 일본 현지(BGMOTO) 재고 확인 후 확정 견적을 보내 드립니다.</span>`;
+    inp.placeholder = '예: 15410-MFJ-D01 1';
+  } else {
+    banner.style.borderColor = 'rgba(96,165,250,0.45)';
+    banner.style.background = 'rgba(96,165,250,0.08)';
+    banner.innerHTML = `<strong style="color:var(--suzuki);">스즈키(SUZUKI) 순정부속 · 악세서리</strong><br><span style="color:var(--muted);">순정 부품번호와 수량을 입력해 주세요. 일본 현지(BGMOTO) 재고 확인 후 확정 견적을 보내 드립니다.</span>`;
+    inp.placeholder = '예: 16510-07J00 1';
   }
 }
 function setMode(m) {
