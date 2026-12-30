@@ -2531,7 +2531,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <div id="acc-brand-panel" style="border:1px solid var(--border);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,0.02);margin-bottom:12px;">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
         <strong id="acc-brand-name" style="font-size:15px;">KAWASAKI (가와사키)</strong>
-        <a id="acc-brand-link" class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/default.aspx" target="_blank" rel="noopener">공식 악세사리 열기 ↗</a>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <a id="acc-brand-sub-link" class="btn btn-ghost btn-sm" href="https://www3.kawasaki-motors.com/mc/accessories/z400/" target="_blank" rel="noopener" style="display:none;font-size:12px;">차종별 예시(Z400) ↗</a>
+          <a id="acc-brand-link" class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/c/cothers02/" target="_blank" rel="noopener">공식 악세사리 열기 ↗</a>
+        </div>
       </div>
       <p id="acc-brand-desc" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;"></p>
       <div style="margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#0b0d10;">
@@ -2743,34 +2746,36 @@ const ACC_BRANDS = {
   kawasaki: {
     label: 'KAWASAKI (가와사키)', ko: '가와사키', color: 'var(--kawasaki)', bg: 'rgba(163,230,53,0.14)', border: 'rgba(163,230,53,0.55)',
     url: 'https://kawasaki-onlineshop.jp/shop/c/cothers02/',
-    linkText: '가와사키 공식 악세사리 ↗',
-    desc: '가와사키 공식 악세사리 카테고리 페이지로 바로 이동합니다. 스크린, 슬라이더, 시트, 캐리어 등 순정 옵션의 부품번호를 확인해 주세요.',
+    linkText: '공식 온라인숍(20개) ↗',
+    subUrl: 'https://www3.kawasaki-motors.com/mc/accessories/z400/',
+    subLinkText: '차종별 예시(Z400) ↗',
+    desc: '버튼은 가와사키 공식 온라인숍 악세사리 목록(20개 상품·상품코드 KTA…)으로 열립니다. 아래 사진은 차종별 순정 악세사리 페이지(Z400 예시·품번 99994-…) 화면입니다.',
     img: 'acc-kawasaki-03.png',
-    steps: '① 적용 차종명(예: Z400) · ② 부품번호(99994-XXXX) · ③ 세금 포함 가격(税込) · ④ 장착 참고시간(0.2H 등)'
+    steps: '(아래 사진: 차종별 페이지 예시) ① 적용 차종명(Z400) · ② 부품번호(99994-1742) · ③ 세금 포함 가격(税込) · ④ 장착 참고시간(0.2H) — 다른 차종은 주소 끝 차종명을 바꿔 확인'
   },
   yamaha: {
     label: "YAMAHA (야마하 · Y'S GEAR)", ko: '야마하', color: 'var(--yamaha)', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.55)',
     url: 'https://www.ysgear.co.jp/app/products/list/model/cat/10000',
     linkText: '야마하 전 차종 악세사리 직행 ↗',
-    desc: '야마하 공식 와이즈기어 전 차종 목록 페이지로 바로 이동합니다. 차종을 선택해 순정 악세사리·투어링 용품의 부품번호를 확인하세요.',
+    desc: '야마하 공식 와이즈기어 전 차종 목록으로 이동합니다. 내 차 차종을 누르면 아래 사진 같은 추천 스타일·가격표 화면이 나옵니다.',
     img: 'acc-yamaha-03.png',
-    steps: '① 추천 스타일·분류 배너 · ② 악세사리명/정가 열 · ③ 제품명과 세금 포함 가격(税込) 확인 후 상세에서 품번 복사'
+    steps: '(차종 선택 후 화면) ① 추천 스타일·분류 배너 · ② 악세사리명/정가 열 · ③ 제품명과 세금 포함 가격(税込) 확인 → 상세 페이지에서 품번 복사'
   },
   honda: {
     label: 'HONDA (혼다)', ko: '혼다', color: 'var(--honda)', bg: 'rgba(248,113,113,0.14)', border: 'rgba(248,113,113,0.55)',
     url: 'https://hondago-bikegear.jp/shop/c/cparts/',
     linkText: '혼다 공식 악세사리 ↗',
-    desc: 'HondaGO Bike Gear 파츠·악세사리 페이지(약 1,600점)로 바로 이동합니다. 제휴사 커스터마이징 파츠도 함께 있으니 순정 품번을 확인해 주세요.',
+    desc: 'HondaGO Bike Gear 파츠·악세사리 목록(약 1,600점)으로 이동합니다. 상품을 누르면 아래 사진 같은 상세 화면이 열립니다. (제휴사 커스터마이징 파츠 포함 주의)',
     img: 'acc-honda-03.png',
-    steps: '상품 상세 페이지에서 메이커 품번(순정 08XXXX 등)·세금 포함 가격 확인 후 주문표에 직접 입력'
+    steps: '(상품 상세 화면) ① 세금 포함 가격(税込) · ② 오더넘버(하이픈 없음) · ③ 품번(08XXXX, 하이픈 있음) · ④ 재고(취급점 문의) → 품번 복사 후 주문'
   },
   suzuki: {
     label: 'SUZUKI (스즈키)', ko: '스즈키', color: 'var(--suzuki)', bg: 'rgba(96,165,250,0.14)', border: 'rgba(96,165,250,0.55)',
     url: 'https://www1.suzuki.co.jp/motor/accessory/option/',
     linkText: '스즈키 전 차종 악세사리 직행 ↗',
-    desc: '스즈키 전 차종 차량 장착 순정 악세사리 목록 페이지로 바로 이동합니다. 차종을 선택해 장착 옵션 부품번호를 확인하세요.',
+    desc: '스즈키 전 차종 차량 장착 순정 악세사리 목록으로 이동합니다. 차종을 누르면 아래 사진 같은 옵션 목록에서 품번과 가격을 확인할 수 있습니다.',
     img: 'acc-suzuki-03.png',
-    steps: '차종 선택 후 옵션 목록에서 품번·세금 포함 가격(税込) 확인 후 주문표에 직접 입력'
+    steps: '(차종 선택 후 화면) ① 품번(95400-25890 등) · ② 가격(세금 포함 / 제외) · ③ 참고 장착시간(0.2h) → 품번 복사 후 주문'
   }
 };
 function selectAccBrand(b) {
@@ -2789,6 +2794,18 @@ function selectAccBrand(b) {
   if (nm) { nm.textContent = info.label; nm.style.color = info.color; }
   const lk = document.getElementById('acc-brand-link');
   if (lk) { lk.href = info.url; lk.textContent = info.linkText; lk.style.borderColor = info.border; lk.style.color = info.color; }
+  const slk = document.getElementById('acc-brand-sub-link');
+  if (slk) {
+    if (info.subUrl) {
+      slk.href = info.subUrl;
+      slk.textContent = info.subLinkText || '차종별 예시 ↗';
+      slk.style.borderColor = info.border;
+      slk.style.color = info.color;
+      slk.style.display = 'inline-flex';
+    } else {
+      slk.style.display = 'none';
+    }
+  }
   const ds = document.getElementById('acc-brand-desc');
   if (ds) ds.textContent = info.desc;
   const im = document.getElementById('acc-brand-img');
