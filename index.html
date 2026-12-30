@@ -2339,6 +2339,10 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <a id="acc-brand-link" class="btn btn-ghost btn-sm" href="https://kawasaki-onlineshop.jp/shop/default.aspx" target="_blank" rel="noopener">공식 악세서리 열기 ↗</a>
       </div>
       <p id="acc-brand-desc" style="font-size:13px;line-height:1.65;color:var(--muted);margin:0;"></p>
+      <div style="margin-top:10px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#0b0d10;">
+        <img id="acc-brand-img" src="acc-kawasaki-03.png" alt="순정 악세서리 조회 화면 예시" style="width:100%;display:block;height:auto;">
+      </div>
+      <div id="acc-brand-steps" style="margin-top:8px;font-size:12px;line-height:1.55;color:#cbd5e1;background:rgba(255,255,255,0.04);padding:7px 10px;border-radius:8px;"></div>
     </div>
     <div class="guide-note" style="line-height:1.7;">
       <strong>이용 방법</strong><br>
@@ -2543,25 +2547,33 @@ const ACC_BRANDS = {
     label: 'KAWASAKI (가와사키)', ko: '가와사키', color: 'var(--kawasaki)', bg: 'rgba(163,230,53,0.14)', border: 'rgba(163,230,53,0.55)',
     url: 'https://kawasaki-onlineshop.jp/shop/c/cothers02/',
     linkText: '가와사키 공식 악세서리 ↗',
-    desc: '가와사키 공식 악세서리 카테고리 페이지로 바로 이동합니다. 스크린, 슬라이더, 시트, 캐리어 등 순정 옵션의 부품번호를 확인해 주세요.'
+    desc: '가와사키 공식 악세서리 카테고리 페이지로 바로 이동합니다. 스크린, 슬라이더, 시트, 캐리어 등 순정 옵션의 부품번호를 확인해 주세요.',
+    img: 'acc-kawasaki-03.png',
+    steps: '① 적용 차종명(예: Z400) · ② 부품번호(99994-XXXX) · ③ 세금 포함 가격(税込) · ④ 장착 참고시간(0.2H 등)'
   },
   yamaha: {
     label: "YAMAHA (야마하 · Y'S GEAR)", ko: '야마하', color: 'var(--yamaha)', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.55)',
     url: 'https://www.ysgear.co.jp/app/products/list/model/cat/10000',
     linkText: '야마하 전 차종 악세서리 직행 ↗',
-    desc: '야마하 공식 와이즈기어 전 차종 목록 페이지로 바로 이동합니다. 차종을 선택해 순정 악세서리·투어링 용품의 부품번호를 확인하세요.'
+    desc: '야마하 공식 와이즈기어 전 차종 목록 페이지로 바로 이동합니다. 차종을 선택해 순정 악세서리·투어링 용품의 부품번호를 확인하세요.',
+    img: 'acc-yamaha-03.png',
+    steps: '① 추천 스타일·분류 배너 · ② 악세서리명/정가 열 · ③ 제품명과 세금 포함 가격(税込) 확인 후 상세에서 품번 복사'
   },
   honda: {
     label: 'HONDA (혼다)', ko: '혼다', color: 'var(--honda)', bg: 'rgba(248,113,113,0.14)', border: 'rgba(248,113,113,0.55)',
     url: 'https://hondago-bikegear.jp/shop/c/cparts/',
     linkText: '혼다 공식 악세서리 ↗',
-    desc: 'HondaGO Bike Gear 파츠·악세서리 페이지(약 1,600점)로 바로 이동합니다. 제휴사 커스터마이징 파츠도 함께 있으니 순정 품번을 확인해 주세요.'
+    desc: 'HondaGO Bike Gear 파츠·악세서리 페이지(약 1,600점)로 바로 이동합니다. 제휴사 커스터마이징 파츠도 함께 있으니 순정 품번을 확인해 주세요.',
+    img: 'acc-honda-03.png',
+    steps: '상품 상세 페이지에서 메이커 품번(순정 08XXXX 등)·세금 포함 가격 확인 후 주문표에 직접 입력'
   },
   suzuki: {
     label: 'SUZUKI (스즈키)', ko: '스즈키', color: 'var(--suzuki)', bg: 'rgba(96,165,250,0.14)', border: 'rgba(96,165,250,0.55)',
     url: 'https://www1.suzuki.co.jp/motor/accessory/option/',
     linkText: '스즈키 전 차종 악세서리 직행 ↗',
-    desc: '스즈키 전 차종 차량 장착 순정 악세서리 목록 페이지로 바로 이동합니다. 차종을 선택해 장착 옵션 부품번호를 확인하세요.'
+    desc: '스즈키 전 차종 차량 장착 순정 악세서리 목록 페이지로 바로 이동합니다. 차종을 선택해 장착 옵션 부품번호를 확인하세요.',
+    img: 'acc-suzuki-03.png',
+    steps: '차종 선택 후 옵션 목록에서 품번·세금 포함 가격(税込) 확인 후 주문표에 직접 입력'
   }
 };
 function selectAccBrand(b) {
@@ -2582,6 +2594,10 @@ function selectAccBrand(b) {
   if (lk) { lk.href = info.url; lk.textContent = info.linkText; lk.style.borderColor = info.border; lk.style.color = info.color; }
   const ds = document.getElementById('acc-brand-desc');
   if (ds) ds.textContent = info.desc;
+  const im = document.getElementById('acc-brand-img');
+  if (im) im.src = info.img;
+  const st = document.getElementById('acc-brand-steps');
+  if (st) st.textContent = info.steps;
   const go = document.getElementById('acc-go-order');
   if (go) go.textContent = info.ko + ' 악세서리 견적 요청 →';
 }
