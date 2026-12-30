@@ -655,6 +655,17 @@
   text-align: center;
   line-height: 1.15;
 }
+.acc-hub-ico-img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  border-radius: 999px;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.6));
+}
+@media (max-width: 720px) {
+  .acc-hub-ico-img { width: 28px; height: 28px; }
+}
 .acc-hub-ico { font-size: 20px; line-height: 1; }
 .acc-hub-label { font-size: 11px; font-weight: 900; letter-spacing: -0.02em; }
 .acc-hub-sub { font-size: 9px; font-weight: 800; color: var(--kawasaki); letter-spacing: 0.06em; }
@@ -872,7 +883,7 @@
     </div>
       <button type="button" class="acc-hub-btn" onclick="openAccModal()" aria-label="4대 브랜드 순정 악세사리 바로가기">
         <span class="acc-hub-inner">
-          <span class="acc-hub-ico">🧰</span>
+          <img class="acc-hub-ico-img" src="acc-hub-icon.png" alt="순정 악세사리" width="68" height="68">
           <span class="acc-hub-label">순정<br>악세사리</span>
           <span class="acc-hub-sub">4 BRANDS</span>
         </span>
