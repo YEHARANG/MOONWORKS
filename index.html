@@ -741,6 +741,30 @@
   .acc-hub-label { font-size: 19px; line-height: 1.18; }
   .acc-hub-sub { font-size: 11.5px; letter-spacing: 0.1em; }
 }
+
+.trust-grid.trust-in-hero {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  gap: 10px;
+}
+.trust-grid.trust-in-hero .trust-item {
+  padding: 10px 14px;
+  background: rgba(11,13,16,0.52);
+  border-color: rgba(255,255,255,0.08);
+}
+.trust-grid.trust-in-hero .trust-item strong {
+  font-size: 13px;
+}
+.trust-grid.trust-in-hero .trust-item span {
+  font-size: 11.5px;
+}
+@media (min-width: 901px) {
+  .hero { padding-top: 26px; padding-bottom: 18px; }
+  .hero + .sec-head { margin-top: 20px; }
+}
 </style>
 </head>
 <body>
@@ -826,13 +850,12 @@
           <div style="margin-top:8px;text-align:right;font-size:12px;font-weight:800;color:var(--accent);">클릭해 주문번호 확인 후 상세 보기 →</div>
         </div>
       </div>
-    </div>
-
-    <div class="trust-grid">
-      <div class="trust-item"><strong>100% 일본 정품</strong><span>일본 현지 협력업체 직발주</span></div>
-      <div class="trust-item"><strong>일본 직발주 해외구매대행</strong><span>주문 확정 후 고객 명의 통관</span></div>
-      <div class="trust-item"><strong>일괄 부품번호 검증</strong><span>중복 합산 · 형식 오류 자동 체크</span></div>
-      <div class="trust-item"><strong>투명한 취소·환불</strong><span>발주 전 전액 환불 · 3단 기준</span></div>
+      <div class="trust-grid trust-in-hero">
+        <div class="trust-item"><strong>100% 일본 정품</strong><span>일본 현지 협력업체 직발주</span></div>
+        <div class="trust-item"><strong>일본 직발주 해외구매대행</strong><span>주문 확정 후 고객 명의 통관</span></div>
+        <div class="trust-item"><strong>일괄 부품번호 검증</strong><span>중복 합산 · 형식 오류 자동 체크</span></div>
+        <div class="trust-item"><strong>투명한 취소·환불</strong><span>발주 전 전액 환불 · 3단 기준</span></div>
+      </div>
     </div>
 
     <div class="sec-head">
