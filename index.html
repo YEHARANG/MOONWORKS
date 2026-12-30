@@ -772,7 +772,7 @@
       <div class="callout">
         <strong>해외구매대행(주문 후 발주) 안내</strong><br>
         문웍스(MOONWORKS)는 일본 협력업체를 통해 고객님 주문 부속을 발주하여 <strong>고객님 명의로 통관</strong>하는 주문 후 발주 해외구매대행업체입니다. 주문 접수 → 확정 견적 안내 → 고객 승인·결제 → 일본 발주 순서로 진행됩니다.<br>
-        <span style="display:block;margin-top:6px;">확정 견적에는 <strong>상품대금(일본 정가 기준·소비세 포함) · 국제운송비(무게·부피 구간 기준) · 구매대행 수수료(상품가의 10%, 주문 1건당 최소 10,000원)</strong>가 항목별로 구분 표시됩니다(일본 내 운송비·국내 배송비는 발생 시 별도 항목으로 추가). <strong>관·부가세는 확정 견적에 포함되지 않으며 통관 시 확정되어 별도 부담</strong>입니다. 소형 부품은 부피를 줄여 합포장하며, 완충 포장과 부품번호·수량 검수 후 발송합니다.</span>
+        <span style="display:block;margin-top:6px;">확정 견적에는 <strong>상품대금(일본 정가 기준·소비세 포함) · 국제운송비(무게·부피 구간 기준) · 대행수수료(상품가의 10%, 주문 1건당 최소 10,000원)</strong>가 항목별로 구분 표시됩니다(일본 내 운송비·국내 배송비는 발생 시 별도 항목으로 추가). <strong>관·부가세는 확정 견적에 포함되지 않으며 통관 시 확정되어 별도 부담</strong>입니다. 소형 부품은 부피를 줄여 합포장하며, 완충 포장과 부품번호·수량 검수 후 발송합니다.</span>
       </div>
 
       <details class="callout warn">
@@ -1204,7 +1204,7 @@ const SAMPLE = [
     items: [{ pn: '16097-0008', qty: 2 }, { pn: '92055-1234', qty: 4 }],
     name: '김라이더', phone: '010-1234-5678', email: 'rider@example.com', addr: '서울 영등포구 국회대로 ○○',
     pcc: 'P123456789012', otp: '', step: 3, ex: '',
-    quote: { item: 38000, ship: 12000, fee: 8000, tax: 0, note: '현지 재고 확인 · 12/30 항공 발송 예정' },
+    quote: { item: 38000, ship: 12000, fee: 10000, tax: 0, note: '현지 재고 확인 · 12/30 항공 발송 예정' },
     consents: { withdrawLimit: true, version: 'v0.5', agreedAt: '2026-12-28 09:10' }
   },
   {
@@ -1213,7 +1213,7 @@ const SAMPLE = [
     items: [{ pn: '1WD-H3912-00', qty: 1 }],
     name: '박투어', phone: '010-9876-5432', email: 'tour@example.com', addr: '서울 구로구 오류로 ○○',
     pcc: '', otp: '', step: 1, ex: '',
-    quote: { item: 46000, ship: 14000, fee: 8000, tax: 0, note: '일본 재고 확인 완료 · 견적 승인 대기 (유효기간 48시간(2영업일))' },
+    quote: { item: 46000, ship: 14000, fee: 10000, tax: 0, note: '일본 재고 확인 완료 · 견적 승인 대기 (유효기간 48시간(2영업일))' },
     consents: { withdrawLimit: true, version: 'v0.5', agreedAt: '2026-12-27 16:40' }
   }
 ];
@@ -1784,7 +1784,7 @@ function renderPreview() {
   el.innerHTML = note +
     `<div class="pn-uni-summary">` +
     `<div class="pn-uni-sum-top"><span>추정 부품 합계 (문웍스 적용 환율 100엔 ≈ ${Math.round(JPY_RATE * 100)}원 · +3% 포함)</span><span class="pn-uni-sum-val">${valTxt}</span></div>` +
-    `<div class="pn-uni-sum-note">※ 단가·소계는 잠금 처리되어 주문자가 임의로 바꿀 수 없어요${missNote}. 실제 결제 금액은 재고 확인 후 보내 드리는 <strong>확정 견적서</strong>(국제운송비·대행수수료(상품가의 10%, 최소 10,000원) 포함 · 발행 후 <strong>48시간/2영업일 내 결제 시 유지, 이후 재견적</strong>) 기준입니다.</div>` +
+    `<div class="pn-uni-sum-note">※ 단가·소계는 잠금 처리되어 주문자가 임의로 바꿀 수 없어요${missNote}. 실제 결제 금액은 재고 확인 후 보내 드리는 <strong>확정 견적서</strong>(국제운송비·대행수수료(상품가의 10%, 주문 1건당 최소 10,000원) 포함 · 발행 후 <strong>48시간/2영업일 내 결제 시 유지, 이후 재견적</strong>) 기준입니다.</div>` +
     `</div>`;
 }
 function submitOrder() {
@@ -1839,6 +1839,37 @@ function submitOrder() {
   };
   list.unshift(entry);
   saveOrders(list);
+  // Google Sheets + Email notification (non-blocking)
+  try {
+    const itemsText = items.map(it => it.pn + ' x' + it.qty).join('\n');
+    let estJpy = 0;
+    document.querySelectorAll('.pn-uni-row').forEach(r => {
+      const q = Number(r.querySelector('.pn-qty-in')?.value) || 0;
+      const u = Number(r.dataset?.jpy) || 0;
+      if (q > 0 && u > 0) estJpy += q * u;
+    });
+    const effRate = (typeof fxRate === 'number' && fxRate > 0 ? fxRate : 8.28) * 1.03;
+    const estKrw = estJpy > 0 ? Math.round((estJpy * effRate) / 10) * 10 : 0;
+    fetch('https://script.google.com/macros/s/AKfycbzeOmwuzfghOtJu_hW9VLweHTI9HuRKpmwnD-Vc_2UXpdxa3Y_YhpVxlguGE7Ts0DA98A/exec', {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        id,
+        brand: brand.toUpperCase(),
+        itemsText,
+        estJpy,
+        estKrw,
+        name,
+        phone,
+        email,
+        address: addr,
+        pcc,
+        memo: otp ? ('안심번호:' + otp) : '',
+        termsVer: 'v0.5'
+      })
+    }).catch(() => {});
+  } catch (err) {}
   // OR-1: 접수 후 개인정보·체크박스·메타데이터 초기화
   ['pn-input', 'cust-name', 'cust-phone', 'cust-email', 'cust-addr', 'cust-pcc', 'cust-otp', 'vin-model', 'vin-no', 'vin-desc'].forEach(fid => {
     const fel = document.getElementById(fid);
