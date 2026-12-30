@@ -481,6 +481,10 @@
   .guide-shot-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
   .guide-shot-title .step-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-right: 6px; background: rgba(132,204,22,0.18); color: var(--kawasaki); }
   .guide-shot-title .step-pill.ym { background: rgba(56,189,248,0.18); color: var(--yamaha); }
+  .guide-shot-title .step-pill.hn { background: rgba(248,113,113,0.18); color: #f87171; }
+  .guide-shot-title .step-pill.sz { background: rgba(96,165,250,0.18); color: #60a5fa; }
+  .guide-brand-tab.active[data-gb="honda"] { border-color: #f87171; color: #f87171; background: rgba(248,113,113,0.12); }
+  .guide-brand-tab.active[data-gb="suzuki"] { border-color: #60a5fa; color: #60a5fa; background: rgba(96,165,250,0.12); }
   .guide-shot-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; }
   .guide-shot-desc strong { color: var(--ink); }
   .guide-head-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -2243,45 +2247,46 @@ function getKstTodayKey() {
   const d = String(kst.getDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
+const GUIDE_BRAND_META = {
+  kawasaki: { kor: '가와사키', color: '#a3e635', url: 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx', note: '💡 가와사키 공식 사이트는 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 재고를 확인해 결제·구매를 도와드립니다. (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 가와사키 Ninja 400)' },
+  yamaha:   { kor: '야마하',   color: '#38bdf8', url: 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html', note: '💡 야마하 공식 사이트는 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 재고를 확인해 결제·구매를 도와드립니다. (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 야마하 MT-07)' },
+  honda:    { kor: '혼다',     color: '#f87171', url: 'https://www.hondamotopub.com/HMJ/', note: '💡 혼다 공식 무료 PDF 카탈로그(Honda Moto Pub)는 일본 내수 모델 기준이며 가격이 표시되지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 현지 재고와 최신 정가를 확인해 확정 견적을 드립니다.' },
+  suzuki:   { kor: '스즈키',   color: '#60a5fa', url: 'https://www1.suzuki.co.jp/motor/support/parts_catalog/', note: '💡 스즈키 공식 파츠카탈로그는 현재 일본 본사 시스템 점검 중(재개 시기 미정)입니다. 알고 계신 부품번호를 직접 입력하시거나, 스즈키 순정 악세사리 공식 페이지를 이용해 주세요.' }
+};
 function switchGuideBrand(b) {
-  document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === b));
-  document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + b));
+  const key = GUIDE_BRAND_META[b] ? b : 'kawasaki';
+  document.querySelectorAll('.guide-brand-tab').forEach(t => t.classList.toggle('active', t.dataset.gb === key));
+  document.querySelectorAll('.guide-panel').forEach(p => p.classList.toggle('active', p.id === 'guide-panel-' + key));
   const titleEl = document.getElementById('guide-modal-title');
-  if (titleEl) {
-    titleEl.style.color = b === 'yamaha' ? '#38bdf8' : '#a3e635';
-  }
+  if (titleEl) titleEl.style.color = GUIDE_BRAND_META[key].color;
 }
 function openGuideModal(b, singleBrand) {
   const el = document.getElementById('guide-modal-backdrop');
   if (!el) return;
-  const pick = b || (typeof brand === 'string' && brand === 'yamaha' ? 'yamaha' : 'kawasaki');
+  const raw = b || (typeof brand === 'string' ? brand : 'kawasaki');
+  const pick = GUIDE_BRAND_META[raw] ? raw : 'kawasaki';
+  const meta = GUIDE_BRAND_META[pick];
   switchGuideBrand(pick);
   const tabBar = el.querySelector('.guide-brand-tabs');
   if (tabBar) tabBar.style.display = singleBrand ? 'none' : 'flex';
   const titleEl = document.getElementById('guide-modal-title');
   if (titleEl) {
-    if (singleBrand) {
-      titleEl.textContent = (pick === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 부품번호 조회 방법';
-    } else {
-      titleEl.textContent = '일본 공식 사이트 부품번호 조회 방법';
-    }
+    titleEl.textContent = singleBrand
+      ? meta.kor + ' 공식 사이트 부품번호 조회 방법'
+      : '일본 4대 브랜드 공식 사이트 부품번호 조회 방법';
+    titleEl.style.color = meta.color;
   }
-  const brandKor = pick === 'yamaha' ? '야마하' : '가와사키';
-  const example = pick === 'yamaha' ? '야마하 MT-07' : '가와사키 Ninja 400';
   const noteEl = document.getElementById('guide-note');
   if (noteEl) {
     noteEl.textContent = singleBrand
-      ? `💡 ${brandKor} 공식 사이트는 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 재고를 확인해 결제·구매를 도와드립니다. (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: ${example})`
-      : '💡 두 사이트 모두 일본 내수 모델 기준이라 수출형이나 1990년 이전 구형은 나오지 않을 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 재고를 확인해 결제·구매를 도와드립니다. (엔화 가격은 일본 소비세 10% 포함 참고가이며, 예시 화면: 가와사키 Ninja 400 · 야마하 MT-07)';
+      ? meta.note
+      : '💡 4대 브랜드 모두 일본 내수 모델 기준이라 수출형이나 구형은 나오지 않을 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 일본 재고를 확인해 결제·구매를 도와드립니다.';
   }
   const openLink = document.getElementById('guide-open-link');
   if (openLink) {
     if (singleBrand) {
-      const catUrl = pick === 'yamaha'
-        ? 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html'
-        : 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx';
-      openLink.href = catUrl;
-      openLink.textContent = brandKor + ' 공식 사이트 열기 ↗';
+      openLink.href = meta.url;
+      openLink.textContent = meta.kor + ' 공식 사이트 열기 ↗';
       openLink.className = 'btn btn-primary btn-sm';
       openLink.style.borderColor = '';
       openLink.style.color = '';
@@ -2322,6 +2327,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <div class="guide-brand-tabs">
       <button type="button" class="guide-brand-tab kw active" data-gb="kawasaki" onclick="switchGuideBrand('kawasaki')">가와사키 (Kawasaki)</button>
       <button type="button" class="guide-brand-tab ym" data-gb="yamaha" onclick="switchGuideBrand('yamaha')">야마하 (Yamaha)</button>
+      <button type="button" class="guide-brand-tab hn" data-gb="honda" onclick="switchGuideBrand('honda')">혼다 (Honda)</button>
+      <button type="button" class="guide-brand-tab sz" data-gb="suzuki" onclick="switchGuideBrand('suzuki')">스즈키 (Suzuki)</button>
     </div>
 
     <div id="guide-panel-kawasaki" class="guide-panel active">
@@ -2369,6 +2376,47 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         <img src="yamaha-03.png" alt="야마하 선택 부품 목록 화면" class="guide-img">
         <div class="guide-shot-desc">
           ① <strong>부품번호 (<code>部品番号</code>)</strong> · ② <strong>수량 (<code>個数</code>)</strong> · ③ <strong>일본 재고 (<code>在庫</code>)</strong> · ④ <strong>소비세 포함 1개 참고가 (<code>希望小売価格(税込)</code>)</strong> · ⑤ <strong><code>在庫価格表示</code></strong> · ⑥ 조회 시각 확인 후, 표 줄 전체를 <strong>마우스로 드래그 → <code>Ctrl+C</code> → 문웍스 표 아무 칸에나 <code>Ctrl+V</code></strong> 하세요 (자동 입력).
+        </div>
+      </div>
+    </div>
+
+    <div id="guide-panel-honda" class="guide-panel">
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill hn">1단계</span> 혼다 공식 무료 PDF 카탈로그(Honda Moto Pub) 열기</div>
+        <div class="guide-shot-desc">
+          ① 아래 <strong>혼다 공식 사이트 열기</strong> 버튼으로 <code>hondamotopub.com/HMJ/</code> 접속<br>
+          ② 차종명·배기량·연식·차대번호로 <strong>무료 PDF 파츠카탈로그</strong> 선택<br>
+          ③ 일본 내수 모델 기준이라 수출형은 차대번호/부품번호가 다를 수 있어요.
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill hn">2단계</span> PDF 도면에서 부품번호 확인하기</div>
+        <div class="guide-shot-desc">
+          PDF 도면에서 원하는 부품을 찾은 뒤 <strong>부품번호</strong>(예: <code>15410-MCJ-505</code>)와 필요 수량을 확인하세요.<br>
+          <span style="color:var(--muted);">※ 혼다 공식 PDF 카탈로그에는 일본 엔화 가격이 표시되지 않습니다. 접수해 주시면 일본 현지 재고와 최신 정가를 확인해 확정 견적을 드립니다.</span>
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill hn">3단계</span> 문웍스 표에 직접 입력해 견적 요청</div>
+        <div class="guide-shot-desc">
+          문웍스 주문 표에 <strong><code>부품번호 수량</code></strong> 형식(한 줄에 하나, 예: <code>15410-MCJ-505 1</code>)으로 입력하거나 붙여넣고 견적 요청을 눌러 주세요.
+        </div>
+      </div>
+    </div>
+
+    <div id="guide-panel-suzuki" class="guide-panel">
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill sz">안내</span> 스즈키 일본 본사 파츠카탈로그 현재 점검 중</div>
+        <div class="guide-shot-desc">
+          현재 스즈키 일본 본사의 공식 파츠카탈로그(<code>parts_catalog</code>)가 <strong>시스템 점검 중(재개 시기 미정)</strong>으로 열리지 않습니다.<br>
+          이미 알고 계신 스즈키 순정 <strong>부품번호</strong>가 있다면 바로 주문 표에 <code>부품번호 수량</code> 형식으로 입력해 견적을 요청해 주세요.
+        </div>
+      </div>
+      <div class="guide-shot-card">
+        <div class="guide-shot-title"><span class="step-pill sz">대안</span> 스즈키 순정 악세사리는 지금 바로 조회 가능</div>
+        <div class="guide-shot-desc">
+          탑케이스·스크린·그립 히터·슬라이더 등 <strong>스즈키 순정 악세사리</strong>는 공식 페이지에서 정상 조회됩니다.<br>
+          <button type="button" class="btn btn-sm" style="margin-top:8px;border-color:#60a5fa;color:#60a5fa;background:rgba(96,165,250,0.12);" onclick="closeGuideModal(false);openAccModal('suzuki');">스즈키 순정 악세사리 조회 방법 보기 →</button>
         </div>
       </div>
     </div>
@@ -2653,11 +2701,13 @@ function openCatalogLink(brand, url) {
   let hidden = '';
   try { hidden = localStorage.getItem('mw_guide_hide_date') || ''; } catch (e) {}
   if (hidden === getKstTodayKey()) return true;
-  openGuideModal(brand, true);
+  const key = GUIDE_BRAND_META[brand] ? brand : 'kawasaki';
+  const meta = GUIDE_BRAND_META[key];
+  openGuideModal(key, true);
   const link = document.getElementById('guide-open-link');
   if (link) {
-    link.href = url;
-    link.textContent = (brand === 'yamaha' ? '야마하' : '가와사키') + ' 공식 사이트 열기 ↗';
+    link.href = url || meta.url;
+    link.textContent = meta.kor + ' 공식 사이트 열기 ↗';
     link.style.display = 'inline-flex';
   }
   return false;
