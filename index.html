@@ -832,22 +832,33 @@
         <button type="button" class="btn btn-ghost btn-sm" onclick="openGuideModal()">📖 그림 안내 보기</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="openFgGuide()">🔎 차대번호로 조회하기</button>
       </div>
-      <div class="help-txt" style="margin-top:6px;">※ 문웍스는 가와사키·야마하 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
+      <div class="help-txt" style="margin-top:6px;">※ 문웍스는 가와사키·야마하·혼다·스즈키 공식 대리점이나 제휴사가 아닌 독립 해외구매대행업체입니다. 위 링크는 각 제조사의 공개 부품 카탈로그로 연결됩니다.</div>
 
       <details style="margin-top:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:10px 14px;">
         <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--ink);">📖 일본 사이트에서 부품번호 조회하는 방법</summary>
         <div style="margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.65;">
-          <div style="margin-bottom:8px;">
+          <div id="guide-block-kw" style="margin-bottom:8px;">
             <strong style="color:var(--kawasaki);">[가와사키 조회 방법]</strong><br>
             1) 위 <strong>가와사키 일본 도면·부품번호 조회 ↗</strong> <a href="https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx" target="_blank" rel="noopener" style="color:var(--kawasaki);font-weight:800;text-decoration:underline;">열기</a><br>
             2) <strong>차대번호(<code>フレームナンバー</code>)</strong> 입력 후 검색 버튼(<code>SEARCH</code>) 클릭 (안 뜨면 아래 모델 찾기 <code>モデルから探す</code>에서 종류·연식·모델명 선택)<br>
             3) 부위별 도면(<code>イラスト</code>)에서 번호를 눌러 <strong>부품번호(<code>部品番号</code>)·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 표 줄 전체를 복사해 문웍스 표 아무 칸에나 <strong>Ctrl+V</strong> 하세요 (자동으로 여러 줄 입력)
           </div>
-          <div style="margin-bottom:8px;">
+          <div id="guide-block-ym" style="margin-bottom:8px;">
             <strong style="color:var(--yamaha);">[야마하 조회 방법]</strong><br>
             1) 위 <strong>야마하 일본 도면·부품번호 조회 ↗</strong> <a href="https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html" target="_blank" rel="noopener" style="color:var(--yamaha);font-weight:800;text-decoration:underline;">열기</a> → 첫 화면 <strong>동의(<code>同意する</code>)</strong> → <strong>오토바이·스쿠터(<code>バイク・スクーター</code>)</strong> 선택<br>
             2) <strong>차대번호 (<code>車台番号</code>)</strong> 또는 모델명 검색 → 부위별 도면 목록 (<code>絵目次</code>)에서 부품 클릭<br>
             3) <strong>선택 부품 목록(<code>選択部品一覧</code>)</strong>에서 <strong>부품번호·수량·가격(<code>税込</code>, 일본 소비세 포함)</strong> 확인 → 표 줄 전체를 복사해 문웍스 표 아무 칸에나 <strong>Ctrl+V</strong> 하세요 (자동으로 여러 줄 입력)
+          </div>
+          <div id="guide-block-hn" style="margin-bottom:8px;">
+            <strong style="color:var(--honda);">[혼다 조회 방법]</strong><br>
+            1) 위 <strong>혼다 일본 도면 PDF 조회 ↗</strong> <a href="https://www.hondamotopub.com/HMJ/" target="_blank" rel="noopener" style="color:var(--honda);font-weight:800;text-decoration:underline;">열기</a> → 이용약관 동의 → 배기량·차종·연식 선택 후 <strong>무료 PDF 다운로드</strong><br>
+            2) PDF 안 <code>号機管理表</code>에서 차대번호 범위로 타입 확인 → <code>部品番号索引</code>에서 부품번호 확인<br>
+            3) PDF에는 가격 표시가 없으므로 아래 표에 <strong>부품번호와 수량을 직접 입력</strong>해 주세요.
+          </div>
+          <div id="guide-block-sz" style="margin-bottom:8px;">
+            <strong style="color:var(--suzuki);">[스즈키 조회 방법]</strong><br>
+            1) 현재 스즈키 일본 공식 파츠 카탈로그는 <strong>사이트 점검 중(재개 시기 미정)</strong>입니다.<br>
+            2) 알고 계신 순정 부품번호가 있거나 <a href="https://www1.suzuki.co.jp/motor/accessory/option/" target="_blank" rel="noopener" style="color:var(--suzuki);font-weight:800;text-decoration:underline;">스즈키 순정 악세서리 ↗</a>에서 찾은 품번은 아래 표에 <strong>직접 입력</strong>해 주세요.
           </div>
           <div style="font-size:12px;color:var(--ink);background:rgba(132,204,22,0.08);border:1px solid rgba(132,204,22,0.22);border-radius:8px;padding:7px 10px;">
             💡 <strong>참고</strong> 일본 내수 모델 기준이라 수출형·1990년 이전 구형은 안 나올 수 있어요. 문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다. 확인하신 부품번호를 입력해 주시면 실제 재고 유무 확인 후 결제·구매를 도와드립니다. (표시되는 엔화 가격은 일본 소비세 10% 포함 기준 참고가입니다.)
@@ -1331,6 +1342,11 @@ function setBrand(b) {
   if (ymBtn) ymBtn.style.display = b === 'yamaha' ? 'inline-flex' : 'none';
   if (hnBtn) hnBtn.style.display = b === 'honda' ? 'inline-flex' : 'none';
   if (szBtn) szBtn.style.display = b === 'suzuki' ? 'inline-flex' : 'none';
+  const gMap = { kawasaki: 'guide-block-kw', yamaha: 'guide-block-ym', honda: 'guide-block-hn', suzuki: 'guide-block-sz' };
+  Object.entries(gMap).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (k === b) ? 'block' : 'none';
+  });
   const vkw = document.getElementById('vin-link-kw');
   const vym = document.getElementById('vin-link-ym');
   if (vkw) vkw.style.display = b === 'kawasaki' ? 'inline-flex' : 'none';
