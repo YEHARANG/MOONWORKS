@@ -563,6 +563,15 @@
 .fg-shot-title { font-size: 13.5px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; line-height: 1.5; }
 .fg-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-right: 6px; background: rgba(132,204,22,0.18); color: #84cc16; }
 .fg-pill.ym { background: rgba(56,189,248,0.18); color: #38bdf8; }
+/* ▼ P2-1: fg 팝업 4브랜드 탭 색상 (honda #f87171 / suzuki #60a5fa) */
+.fg-tab.active.hn { border-color: rgba(248,113,113,0.6); background: rgba(248,113,113,0.14); color: #f87171; }
+.fg-tab.active.sz { border-color: rgba(96,165,250,0.6); background: rgba(96,165,250,0.14); color: #60a5fa; }
+.fg-pill.hn { background: rgba(248,113,113,0.18); color: #f87171; }
+.fg-pill.sz { background: rgba(96,165,250,0.18); color: #60a5fa; }
+@media (max-width: 640px) {
+  .fg-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .fg-tab { font-size: 12.5px; padding: 8px 6px; }
+}
 .fg-img { width: 100%; height: auto; border-radius: 10px; border: 1px solid #262f3d; display: block; }
 .fg-img-link { display: block; cursor: zoom-in; }
 .fg-zoom-hint { font-size: 11px; color: #6e7b8f; margin-top: 5px; }
@@ -2570,14 +2579,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
       <div class="fg-head-title">
         <img src="logo-mark.png" alt="MOONWORKS" class="fg-logo" width="22" height="22">
         <span class="fg-brand">MOONWORKS</span>
-        <h3 id="fg-title">공식 사이트에서 차대번호(프레임 번호)로 부품번호 찾기</h3>
+        <h3 id="fg-title">공식 사이트에서 부품번호 찾기 — 브랜드별 차대번호(프레임 번호) 확인 방법</h3>
       </div>
       <button type="button" class="fg-close-x" aria-label="닫기" onclick="closeFgGuide(false)">×</button>
     </div>
 
     <div class="fg-lead">
       <strong>문웍스는 부품번호를 대신 조회·검색해 드리지 않습니다.</strong>
-      고객님이 가와사키·야마하·혼다·스즈키 <b>공식 사이트</b>에서 차대번호(프레임 번호)로 부품번호를 직접 찾아, <b>문웍스 주문 칸에는 부품번호만</b> 입력해 주세요.
+      고객님이 가와사키·야마하·혼다·스즈키 <b>공식 사이트</b>에서 차대번호(프레임 번호)·모델 정보로 부품번호를 직접 찾아(브랜드마다 방법이 다릅니다 — 아래 탭), <b>문웍스 주문 칸에는 부품번호만</b> 입력해 주세요.
       문웍스는 확인해 주신 부품번호로 <b>실제 일본 재고가 있는지만 확인</b>해 확정 견적 안내와 결제·구매를 도와드립니다.
     </div>
     <div class="fg-warn">
@@ -2602,7 +2611,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
         </div>
       </div>
       <div class="fg-format">
-        <b>형식이 두 가지입니다.</b> 17자리 영문·숫자(수출·국내 모델)이거나, 일본 내수 모델처럼 <b>모델 코드-일련번호</b> 형식(예: <code>EX400G-A12345</code>, <code>BJ250F-123456</code>)일 수 있습니다.
+        <b>형식이 두 가지입니다.</b> 17자리 영문·숫자(수출·국내 모델)이거나, 일본 내수 모델처럼 <b>모델 코드-일련번호</b> 형식(예: 가와사키 <code>EX400G-A12345</code> · <code>BJ250F-123456</code>, 혼다 <code>NC65-1001234</code>, 스즈키 <code>HA23S-600001</code>)일 수 있습니다.
         어느 형식이든 <b>공식 사이트 입력 칸에만</b> 넣고, 문웍스 주문 칸에는 넣지 마세요.
       </div>
     </div>
@@ -2610,6 +2619,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <div class="fg-tabs" role="tablist" aria-label="제조사 선택">
       <button type="button" class="fg-tab kw active" data-fgb="kawasaki" role="tab" aria-selected="true" aria-controls="fg-panel-kawasaki" onclick="switchFgBrand('kawasaki')">가와사키 (Kawasaki)</button>
       <button type="button" class="fg-tab ym" data-fgb="yamaha" role="tab" aria-selected="false" aria-controls="fg-panel-yamaha" onclick="switchFgBrand('yamaha')">야마하 (Yamaha)</button>
+      <button type="button" class="fg-tab hn" data-fgb="honda" role="tab" aria-selected="false" aria-controls="fg-panel-honda" onclick="switchFgBrand('honda')">혼다 (Honda)</button>
+      <button type="button" class="fg-tab sz" data-fgb="suzuki" role="tab" aria-selected="false" aria-controls="fg-panel-suzuki" onclick="switchFgBrand('suzuki')">스즈키 (Suzuki)</button>
     </div>
 
     <!-- ───── 가와사키 ───── -->
@@ -2687,8 +2698,114 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
       </div>
     </div>
 
+        <!-- ───── 혼다 ───── -->
+    <div id="fg-panel-honda" class="fg-panel" role="tabpanel">
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">안내</span>혼다 HMJ에는 차대번호(프레임 번호) 입력칸이 없습니다</div>
+        <div class="fg-desc">
+          혼다는 <strong>배기량 → 모델명 → 연식</strong>으로 검색해 <strong>무료 PDF 파츠카탈로그</strong>를 연 뒤, PDF 안 <strong><code>号機管理表</code></strong>에서 내 차 <strong>フレーム号機(= 문웍스의 차대번호)</strong>가 들어가는 행을 찾아 <strong>機種名</strong>을 확인합니다. 부품표에서 내 機種名 칸의 <strong>使用個数</strong>와 <strong>適用号機(初号機·終号機)</strong>를 확인한 뒤 <strong>部品番号</strong>를 문웍스 표에 직접 입력하세요.
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">1단계</span>내 차 차대번호(フレーム号機) 위치 확인</div>
+        <a class="fg-img-link" href="honda-vin-01-howto-frame.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-01-howto-frame.png" alt="혼다 공식 パーツカタログの使い方 STEP1 — ① フレーム号機 ② エンジン号機 ③ カラーラベル" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          혼다 공식 「パーツカタログの使い方」 STEP1 화면입니다. <b>① フレーム号機</b>가 문웍스의 차대번호(프레임 번호)이며, 주로 스티어링 헤드(프레임 앞쪽)에 찍혀 있습니다(위치는 차종마다 다름). <b>② エンジン号機</b>(엔진 번호), <b>③ カラーラベル</b>(색상 라벨, 없는 차종도 있음)도 함께 확인하세요.
+          <a class="fg-link" href="https://www.hondamotopub.com/pc/howto/HMJ" target="_blank" rel="noopener">혼다 공식 「パーツカタログの使い方」 보기 ↗</a>
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">2단계</span>HMJ에서 모델·연식 검색 → パーツカタログ → 동의 → PDF</div>
+        <a class="fg-img-link" href="honda-vin-02-search-no-vin.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-02-search-no-vin.png" alt="혼다 HMJ 첫 화면 — ① EV/排気量 ② モデル名 ③ 年式 ④ 결과 카드, 차대번호 입력칸 없음" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          <b>① EV/排気量</b> → <b>② モデル名</b> → <b>③ 年式</b>을 고르면 오른쪽에 결과 카드가 뜹니다. <b>④ 결과 카드</b>를 누르면 모델 페이지가 열리고, 파란 <strong>「パーツカタログ」</strong> → 체크박스 <strong>「上記内容すべてに同意します。」</strong> → 빨간 <strong>「PDF版」</strong> 버튼을 누르면 PDF가 열립니다. (이 화면은 그림 안내 모달의 <code>honda-guide-03.png</code>와 같습니다.)
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">3단계</span>PDF 「号機管理表」에서 내 프레임 번호와 대조 (CBR400R 2024 PDF 11쪽 · 인쇄 6쪽)</div>
+        <a class="fg-img-link" href="honda-vin-03-kigou-table.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-03-kigou-table.png" alt="혼다 PDF 号機管理表 — ① フレーム号機 ② 機種名 ③ 販売呼称 ④ タイプ ⑤ エンジン号機 ⑥ スロットルボディ号機" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          PDF 맨 앞 <code>目次</code>에서 <code>号機管理表</code>를 찾으세요. 표의 <b>① フレーム号機</b> 열에서 내 차대번호가 들어가는 행(예: <code>NC65-1000001～</code>)을 찾으면, 그 행에서 <b>② 機種名</b>(CBR400RAR / CBR400RACT) · <b>③ 販売呼称</b> · <b>⑤ エンジン号機</b>를 확인할 수 있습니다. <b>④ タイプ</b>(3J/J)는 차대번호가 아니라 색상(カラーラベル)으로 정해집니다. <b>⑥ スロットルボディ号機</b>는 스로틀바디 부품용입니다.
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">3단계 예시</span>차대번호 NC65-1001234라면 → 機種名 CBR400RAR</div>
+        <a class="fg-img-link" href="honda-vin-04-kigou-match.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-04-kigou-match.png" alt="号機管理表 대조 예시 — NC65-1001234 → NC65-1000001～ 행 → CBR400RAR" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          ① <code>NC65-1000001～</code> 행에 해당 → ② <b>機種名 CBR400RAR</b> · ③ <b>販売呼称 CBR400R</b> · ⑤ <b>エンジン号機 NC65E-1000001～</b>. <span style="color:var(--muted);">※ 예시 번호는 설명용 가상의 번호입니다.</span>
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">4단계</span>PDF 부품표에서 부품번호·사용 개수 확인 (E-1 · 인쇄 29쪽)</div>
+        <a class="fg-img-link" href="honda-vin-05-parts-table.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-05-parts-table.png" alt="혼다 PDF 부품표 — ① 部品番号 ② 使用個数(CBR400RAR/CBR400RACT) ③ 適用号機" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          ① <strong>部品番号</strong>(예: <code>12300-MGZ-J01</code>)를 복사합니다. ② <strong>使用個数</strong>는 <strong>내 차 機種名</strong> 칸(CBR400RAR 또는 CBR400RACT)의 숫자를 봅니다. ③ <strong>適用号機(初号機·終号機)</strong>에 숫자가 적혀 있으면 내 프레임 번호와 범위를 비교합니다.
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill hn">4단계 예시</span>適用号機에 숫자가 있는 경우 (F-49 · 인쇄 120쪽)</div>
+        <a class="fg-img-link" href="honda-vin-06-applicable-range.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="honda-vin-06-applicable-range.png" alt="혼다 PDF F-49 適用号機 — 1002696 이하 87541-MLR-J00 / 1002697 이상 87541-MLR-J01" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          適用号機의 숫자는 내 프레임 번호의 하이픈(-) 뒤 숫자와 비교합니다 — <code>1002696</code> 이하이면 <code>87541-MLR-J00</code>, <code>1002697</code> 이상이면 <code>87541-MLR-J01</code>. (엔진 부품 E 그룹의 適用号機는 エンジン号機와 비교합니다.)
+        </div>
+      </div>
+
+      <div class="fg-desc" style="margin-top:8px;">
+        ※ 혼다 공식 PDF 카탈로그에는 가격이 표시되지 않습니다. 확인한 부품번호와 수량(예: <code>12300-MGZ-J01 1</code>)을 문웍스 주문서 「HONDA (혼다)」 탭에 <strong>직접 입력</strong>해 견적을 요청해 주세요.
+      </div>
+    </div>
+
+    <!-- ───── 스즈키 ───── -->
+    <div id="fg-panel-suzuki" class="fg-panel" role="tabpanel">
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill sz">안내</span>스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시점 미정)</div>
+        <a class="fg-img-link" href="suzuki-vin-01-maintenance.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="suzuki-vin-01-maintenance.png" alt="스즈키 모터 톱 — システムメンテナンスのお知らせ(일부 콘텐츠 표시 제한, 재개 시점 미정)" class="fg-img" loading="lazy"></a>
+        <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
+        <div class="fg-desc">
+          스즈키 공식 파츠카탈로그 주소(<code>www1.suzuki.co.jp/motor/support/parts_catalog/</code>)는 지금 이 화면(모터 톱)으로 넘어갑니다. ① <strong>システムメンテナンスのお知らせ</strong> — 「一部のコンテンツの表示を制限…現時点では再開時期は未定」.<br>
+          그래서 지금은 공식 사이트에서 스즈키 <strong>차대번호로 부품번호를 찾을 수 없습니다.</strong>
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill sz">대안 1</span>스즈키 공식 FAQ — 판매점에 기종명·연식·형식·프레임 번호로 문의</div>
+        <a class="fg-img-link" href="suzuki-vin-02-faq.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="suzuki-vin-02-faq.png" alt="스즈키 공식 FAQ — 부품·용품 주문은 판매점에 機種名·年式·型式·フレーム番号로 문의" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          ① 스즈키 공식 FAQ 답변: 부품·용품 주문은 구입한 판매점 또는 가까운 <strong>스즈키 이륜 판매점</strong>에 <code>機種名·年式·型式·フレーム番号</code>를 정확히 알려 재고·가격을 확인합니다.<br>
+          ② <strong>二輪販売店検索ページへ</strong> — 판매점 검색으로 이동합니다. <a class="fg-link" href="https://www1.suzuki.co.jp/motor/shops/" target="_blank" rel="noopener">스즈키 판매점 검색 열기 ↗</a>
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill sz">대안 2</span>이미 아는 부품번호는 문웍스에 직접 입력 · 순정 악세사리는 공식 페이지에서 조회</div>
+        <div class="fg-desc">
+          이미 알고 계신 스즈키 순정 <strong>부품번호</strong>가 있다면 문웍스 주문서 「SUZUKI (스즈키)」 탭에 <code>부품번호 수량</code>(예: <code>16510-07J00 1</code>) 형식으로 <strong>직접 입력</strong>해 견적을 요청해 주세요.<br>
+          탑케이스·스크린·그립히터 등 <strong>스즈키 순정 악세사리</strong>는 공식 페이지에서 지금도 부품번호를 확인할 수 있습니다. <a class="fg-link" href="https://www1.suzuki.co.jp/motor/accessory/option/" target="_blank" rel="noopener">스즈키 공식 차량 장착 악세사리 ↗</a>
+        </div>
+      </div>
+
+      <div class="fg-shot">
+        <div class="fg-shot-title"><span class="fg-pill sz">참고</span>차대번호로 할 수 있는 공식 조회는 '리콜 대상 차량' 확인뿐</div>
+        <a class="fg-img-link" href="suzuki-vin-03-recall.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="suzuki-vin-03-recall.png" alt="스즈키 공식 리콜 등 대상 차량 검색 — 車台番号 입력칸. 부품번호 조회가 아닙니다" class="fg-img" loading="lazy"></a>
+        <div class="fg-desc">
+          ① 스즈키 공식 <strong>リコール・改善対策・サービスキャンペーン対象車両検索</strong>은 <strong>車台番号</strong>를 넣어 리콜 대상 여부를 확인하는 화면입니다. ② <strong>부품번호·부품 카탈로그를 찾는 화면이 아닙니다.</strong> (입력 예: <code>HA23S-600001</code> — 모델 코드-일련번호)
+          <a class="fg-link" href="https://www.suzuki.co.jp/recall/" target="_blank" rel="noopener">스즈키 공식 리콜 등 정보 ↗</a>
+        </div>
+      </div>
+    </div>
+
     <div class="fg-note">
-      💡 두 공식 사이트에 보이는 가격은 일본 소비세가 포함된 1개당 엔화 참고가입니다. 한국까지 오는 국제배송비·관세·부가세·대행수수료는 들어 있지 않습니다. 문웍스는 확인해 주신 부품번호로 실제 일본 재고 유무만 확인해 확정 견적을 안내해 드립니다. (문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다.)
+      💡 가와사키·야마하 공식 사이트에 보이는 가격은 일본 소비세가 포함된 1개당 엔화 참고가입니다(한국까지 오는 국제배송비·관세·부가세·대행수수료는 들어 있지 않습니다). 혼다 공식 PDF 카탈로그에는 가격이 표시되지 않으며, 스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시점 미정)입니다. 어느 브랜드든 문웍스는 확인해 주신 부품번호로 실제 일본 재고 유무만 확인해 확정 견적을 안내해 드립니다. (문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다.)
     </div>
     <div class="fg-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeFgGuide(true)">오늘 하루 그만 보기</button>
@@ -2885,11 +3002,14 @@ function fgTodayKey() {
   return y + '-' + m + '-' + d;
 }
 function fgCatUrl(b) {
-  return b === 'yamaha'
-    ? 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html'
-    : 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx';
+  if (b === 'yamaha') return 'https://ypec-sss.yamaha-motor.co.jp/ypec/ypec/b2c/html5/app/ja/parts-search/index.html';
+  if (b === 'honda') return 'https://www.hondamotopub.com/HMJ/';
+  if (b === 'suzuki') return 'https://www1.suzuki.co.jp/motor/support/parts_catalog/';
+  return 'https://kawasaki-onlineshop.jp/shop/partscatalog/search.aspx';
 }
 function switchFgBrand(b) {
+  var valid = ['kawasaki', 'yamaha', 'honda', 'suzuki'];
+  if (valid.indexOf(b) < 0) b = 'kawasaki';
   document.querySelectorAll('.fg-tab').forEach(function (t) {
     var on = t.getAttribute('data-fgb') === b;
     t.classList.toggle('active', on);
@@ -2898,19 +3018,20 @@ function switchFgBrand(b) {
   document.querySelectorAll('.fg-panel').forEach(function (p) {
     p.classList.toggle('active', p.id === 'fg-panel-' + b);
   });
+  var meta = (typeof GUIDE_BRAND_META !== 'undefined' && GUIDE_BRAND_META[b]) ? GUIDE_BRAND_META[b] : null;
   var titleEl = document.getElementById('fg-title');
-  if (titleEl) titleEl.style.color = b === 'yamaha' ? '#38bdf8' : '#a3e635';
+  if (titleEl) titleEl.style.color = meta ? meta.color : (b === 'yamaha' ? '#38bdf8' : '#a3e635');
   var link = document.getElementById('fg-open-link');
   if (link) {
     link.href = fgCatUrl(b);
-    link.textContent = ((typeof GUIDE_BRAND_META !== 'undefined' && GUIDE_BRAND_META[b] ? GUIDE_BRAND_META[b].kor : (b === 'yamaha' ? '야마하' : '가와사키')) + ' 공식 사이트 열기 ↗');
+    link.textContent = (meta ? meta.kor : (b === 'yamaha' ? '야마하' : '가와사키')) + ' 공식 사이트 열기 ↗';
   }
 }
 function openFgGuide(b) {
   var el = document.getElementById('fg-backdrop');
   if (!el) return;
-  var pick = (b === 'yamaha' || b === 'kawasaki') ? b
-    : (typeof brand === 'string' && brand === 'yamaha' ? 'yamaha' : 'kawasaki');
+  var valid = ['kawasaki', 'yamaha', 'honda', 'suzuki'];
+  var pick = valid.indexOf(b) >= 0 ? b : (valid.indexOf(brand) >= 0 ? brand : 'kawasaki');
   switchFgBrand(pick);
   el.classList.add('open');
   var closeBtn = el.querySelector('.fg-close-x');
