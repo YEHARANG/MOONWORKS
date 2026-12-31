@@ -521,6 +521,8 @@
   @media (max-width: 640px) {
     .guide-steps-3 { grid-template-columns: 1fr; }
     .guide-modal { padding: 16px; }
+    .guide-brand-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .guide-brand-tab { font-size: 12.5px; padding: 8px 6px; }
   }
 
 /* fg-guide */
@@ -2797,8 +2799,8 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     <!-- ───── 스즈키 ───── -->
     <div id="fg-panel-suzuki" class="fg-panel" role="tabpanel">
       <div class="fg-shot">
-        <div class="fg-shot-title"><span class="fg-pill sz">안내</span>스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시점 미정)</div>
-        <a class="fg-img-link" href="suzuki-vin-01-maintenance.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="suzuki-vin-01-maintenance.png" alt="스즈키 모터 톱 — システムメンテナンスのお知らせ(일부 콘텐츠 표시 제한, 재개 시점 미정)" class="fg-img" loading="lazy"></a>
+        <div class="fg-shot-title"><span class="fg-pill sz">안내</span>스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시기 미정)</div>
+        <a class="fg-img-link" href="suzuki-vin-01-maintenance.png" target="_blank" rel="noopener" title="눌러서 크게 보기"><img src="suzuki-vin-01-maintenance.png" alt="스즈키 모터 톱 — システムメンテナンスのお知らせ(일부 콘텐츠 표시 제한, 재개 시기 미정)" class="fg-img" loading="lazy"></a>
         <div class="fg-zoom-hint">그림을 누르면 크게 볼 수 있습니다.</div>
         <div class="fg-desc">
           스즈키 공식 파츠카탈로그 주소(<code>www1.suzuki.co.jp/motor/support/parts_catalog/</code>)는 지금 이 화면(모터 톱)으로 넘어갑니다. ① <strong>システムメンテナンスのお知らせ</strong> — 「一部のコンテンツの表示を制限…現時点では再開時期は未定」.<br>
@@ -2834,7 +2836,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGuide
     </div>
 
     <div class="fg-note">
-      💡 가와사키·야마하 공식 사이트에 보이는 가격은 일본 소비세가 포함된 1개당 엔화 참고가입니다(한국까지 오는 국제배송비·관세·부가세·대행수수료는 들어 있지 않습니다). 혼다 공식 PDF 카탈로그에는 가격이 표시되지 않으며, 스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시점 미정)입니다. 어느 브랜드든 문웍스는 확인해 주신 부품번호로 실제 일본 재고 유무만 확인해 확정 견적을 안내해 드립니다. (문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다.)
+      💡 가와사키·야마하 공식 사이트에 보이는 가격은 일본 소비세가 포함된 1개당 엔화 참고가입니다(한국까지 오는 국제배송비·관세·부가세·대행수수료는 들어 있지 않습니다). 혼다 공식 PDF 카탈로그에는 가격이 표시되지 않으며, 스즈키 공식 파츠카탈로그는 현재 시스템 점검 중(재개 시기 미정)입니다. 어느 브랜드든 문웍스는 확인해 주신 부품번호로 실제 일본 재고 유무만 확인해 확정 견적을 안내해 드립니다. (문웍스는 부품번호를 대신 조회하거나 찾아드리지 않습니다.)
     </div>
     <div class="fg-foot">
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeFgGuide(true)">오늘 하루 그만 보기</button>
